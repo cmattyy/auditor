@@ -1,6 +1,6 @@
 package cmattyy.auditor;
 
-import flixel.FlxGame;
+import openfl.events.Event;
 
 class Auditor extends FlxGame
 {
@@ -9,5 +9,12 @@ class Auditor extends FlxGame
 	public function new()
 	{
 		super(0, 0, MenuState);
+	}
+
+	override function create(_:Event)
+	{
+		Controls.instance = new Controls('Primary');
+
+		super.create(_);
 	}
 }

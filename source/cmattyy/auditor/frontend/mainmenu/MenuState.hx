@@ -1,20 +1,21 @@
 package cmattyy.auditor.frontend.mainmenu;
 
-import flixel.util.FlxColor;
+import flixel.addons.input.FlxControlInputType;
 import flixel.group.FlxSpriteGroup.FlxTypedSpriteGroup;
 import flixel.text.FlxText;
-import flixel.FlxState;
 
-class MenuState extends FlxState
+class MenuState extends State
 {
 	var options:Array<MenuOptions> = [
 		// High priority
 		PLAY,
 		// Low priority
 		ABOUT,
-		SETTINGS,
+		OPTIONS,
+		#if sys
 		// Low priority but very easy to do
 		QUIT
+		#end
 	];
 
 	public var optionsTextGroup(default, null):FlxTypedSpriteGroup<MenuText> = new FlxTypedSpriteGroup<MenuText>();
@@ -43,8 +44,17 @@ class MenuState extends FlxState
 
 		add(selectionPiece = new MenuSelectionPiece(this));
 		selectionPiece.x = 12;
+		selectionPiece.y = -selectionPiece.height * 2;
 
 		updateUI();
+
+		// @:privateAccess {
+		// 	trace(controls.inputsByAction);
+		// 	controls.keys.set(LEFT,[]);
+		// 	trace(controls.keys);
+		// 	controls.replaceMappings();
+		// 	trace(controls.inputsByAction);
+		// }
 	}
 
 	function changeSelection(amount:Int)
@@ -73,9 +83,35 @@ class MenuState extends FlxState
 	{
 		super.update(elapsed);
 
-		if (FlxG.keys.anyJustPressed([W, UP]))
+		if (controls.justPressed.UP)
 			changeSelection(-1);
-		if (FlxG.keys.anyJustPressed([S, DOWN]))
+
+		if (controls.justPressed.DOWN)
 			changeSelection(1);
+
+		if (controls.justPressed.ACCEPT)
+			acceptSelection();
+	}
+
+	function acceptSelection()
+	{
+		trace(options[selection]);
+
+		switch (options[selection])
+		{
+			case PLAY:
+				FlxG.switchState(() -> new PlayState());
+
+			case ABOUT:
+				FlxG.switchState(() -> new AboutState());
+
+			case OPTIONS:
+				FlxG.switchState(() -> new OptionsState());
+
+			case QUIT:
+				#if sys
+				Sys.exit(0);
+				#end
+		}
 	}
 }

@@ -7,6 +7,12 @@
       "version": "6.2.1"
     },
     {
+      "name": "flixel-controls",
+      "type": "haxelib",
+      "dir": null,
+      "version": "0.0.0"
+    },
+    {
       "name": "hxcpp",
       "type": "git",
       "dir": null,

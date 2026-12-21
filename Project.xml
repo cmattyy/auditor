@@ -9,6 +9,7 @@
 	<!-- _______________________________ Libraries ______________________________ -->
 
 	<haxelib name="flixel" />
+	<haxelib name="flixel-controls" />
 
 	<!-- _________________________ Application Settings _________________________ -->
 

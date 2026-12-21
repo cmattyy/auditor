@@ -1,0 +1,70 @@
+package cmattyy.auditor.backend.controls;
+
+import flixel.input.keyboard.FlxKey;
+import flixel.addons.input.FlxControls;
+import flixel.addons.input.FlxControlInputType;
+import flixel.addons.input.FlxControlInputType.FlxMouseInputType.Motion as MouseMove;
+import flixel.addons.input.FlxControlInputType.FlxMouseInputType.Drag as MouseDrag;
+import flixel.addons.input.FlxControlInputType.FlxKeyInputType.Multi as MultiKey;
+import flixel.addons.input.FlxControlInputType.FlxKeyInputType.Arrows as ArrowKeys;
+import flixel.addons.input.FlxControlInputType.FlxGamepadInputType.Multi as MultiPad;
+import flixel.addons.input.FlxControlInputType.FlxVirtualPadInputType.Multi as MultiVPad;
+import flixel.addons.input.FlxControlInputType.FlxVirtualPadInputType.Arrows as VPadArrows;
+import flixel.addons.input.FlxControlInputType.FlxVirtualPadInputID as VPad;
+import flixel.input.gamepad.FlxGamepadInputID as GPad;
+import flixel.input.keyboard.FlxKey as Key;
+
+class Controls extends FlxControls<Inputs>
+{
+	public static var instance:Controls;
+
+	public var keys(default, never):Map<Inputs, Array<Key>> = [
+		LEFT => [Key.LEFT, Key.A],
+		DOWN => [Key.DOWN, Key.S],
+		UP => [Key.UP, Key.W],
+		RIGHT => [Key.RIGHT, Key.D],
+		ACCEPT => [Key.ENTER],
+		LEAVE => [Key.ESCAPE],
+	];
+
+	function getDefaultMappings():ActionMap<Inputs>
+	{
+		return convertKeysToMappings();
+	}
+
+	public function replaceMappings()
+	{
+		clearMappings();
+		addMappings(convertKeysToMappings());
+	}
+
+	public function convertKeysToMappings():ActionMap<Inputs>
+	{
+		var k:ActionMap<Inputs> = [];
+
+		for (input => key in keys)
+		{
+			var newKeys:Array<FlxControlInputType> = [];
+
+			for (ks in key)
+				newKeys.push(convertKeyToFCIT(ks));
+
+			k.set(input, newKeys);
+		}
+
+		return k;
+	}
+
+	public function convertKeyToFCIT(ks:FlxKey)
+		return FlxControlInputType.fromKey(ks);
+
+	public function getKeyStrings(input:Inputs):Array<String>
+	{
+		var keyStrings:Array<String> = [];
+
+		for (key in keys.get(input))
+			keyStrings.push(key.toString());
+
+		return keyStrings;
+	}
+}
