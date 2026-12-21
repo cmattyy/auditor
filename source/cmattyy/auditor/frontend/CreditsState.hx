@@ -1,6 +1,6 @@
 package cmattyy.auditor.frontend;
 
-class AboutState extends State
+class CreditsState extends State
 {
 	override function create()
 	{

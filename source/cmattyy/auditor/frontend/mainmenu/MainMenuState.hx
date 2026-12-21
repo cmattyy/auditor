@@ -8,7 +8,7 @@ class MainMenuState extends MenuState
 
 		options = [
 			MenuOptions.PLAY,
-			MenuOptions.ABOUT,
+			MenuOptions.CREDITS,
 			MenuOptions.OPTIONS,
 			#if sys MenuOptions.QUIT, #end
 		];
@@ -22,8 +22,8 @@ class MainMenuState extends MenuState
 		{
 			case MenuOptions.PLAY:
 				FlxG.switchState(() -> new PlayState());
-			case MenuOptions.ABOUT:
-				FlxG.switchState(() -> new AboutState());
+			case MenuOptions.CREDITS:
+				FlxG.switchState(() -> new CreditsState());
 			case MenuOptions.OPTIONS:
 				FlxG.switchState(() -> new OptionsState());
 			case MenuOptions.QUIT:
