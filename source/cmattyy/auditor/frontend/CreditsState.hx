@@ -11,7 +11,7 @@ class CreditsState extends State
 	{
 		super.update(elapsed);
 
-		if (controls.justPressed.LEAVE)
+		if (controls.justReleased.LEAVE)
 			leave();
 	}
 

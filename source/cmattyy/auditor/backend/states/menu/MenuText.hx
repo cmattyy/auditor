@@ -5,37 +5,57 @@ import flixel.text.FlxText;
 
 class MenuText extends FlxText
 {
-	public var parent(default, null):MenuState;
+	public var menu(default, null):IMenuState;
 
 	public var xOffset:Float = 0;
 	public var yOffset:Float = 0;
 
-	override public function new(parent:MenuState, text:String, id:Int, ?size:Null<Int> = 24)
+	override public function new(menu:IMenuState, text:String, id:Int, ?size:Null<Int> = 24)
 	{
 		super(0, 0, 0, text, size ?? 24);
 
 		this.ID = id;
-		this.parent = parent;
+		this.menu = menu;
+	}
+
+	public function selected()
+	{
+		if (menu == null)
+			return false;
+
+		return menu.selection == this.ID;
 	}
 
 	public function updateText()
 	{
-		if (parent == null)
+		if (menu == null)
 			return;
 
-		color = ((parent.selection == this.ID) ? FlxColor.YELLOW : FlxColor.WHITE);
+		color = ((selected()) ? FlxColor.YELLOW : FlxColor.WHITE);
 
 		x = xOffset;
 		y = yOffset;
 
-		if (parent.orientation == VERTICAL)
+		if (menu.orientation == VERTICAL)
 			y += ((this.height * 2) * this.ID);
 		else
 		{
-			final lastMember = parent?.optionsTextGroup?.members[this.ID - 1];
+			final lastMember = menu?.optionsTextGroup?.members[this.ID - 1];
 
 			if (lastMember != null)
 				x += lastMember.x + lastMember.width + (lastMember.width * 0.25);
+		}
+
+		if (!selected())
+			return;
+
+		if (menu.menuCamFollow != null && menu.menuCamEnabled)
+		{
+			if (menu.orientation == VERTICAL)
+				menu.menuCamFollow.y = y - size;
+
+			if (menu.orientation == HORIZONTAL)
+				menu.menuCamFollow.x = x - size;
 		}
 	}
 }

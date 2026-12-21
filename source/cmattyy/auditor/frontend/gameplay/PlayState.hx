@@ -11,12 +11,12 @@ class PlayState extends State
 	{
 		super.update(elapsed);
 
-		if (controls.justPressed.LEAVE)
-			leave();
+		if (controls.justReleased.LEAVE)
+			pause();
 	}
 
-	function leave()
+	function pause()
 	{
-		FlxG.switchState(() -> new MainMenuState());
+		openSubState(new PauseSubState());
 	}
 }
