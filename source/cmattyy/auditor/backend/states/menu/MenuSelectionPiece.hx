@@ -28,17 +28,12 @@ class MenuSelectionPiece extends Sprite
 
 		final text = parent?.optionsTextGroup?.members[parent.selection];
 
-		if (parent.orientation == VERTICAL)
-		{
-			targetX = xOffset;
-			targetY = yOffset + (text?.y ?? 0) - text.height + height * 0.5;
-		}
-
+		targetX = xOffset;
+		
 		if (parent.orientation == HORIZONTAL)
-		{
-			targetX = xOffset + (text?.x ?? 0) - width * 0.5;
-			targetY = yOffset + (text?.y ?? 0) - text.height + height * 0.5;
-		}
+			targetX += (text?.x ?? 0) - width * 0.5;
+		
+		targetY = yOffset + (text?.y ?? 0) - (text?.height ?? 0) + height * 0.5;
 	}
 
 	override function update(elapsed:Float)
