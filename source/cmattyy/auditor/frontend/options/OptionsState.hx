@@ -1,3 +1,33 @@
 package cmattyy.auditor.frontend.options;
 
-class OptionsState extends State {}
+class OptionsState extends MenuState
+{
+	override public function new()
+	{
+		super(HORIZONTAL);
+
+		options = [];
+
+		// @:privateAccess {
+		// 	trace(controls.inputsByAction);
+		// 	controls.keys.set(LEFT,[]);
+		// 	trace(controls.keys);
+		// 	controls.replaceMappings();
+		// 	trace(controls.inputsByAction);
+		// }
+	}
+
+	override function acceptSelection()
+	{
+		super.acceptSelection();
+
+		switch (options[selection]) {}
+	}
+
+	override function leave()
+	{
+		super.leave();
+
+		FlxG.switchState(() -> new MainMenuState());
+	}
+}

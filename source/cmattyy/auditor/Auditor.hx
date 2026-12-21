@@ -8,7 +8,7 @@ class Auditor extends FlxGame
 
 	public function new()
 	{
-		super(0, 0, MenuState);
+		super(0, 0, MainMenuState);
 	}
 
 	override function create(_:Event)

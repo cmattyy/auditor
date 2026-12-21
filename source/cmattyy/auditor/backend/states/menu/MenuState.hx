@@ -1,22 +1,20 @@
-package cmattyy.auditor.frontend.mainmenu;
+package cmattyy.auditor.backend.states.menu;
 
-import flixel.addons.input.FlxControlInputType;
-import flixel.group.FlxSpriteGroup.FlxTypedSpriteGroup;
 import flixel.text.FlxText;
+import flixel.group.FlxSpriteGroup.FlxTypedSpriteGroup;
 
 class MenuState extends State
 {
-	var options:Array<MenuOptions> = [
-		// High priority
-		PLAY,
-		// Low priority
-		ABOUT,
-		OPTIONS,
-		#if sys
-		// Low priority but very easy to do
-		QUIT
-		#end
-	];
+	public var orientation(default, null):MenuOrientation;
+
+	override public function new(orientation:MenuOrientation)
+	{
+		super();
+
+		this.orientation = orientation;
+	}
+
+	var options:Array<String> = [];
 
 	public var optionsTextGroup(default, null):FlxTypedSpriteGroup<MenuText> = new FlxTypedSpriteGroup<MenuText>();
 
@@ -28,6 +26,9 @@ class MenuState extends State
 	{
 		super.create();
 
+		trace('Menu Orientation: $orientation');
+		trace('Menu Options: $options');
+
 		var versionText = new FlxText(0, 0, 0, 'Auditor (v${Auditor.VERSION}) (INDEV)');
 		add(versionText);
 		versionText.alpha = 0.5;
@@ -38,23 +39,17 @@ class MenuState extends State
 		{
 			var optionText = new MenuText(this, option, i);
 			optionsTextGroup.add(optionText);
-			optionText.x = 32;
+
+			optionText.xOffset = 32;
 			optionText.yOffset = FlxG.height * 0.5;
 		}
 
 		add(selectionPiece = new MenuSelectionPiece(this));
-		selectionPiece.x = 12;
+
+		selectionPiece.xOffset = 12 * ((orientation == HORIZONTAL) ? -1 : 1);
 		selectionPiece.y = -selectionPiece.height * 2;
 
 		updateUI();
-
-		// @:privateAccess {
-		// 	trace(controls.inputsByAction);
-		// 	controls.keys.set(LEFT,[]);
-		// 	trace(controls.keys);
-		// 	controls.replaceMappings();
-		// 	trace(controls.inputsByAction);
-		// }
 	}
 
 	function changeSelection(amount:Int)
@@ -83,35 +78,35 @@ class MenuState extends State
 	{
 		super.update(elapsed);
 
-		if (controls.justPressed.UP)
-			changeSelection(-1);
+		if (orientation == VERTICAL)
+		{
+			if (controls.justPressed.UP)
+				changeSelection(-1);
 
-		if (controls.justPressed.DOWN)
-			changeSelection(1);
+			if (controls.justPressed.DOWN)
+				changeSelection(1);
+		}
+
+		if (orientation == HORIZONTAL)
+		{
+			if (controls.justPressed.LEFT)
+				changeSelection(-1);
+
+			if (controls.justPressed.RIGHT)
+				changeSelection(1);
+		}
 
 		if (controls.justPressed.ACCEPT)
 			acceptSelection();
+
+		if (controls.justPressed.LEAVE)
+			leave();
 	}
 
 	function acceptSelection()
 	{
 		trace(options[selection]);
-
-		switch (options[selection])
-		{
-			case PLAY:
-				FlxG.switchState(() -> new PlayState());
-
-			case ABOUT:
-				FlxG.switchState(() -> new AboutState());
-
-			case OPTIONS:
-				FlxG.switchState(() -> new OptionsState());
-
-			case QUIT:
-				#if sys
-				Sys.exit(0);
-				#end
-		}
 	}
+
+	function leave() {}
 }

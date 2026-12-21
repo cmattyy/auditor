@@ -13,6 +13,12 @@
       "version": "0.0.0"
     },
     {
+      "name": "hscript",
+      "type": "haxelib",
+      "dir": null,
+      "version": "2.7.0"
+    },
+    {
       "name": "hxcpp",
       "type": "git",
       "dir": null,

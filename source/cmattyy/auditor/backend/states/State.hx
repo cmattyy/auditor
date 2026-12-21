@@ -1,4 +1,4 @@
-package cmattyy.auditor.backend;
+package cmattyy.auditor.backend.states;
 
 
 class State extends FlxState
