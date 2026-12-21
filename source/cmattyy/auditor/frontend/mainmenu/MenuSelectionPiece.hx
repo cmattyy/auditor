@@ -8,7 +8,7 @@ class MenuSelectionPiece extends Sprite
 	{
 		super();
 
-		makeGraphicOptimized(24, 48, 0xFFFFF987);
+		makeGraphicOptimized(8, 48, 0xFFFFF987);
 
 		this.parent = parent;
 	}
@@ -18,6 +18,10 @@ class MenuSelectionPiece extends Sprite
 		if (parent == null)
 			return;
 
-		y = parent?.optionsTextGroup?.members[parent.selection]?.y ?? 0 - this.height;
+        final text = parent?.optionsTextGroup?.members[parent.selection];
+
+		y = text?.y ?? 0;
+		y -= text.height;
+		y += height * 0.5;
 	}
 }

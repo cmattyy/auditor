@@ -6,6 +6,7 @@ import flixel.text.FlxText;
 class MenuText extends FlxText
 {
 	public var parent(default, null):MenuState;
+    public var yOffset:Float = 0;
 
 	override public function new(parent:MenuState, text:String, id:Int, ?size:Null<Int> = 24)
 	{
@@ -21,5 +22,6 @@ class MenuText extends FlxText
 			return;
 
 		color = ((parent.selection == this.ID) ? FlxColor.YELLOW : FlxColor.WHITE);
+        y = yOffset + ((this.height * 2) * this.ID);
 	}
 }

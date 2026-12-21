@@ -38,10 +38,11 @@ class MenuState extends FlxState
 			var optionText = new MenuText(this, option, i);
 			optionsTextGroup.add(optionText);
 			optionText.x = 32;
+			optionText.yOffset = FlxG.height * 0.5;
 		}
 
 		add(selectionPiece = new MenuSelectionPiece(this));
-		selectionPiece.x = 8;
+		selectionPiece.x = 12;
 
 		updateUI();
 	}
