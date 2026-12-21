@@ -1,0 +1,27 @@
+---- AUDITOR TEAM ----
+
+CMattyy - Everything (so far)
+
+--- SPECIAL THANKS ---
+
+Zeekerss - Welcome to the Dark Place (Primary Inspiration)
+
+Friday Night Funkin' - (The reason I use HaxeFlixel)
+    By The Funkin' Crew Inc
+
+CoreCat - catcher (UI Inspiration)
+
+-------- MISC --------
+
+Haxe - Programming Language
+    By the Haxe Foundation
+
+HaxeFlixel - 2D Game Engine
+    By the HaxeFlixel organization
+    Founded by Beeblerox (github username)
+
+Lime + OpenFL - HaxeFlixel Backend
+    By the OpenFL organization
+
+flixel-controls - Controls Manager
+    By Geokureli (github username)

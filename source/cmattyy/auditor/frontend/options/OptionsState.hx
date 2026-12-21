@@ -2,9 +2,9 @@ package cmattyy.auditor.frontend.options;
 
 class OptionsState extends MenuState
 {
-	override public function new()
+	override public function new(ingame:Bool)
 	{
-		super(HORIZONTAL);
+		super();
 
 		options = [];
 

@@ -1,4 +1,4 @@
-package cmattyy.auditor.backend.states.menu;
+package cmattyy.auditor.backend.states.menu.objects;
 
 import flixel.util.FlxColor;
 import flixel.text.FlxText;
@@ -36,7 +36,7 @@ class MenuText extends FlxText
 		x = xOffset;
 		y = yOffset;
 
-		if (menu.orientation == VERTICAL)
+		if (menu.params?.orientation == VERTICAL)
 			y += ((this.height * 2) * this.ID);
 		else
 		{
@@ -49,12 +49,12 @@ class MenuText extends FlxText
 		if (!selected())
 			return;
 
-		if (menu.menuCamFollow != null && menu.menuCamEnabled)
+		if (menu.menuCamFollow != null && menu.params?.menuCam?.enabled)
 		{
-			if (menu.orientation == VERTICAL)
+			if (menu.params?.orientation == VERTICAL)
 				menu.menuCamFollow.y = y - size;
 
-			if (menu.orientation == HORIZONTAL)
+			if (menu.params?.orientation == HORIZONTAL)
 				menu.menuCamFollow.x = x - size;
 		}
 	}

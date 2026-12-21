@@ -1,0 +1,72 @@
+package cmattyy.auditor.backend.game;
+
+import flixel.input.mouse.FlxMouse;
+
+class Game
+{
+	public static var VERSION(get, never):String;
+
+	static function get_VERSION():String
+		return Auditor.VERSION;
+
+	public static var WIDTH(get, never):Null<Float>;
+
+	static function get_WIDTH():Null<Float>
+		return FlxG.width;
+
+	public static var HEIGHT(get, never):Null<Float>;
+
+	static function get_HEIGHT():Null<Float>
+		return FlxG.height;
+
+	public static var MOUSE(get, never):FlxMouse;
+
+	static function get_MOUSE():FlxMouse
+		return FlxG.mouse;
+
+	public static var MOUSE_ENABLED(get, set):Bool;
+
+	static function get_MOUSE_ENABLED():Bool
+		return MOUSE.enabled;
+
+	static function set_MOUSE_ENABLED(enabled:Bool):Bool
+		return MOUSE.enabled = MOUSE.visible = enabled;
+
+	static var dimensionMultiplicationCache(default, null):Array<GameDimensionMultCacheEntry> = [];
+
+	public static function dimensionMultiplication(dimension:GameDimension, multiplication:Float = 1):Null<Float>
+	{
+		for (entry in dimensionMultiplicationCache)
+			if (entry.dimension == dimension && entry.multiplication == multiplication)
+				return entry.value;
+
+		var entry:GameDimensionMultCacheEntry = {
+			dimension: dimension,
+			value: null,
+			multiplication: multiplication
+		};
+
+		switch (dimension)
+		{
+			case Width:
+				entry.value = WIDTH * multiplication;
+				dimensionMultiplicationCache.push(entry);
+				return entry.value;
+
+			case Height:
+				entry.value = HEIGHT * multiplication;
+				dimensionMultiplicationCache.push(entry);
+				return entry.value;
+		}
+
+		return null;
+	}
+
+	public static function dimensionMultiplications(multiplication:Float = 1):Array<Null<Float>>
+	{
+		return [
+			dimensionMultiplication(Width, multiplication),
+			dimensionMultiplication(Height, multiplication)
+		];
+	}
+}

@@ -7,10 +7,19 @@ class SubState extends FlxSubState
 	function get_controls():Controls
 		return Controls.instance;
 
+	public var mouse_enabled:Bool = false;
+
 	override function create()
 	{
 		super.create();
 
 		FlxG.inputs.addInput(controls);
+	}
+
+	override function update(elapsed:Float)
+	{
+		super.update(elapsed);
+
+		Game.MOUSE_ENABLED = mouse_enabled;
 	}
 }

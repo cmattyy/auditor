@@ -9,15 +9,16 @@ class Sprite extends FlxSprite
 		super(x, y);
 	}
 
-    public function makeGraphicOptimized(width:Float, height:Float, colour:FlxColor):Sprite
-    {
-        makeGraphic(1,1);
+	public function makeGraphicOptimized(width:Null<Float>, height:Null<Float>, ?colour:FlxColor):Sprite
+	{
+		makeGraphic(1, 1);
 
-        setGraphicSize(width,height);
-        updateHitbox();
+		setGraphicSize(width, height);
+		updateHitbox();
 
-        this.color = colour;
+		if (colour != null)
+			this.color = colour;
 
-        return this;
-    }
+		return this;
+	}
 }

@@ -25,6 +25,8 @@ class Controls extends FlxControls<Inputs>
 		RIGHT => [Key.RIGHT, Key.D],
 		ACCEPT => [Key.ENTER],
 		LEAVE => [Key.ESCAPE],
+		DEBUG_RELOAD => [Key.F5],
+		CREDITS_RELOAD => [Key.F1],
 	];
 
 	function getDefaultMappings():ActionMap<Inputs>

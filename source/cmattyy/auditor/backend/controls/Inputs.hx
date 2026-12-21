@@ -9,4 +9,7 @@ enum Inputs
 
 	ACCEPT;
 	LEAVE;
+
+	DEBUG_RELOAD;
+	CREDITS_RELOAD;
 }

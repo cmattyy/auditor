@@ -1,11 +1,11 @@
-package cmattyy.auditor.backend.states.menu;
+package cmattyy.auditor.backend.states.menu.interfce;
 
 import flixel.group.FlxSpriteGroup.FlxTypedSpriteGroup;
 
-@:allow(cmattyy.auditor.backend.states.menu.IMenuStateHandler)
+@:allow(cmattyy.auditor.backend.states.menu.interfce.IMenuStateHandler)
 interface IMenuState
 {
-	public var orientation(default, null):MenuOrientation;
+	public var params(default, null):MenuParams;
 
 	public var options(default, null):Array<String>;
 	public var optionsTextGroup(default, null):FlxTypedSpriteGroup<MenuText>;
@@ -15,8 +15,8 @@ interface IMenuState
 
     public var menuCam(default, null):FlxCamera;
     public var menuCamFollow(default, null):FlxObject;
-    public var menuCamEnabled:Bool;
 
+	public function refreshOptions():Void;
 	public function changeSelection(amount:Int):Void;
 	public function acceptSelection():Void;
 	public function leave():Void;

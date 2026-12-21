@@ -1,4 +1,4 @@
-package cmattyy.auditor.backend.states.menu;
+package cmattyy.auditor.backend.states.menu.objects;
 
 import flixel.util.FlxAxes;
 import flixel.math.FlxMath;
@@ -29,12 +29,16 @@ class MenuSelectionPiece extends Sprite
 
 		final text = menu?.optionsTextGroup?.members[menu.selection];
 
-		targetX = xOffset;
+		if (text != null)
+		{
+			targetX = xOffset;
+			targetY = yOffset;
 
-		if (menu.orientation == HORIZONTAL)
-			targetX += (text?.x ?? 0) - width * 0.5;
+			if (menu.params?.orientation == HORIZONTAL)
+				targetX += text.x - (width * 0.5);
 
-		targetY = yOffset + (text?.y ?? 0) - (text?.height ?? 0) + height * 0.5;
+			targetY += text.y - text.height + (height * 0.5);
+		}
 	}
 
 	public function snapTo(axes:FlxAxes)
@@ -54,11 +58,6 @@ class MenuSelectionPiece extends Sprite
 			x = FlxMath.lerp(this.x, targetX, 0.2);
 
 		if (targetY != null)
-		{
 			y = FlxMath.lerp(this.y, targetY, 0.2);
-
-			final mult = 10;
-			scale.set(8, (48 - mult) + ((targetY / this.y) * mult));
-		}
 	}
 }

@@ -6,7 +6,7 @@ class MainMenuState extends MenuState
 {
 	override public function new()
 	{
-		super(VERTICAL);
+		super();
 
 		options = [
 			MenuOptions.PLAY,
@@ -24,7 +24,7 @@ class MainMenuState extends MenuState
 		add(titleText);
 		titleText.setPosition(titleText.size * 0.5, titleText.size);
 
-		var versionText = new FlxText(titleText.x, titleText.y + titleText.height * 0.9, 0, '(v${Auditor.VERSION})', 8);
+		var versionText = new FlxText(titleText.x, titleText.y + titleText.height * 0.9, 0, '(v${Game.VERSION})', 8);
 		add(versionText);
 		versionText.alpha = 0.25;
 
@@ -32,7 +32,7 @@ class MainMenuState extends MenuState
 		add(creditText);
 		creditText.alpha = 0.25;
 		creditText.x = creditText.size;
-		creditText.y = FlxG.height - creditText.height - creditText.size;
+		creditText.y = Game.HEIGHT - creditText.height - creditText.size;
 	}
 
 	override function acceptSelection()
@@ -46,7 +46,7 @@ class MainMenuState extends MenuState
 			case MenuOptions.CREDITS:
 				FlxG.switchState(() -> new CreditsState());
 			case MenuOptions.OPTIONS:
-				FlxG.switchState(() -> new OptionsState());
+				FlxG.switchState(() -> new OptionsState(false));
 			case MenuOptions.QUIT:
 				#if sys Sys.exit(0); #end
 		}

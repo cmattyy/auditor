@@ -9,9 +9,7 @@ class PauseSubState extends MenuSubState
 {
 	override public function new()
 	{
-		super(HORIZONTAL, FlxColor.BLACK);
-
-		bgColor.alphaFloat = 0;
+		super({orientation: HORIZONTAL, menuCam: {enabled: true}});
 
 		options = [
 			PauseMenuOptions.RESUME,
@@ -19,8 +17,6 @@ class PauseSubState extends MenuSubState
 			PauseMenuOptions.OPTIONS,
 			PauseMenuOptions.LEAVE,
 		];
-
-		menuCamEnabled = true;
 	}
 
 	override function create()
@@ -51,7 +47,7 @@ class PauseSubState extends MenuSubState
 				FlxG.switchState(() -> new PlayState());
 
 			case PauseMenuOptions.OPTIONS:
-				FlxG.switchState(() -> new OptionsState());
+				FlxG.switchState(() -> new OptionsState(true));
 
 			case PauseMenuOptions.LEAVE:
 				FlxG.switchState(() -> new MainMenuState());

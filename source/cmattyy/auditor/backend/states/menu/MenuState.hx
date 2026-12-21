@@ -5,23 +5,22 @@ import flixel.group.FlxSpriteGroup.FlxTypedSpriteGroup;
 
 class MenuState extends State implements IMenuState
 {
-	public var orientation(default, null):MenuOrientation;
+	public var params(default, null):MenuParams;
 
 	public var options(default, null):Array<String> = [];
-	public var optionsTextGroup(default, null):FlxTypedSpriteGroup<MenuText> = new FlxTypedSpriteGroup<MenuText>();
+	public var optionsTextGroup(default, null):FlxTypedSpriteGroup<MenuText>;
 
 	public var selection(default, null):Int = 0;
 	public var selectionPiece(default, null):MenuSelectionPiece;
-	
-    public var menuCam(default, null):FlxCamera;
-    public var menuCamFollow(default, null):FlxObject;
-    public var menuCamEnabled:Bool = false;
 
-	override public function new(orientation:MenuOrientation)
+	public var menuCam(default, null):FlxCamera;
+	public var menuCamFollow(default, null):FlxObject;
+
+	override public function new(?params:MenuParams)
 	{
 		super();
 
-		this.orientation = orientation;
+		this.params = params;
 
 		this.handler = new IMenuStateHandler(this);
 	}
@@ -33,16 +32,24 @@ class MenuState extends State implements IMenuState
 		super.create();
 
 		handler.setup();
-
-		add(optionsTextGroup);
-		add(selectionPiece);
 	}
+
+	public function refreshOptions()
+		handler.refreshOptions();
 
 	public function changeSelection(amount:Int)
 		handler.changeSelection(amount);
 
 	public function updateUI()
+	{
 		handler.updateUI();
+
+		if (optionsTextGroup != null)
+			add(optionsTextGroup);
+
+		if (selectionPiece != null)
+			add(selectionPiece);
+	}
 
 	override function update(elapsed:Float)
 	{
@@ -51,16 +58,14 @@ class MenuState extends State implements IMenuState
 		handler.handleControls();
 	}
 
-	public function acceptSelection()
-	{
-		trace(options[selection]);
-	}
+	public function acceptSelection() {}
 
 	public function leave() {}
 
-	override function destroy() {
-		super.destroy();
-
+	override function destroy()
+	{
 		handler.destroy();
+
+		super.destroy();
 	}
 }
