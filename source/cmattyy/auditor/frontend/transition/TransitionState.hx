@@ -61,6 +61,9 @@ class TransitionState extends State
 		for (type => assetList in assets)
 			for (asset in assetList)
 				cacheAsset(type, asset);
+
+		if (assetCount == 0)
+			endTransition();
 	}
 
 	function cacheAsset(type:TransitionAssetType, assetPath:String)
