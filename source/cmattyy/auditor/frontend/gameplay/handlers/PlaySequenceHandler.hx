@@ -53,7 +53,7 @@ class PlaySequenceHandler implements IPlayHandler
 					play.parseEntryEvent(entry.event);
 
 				if (entry.target != null)
-					setSequence(entry.target);
+					setSequence(entry.target, true);
 			}
 	}
 

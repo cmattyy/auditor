@@ -45,15 +45,13 @@ class TransitionState extends State
 		if (this.params?.queryAssets != null)
 			for (type => array in assets)
 				assets.set(type, this.params.queryAssets(type) ?? []);
-
-		trace('Assets to cache: $assetCount');
 	}
 
 	override function create()
 	{
 		super.create();
 
-		cacheText = new FlxText(16, 16, Game.WIDTH - 32, 'Transitioning...', 32);
+		cacheText = new FlxText(16, 16, Game.WIDTH - 32, 'Transitioning...', 16);
 		add(cacheText);
 		cacheText.alignment = CENTER;
 		cacheText.screenCenter(Y);
@@ -83,7 +81,6 @@ class TransitionState extends State
 				FlxG.assets.getBitmapData(assetPath, true, FlxG.log.styles.error);
 		}
 
-		trace(assetPath);
 		cachedAssets++;
 
 		if (cachedAssets == assetCount)

@@ -40,7 +40,6 @@ class PlayState extends MenuState
 				if (sequenceHandler == null || soundscapeHandler == null)
 					return [];
 
-				trace(soundscapeHandler.audioToCache);
 				return soundscapeHandler.audioToCache;
 
 			case DATA:

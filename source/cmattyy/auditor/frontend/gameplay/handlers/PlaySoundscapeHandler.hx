@@ -86,7 +86,6 @@ class PlaySoundscapeHandler implements IPlayHandler
 				continue;
 
 			var audioFile = new Sound().load(path);
-
 			audio.push(audioFile);
 			FlxG.sound.list.add(audioFile);
 
@@ -94,7 +93,11 @@ class PlaySoundscapeHandler implements IPlayHandler
 			audioFile.volume = entry.volume;
 
 			@:privateAccess
-			audioFile.onComplete = () -> if (!audioFile.looped && !audioFile._paused) removeAudio(audioFile);
+			audioFile.onComplete = () -> if (!audioFile.looped && !audioFile._paused)
+			{
+				audio.remove(audioFile);
+				removeAudio(audioFile);
+			}
 
 			audioFile.play();
 
@@ -130,7 +133,10 @@ class PlaySoundscapeHandler implements IPlayHandler
 		}
 
 		for (audioFile in removeQueue)
+		{
+			audio.remove(audioFile);
 			removeAudio(audioFile);
+		}
 
 		refreshComplete = true;
 	}
@@ -172,15 +178,25 @@ class PlaySoundscapeHandler implements IPlayHandler
 	public function removeAudio(sound:Sound)
 	{
 		FlxG.sound.list.remove(sound);
-		audio.remove(sound);
-		sound.destroy();
-		sound = null;
+
+		try
+		{
+			sound.destroy();
+			sound = null;
+		}
+		catch (e)
+		{
+			trace(e);
+		}
 	}
 
 	public function clearSounds()
 	{
-		for (file in audio)
-			removeAudio(file);
+		if (audio.length < 1) return;
+
+		for (i in 0...audio.length)
+			removeAudio(audio[i]);
+		audio = [];
 	}
 
 	public function pauseSounds()
@@ -189,7 +205,10 @@ class PlaySoundscapeHandler implements IPlayHandler
 			if (audioFile != null)
 				audioFile.pause();
 			else
+			{
+				audio.remove(audioFile);
 				removeAudio(audioFile);
+			}
 	}
 
 	public function resumeSounds()
