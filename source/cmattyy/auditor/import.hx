@@ -11,7 +11,7 @@ import cmattyy.auditor.backend.macro.*;
 import cmattyy.auditor.backend.save.*;
 import cmattyy.auditor.backend.states.*;
 import cmattyy.auditor.backend.states.menu.*;
-import cmattyy.auditor.backend.states.menu.interfce.*;
+import cmattyy.auditor.backend.states.menu.imenu.*;
 import cmattyy.auditor.backend.states.menu.objects.*;
 import cmattyy.auditor.backend.states.menu.params.*;
 import cmattyy.auditor.backend.tools.*;

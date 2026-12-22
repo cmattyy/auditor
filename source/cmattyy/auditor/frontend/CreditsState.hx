@@ -46,7 +46,7 @@ class CreditsState extends State
 
 	function get_maxY():Null<Float>
 	{
-		return heightHalf + (creditsText.height * 0.5);
+		return heightHalf + (creditsText.height * 0.75);
 	}
 
 	function move(multiplier:Float = 1)

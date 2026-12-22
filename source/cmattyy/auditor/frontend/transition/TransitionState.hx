@@ -91,7 +91,7 @@ class TransitionState extends State
 	{
 		if (params.nextState != null)
 		{
-			FlxTimer.wait(1, () -> FlxG.switchState(() -> params.nextState));
+			FlxTimer.wait((assetCount == 0) ? 0 : 1, () -> FlxG.switchState(() -> params.nextState));
 			return;
 		}
 

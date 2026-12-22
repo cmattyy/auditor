@@ -59,6 +59,7 @@ class MainMenuState extends MenuState
 				TransitionState.switchState({nextState: new OptionsState(false),});
 
 			case MenuOptions.QUIT:
+				Save.instance.flush();
 				#if sys Sys.exit(0); #end
 		}
 	}

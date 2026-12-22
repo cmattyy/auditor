@@ -36,6 +36,9 @@ class PathTools
 	public static function uiPath(str:String):String
 		return 'ui/$str'.path();
 
+	public static function uiSoundPath(str:String):String
+		return 'sound/$str'.uiPath();
+
 	public static function txtExt(str:String):String
 		return '$str'.ext('txt');
 

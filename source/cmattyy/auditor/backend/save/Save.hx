@@ -23,7 +23,14 @@ class Save
 	{
 		FlxG.save.bind('Auditor', '.CMattyy');
 
-		// trace(FlxG.save.data);
+		if (FlxG.save.data.volume != null)
+			FlxG.sound.volume = FlxG.save.data.volume;
+
+		if (FlxG.save.data.mute != null)
+		{
+			FlxG.sound.muted = !FlxG.save.data.mute;
+			FlxG.sound.toggleMuted();
+		}
 
 		data ??= {};
 
@@ -32,7 +39,10 @@ class Save
 
 		trace(data);
 
-		Application.current.onExit.add(l -> flush());
+		Application.current.onExit.add(l ->
+		{
+			flush();
+		});
 	}
 
 	public function clear()
@@ -45,6 +55,10 @@ class Save
 			startingSequencePath: data.sequencePath ?? null,
 		};
 
+		FlxG.save.data.volume = FlxG.sound.volume;
+		FlxG.save.data.mute = FlxG.sound.muted;
+
+		// trace(FlxG.save.data);
 		FlxG.save.flush();
 	}
 }

@@ -4,11 +4,15 @@ CMattyy - Director, Programmer, Sound Designer
 
 ------- ASSETS -------
 
-Pixabay - Audio
+Pixabay - Sounds
         | Soft Rain Ambient
 
-Myinstants - Audio
+Myinstants - Sounds
         | Mobile Phone Vibration (Uploaded by niks_kips)
+
+bfxr.net - Sounds
+        | UI_confirm
+        | UI_select
 
 --- SPECIAL THANKS ---
 
@@ -25,6 +29,12 @@ CoreCat - catcher (UI Inspiration)
 
 -------- MISC --------
 
+flixel-controls - Controls Manager
+    By Geokureli (github username)
+
+Logarithmic Sound Curves
+    By ninjamuffin99
+
 Haxe - Programming Language
     By the Haxe Foundation
 
@@ -34,9 +44,6 @@ HaxeFlixel - 2D Game Engine
 
 Lime + OpenFL - HaxeFlixel Backend
     By the OpenFL organization
-
-flixel-controls - Controls Manager
-    By Geokureli (github username)
 
 Audacity 4 - Audio Editing
     By Muse Group + The Audacity Team

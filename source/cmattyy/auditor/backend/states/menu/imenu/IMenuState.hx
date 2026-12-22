@@ -1,4 +1,4 @@
-package cmattyy.auditor.backend.states.menu.interfce;
+package cmattyy.auditor.backend.states.menu.imenu;
 
 import flixel.group.FlxSpriteGroup.FlxTypedSpriteGroup;
 

@@ -1,5 +1,6 @@
-package cmattyy.auditor.backend.states.menu.interfce;
+package cmattyy.auditor.backend.states.menu.imenu;
 
+import flixel.sound.FlxSound;
 import flixel.group.FlxSpriteGroup.FlxTypedSpriteGroup;
 
 class IMenuStateHandler
@@ -149,6 +150,8 @@ class IMenuStateHandler
 			menu.selection = 0;
 
 		menu.updateUI();
+
+		FlxG.sound.play('UI_select'.uiSoundPath().oggExt());
 	}
 
 	public function updateUI()
@@ -196,7 +199,11 @@ class IMenuStateHandler
 		}
 
 		if (controls.justReleased.ACCEPT)
+		{
+			FlxG.sound.play('UI_confirm'.uiSoundPath().oggExt()).persist = true;
+
 			menu.acceptSelection();
+		}
 
 		if (controls.justReleased.LEAVE)
 			menu.leave();
