@@ -112,7 +112,7 @@ class PlayState extends MenuState
 
 			case 'ending', 'end':
 				trace('Ending: $suffix');
-				FlxG.switchState(() -> new EndingState(suffix));
+				TransitionState.switchState({nextState: new EndingState(suffix),});
 
 			default:
 				trace('Unimplemented entry event prefix: ${prefix}');

@@ -45,15 +45,15 @@ class EndingState extends MenuState
 		{
 			case EndingMenuOptions.NEW:
 				Save.instance.data.sequencePath = Save.instance.data.startingSequencePath = null;
-				FlxG.switchState(() -> new PlayState());
+				TransitionState.switchState({nextState: new PlayState(),});
 
 			case EndingMenuOptions.RESTART:
 				Save.instance.data.sequencePath = Save.instance.data.startingSequencePath;
-				FlxG.switchState(() -> new PlayState());
+				TransitionState.switchState({nextState: new PlayState(),});
 
 			case EndingMenuOptions.LEAVE:
 				resetPath(0);
-				FlxG.switchState(() -> new MainMenuState());
+				TransitionState.switchState({nextState: new MainMenuState(),});
 		}
 	}
 

@@ -1,5 +1,6 @@
 package cmattyy.auditor.frontend.transition;
 
+import flixel.util.FlxTimer;
 import flixel.text.FlxText;
 import openfl.media.Sound;
 import flixel.graphics.FlxGraphic;
@@ -20,6 +21,14 @@ class TransitionState extends State
 	var cachedAssets:Int = 0;
 
 	var cacheText:FlxText;
+
+	public static function switchState(params:TransitionData)
+	{
+		if (!(FlxG.state is TransitionState))
+			params.previousState ??= FlxG.state ?? null;
+		
+		FlxG.switchState(() -> new TransitionState(params));
+	}
 
 	override public function new(params:TransitionData)
 	{
@@ -82,7 +91,7 @@ class TransitionState extends State
 	{
 		if (params.nextState != null)
 		{
-			FlxG.switchState(() -> params.nextState);
+			FlxTimer.wait(1, () -> FlxG.switchState(() -> params.nextState));
 			return;
 		}
 
@@ -91,7 +100,7 @@ class TransitionState extends State
 
 		if (params.errorState != null)
 		{
-			FlxG.switchState(() -> params.errorState);
+			FlxTimer.wait(2, () -> FlxG.switchState(() -> params.errorState));
 			return;
 		}
 
@@ -100,7 +109,7 @@ class TransitionState extends State
 
 		if (params.previousState != null)
 		{
-			FlxG.switchState(() -> params.previousState);
+			FlxTimer.wait(2, () -> FlxG.switchState(() -> params.previousState));
 			return;
 		}
 

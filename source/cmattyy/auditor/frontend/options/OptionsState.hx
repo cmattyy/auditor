@@ -28,6 +28,6 @@ class OptionsState extends MenuState
 	{
 		super.leave();
 
-		FlxG.switchState(() -> new MainMenuState());
+		TransitionState.switchState({nextState: new MainMenuState(),});
 	}
 }

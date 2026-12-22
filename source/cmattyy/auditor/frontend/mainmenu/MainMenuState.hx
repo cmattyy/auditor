@@ -46,25 +46,17 @@ class MainMenuState extends MenuState
 		{
 			case MenuOptions.NEW:
 				Save.instance.data.sequencePath = Save.instance.data.startingSequencePath = null;
-
-				FlxG.switchState(() -> new TransitionState({
-					previousState: this,
-					nextState: new PlayState(),
-				}));
+				TransitionState.switchState({nextState: new PlayState(),});
 
 			case MenuOptions.CONTINUE:
 				Save.instance.data.startingSequencePath = Save.instance.data.sequencePath;
-
-				FlxG.switchState(() -> new TransitionState({
-					previousState: this,
-					nextState: new PlayState(),
-				}));
+				TransitionState.switchState({nextState: new PlayState(),});
 
 			case MenuOptions.CREDITS:
-				FlxG.switchState(() -> new CreditsState());
+				TransitionState.switchState({nextState: new CreditsState(),});
 
 			case MenuOptions.OPTIONS:
-				FlxG.switchState(() -> new OptionsState(false));
+				TransitionState.switchState({nextState: new OptionsState(false),});
 
 			case MenuOptions.QUIT:
 				#if sys Sys.exit(0); #end

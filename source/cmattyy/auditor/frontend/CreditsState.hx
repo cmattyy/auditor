@@ -79,6 +79,6 @@ class CreditsState extends State
 
 	function leave()
 	{
-		FlxG.switchState(() -> new MainMenuState());
+		TransitionState.switchState({nextState: new MainMenuState(),});
 	}
 }
