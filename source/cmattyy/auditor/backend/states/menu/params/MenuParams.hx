@@ -6,4 +6,5 @@ typedef MenuParams =
     var ?menuCam:MenuCamMenuParams;
     var ?selectionPiece:SelectionPieceMenuParams;
     var ?optionText:OptionTextMenuParams;
+    var ?sounds:SoundsMenuParams;
 }

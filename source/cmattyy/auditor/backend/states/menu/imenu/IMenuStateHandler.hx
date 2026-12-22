@@ -1,6 +1,5 @@
 package cmattyy.auditor.backend.states.menu.imenu;
 
-import flixel.sound.FlxSound;
 import flixel.group.FlxSpriteGroup.FlxTypedSpriteGroup;
 
 class IMenuStateHandler
@@ -30,12 +29,32 @@ class IMenuStateHandler
 		menu.params.menuCam.enabled ??= false;
 
 		menu.params.optionText ??= {};
-		menu.params.optionText.xOffset ??= null;
-		menu.params.optionText.yOffset ??= null;
+		menu.params.optionText.xOffset ??= 32;
+		menu.params.optionText.yOffset ??= Game.dimensionMultiplication(Height, 0.5);
 
 		menu.params.selectionPiece ??= {};
-		menu.params.selectionPiece.xOffset ??= null;
-		menu.params.selectionPiece.yOffset ??= null;
+
+		final orientationMult = ((menu.params?.orientation == HORIZONTAL) ? -1 : 1);
+		menu.params.selectionPiece.xOffset ??= 12 * orientationMult;
+
+		menu.params.selectionPiece.yOffset ??= 0;
+
+		menu.params.sounds ??= {};
+		menu.params.sounds.enabled ??= true;
+
+		if (menu.params.sounds.confirmSound != null)
+		{
+			menu.params.sounds.confirmSound.filename ??= 'UI_confirm';
+			menu.params.sounds.confirmSound.looped ??= false;
+			menu.params.sounds.confirmSound.volume ??= 1.0;
+		}
+
+		if (menu.params.sounds.selectSound != null)
+		{
+			menu.params.sounds.selectSound.filename ??= 'UI_select';
+			menu.params.sounds.selectSound.looped ??= false;
+			menu.params.sounds.selectSound.volume ??= 1.0;
+		}
 
 		if (menu.params?.menuCam?.enabled)
 		{
@@ -95,8 +114,8 @@ class IMenuStateHandler
 				var optionText = new MenuText(menu, option, i - offset);
 				menu.optionsTextGroup.add(optionText);
 
-				optionText.xOffset = menu.params?.optionText?.xOffset ?? 32;
-				optionText.yOffset = menu.params?.optionText?.yOffset ?? Game.dimensionMultiplication(Height, 0.5);
+				optionText.xOffset = menu.params?.optionText?.xOffset;
+				optionText.yOffset = menu.params?.optionText?.yOffset;
 			}
 		}
 
@@ -110,9 +129,8 @@ class IMenuStateHandler
 				menu.selectionPiece.y = -menu.selectionPiece.height * 2;
 			}
 
-			final orientationMult = ((menu.params?.orientation == HORIZONTAL) ? -1 : 1);
-			menu.selectionPiece.xOffset = menu.params?.selectionPiece?.xOffset ?? 12 * orientationMult;
-			menu.selectionPiece.yOffset = menu.params?.selectionPiece?.yOffset ?? 0;
+			menu.selectionPiece.xOffset = menu.params?.selectionPiece?.xOffset;
+			menu.selectionPiece.yOffset = menu.params?.selectionPiece?.yOffset;
 
 			menu.updateUI();
 
@@ -151,7 +169,8 @@ class IMenuStateHandler
 
 		menu.updateUI();
 
-		FlxG.sound.play('UI_select'.uiSoundPath().oggExt());
+		if (menu.params?.sounds?.enabled && menu.params?.sounds?.selectSound != null)
+			SoundManager.playSound(menu.params?.sounds?.selectSound);
 	}
 
 	public function updateUI()
@@ -200,7 +219,8 @@ class IMenuStateHandler
 
 		if (controls.justReleased.ACCEPT)
 		{
-			FlxG.sound.play('UI_confirm'.uiSoundPath().oggExt()).persist = true;
+			if (menu.params?.sounds?.enabled)
+				SoundManager.playSound(menu.params?.sounds?.confirmSound);
 
 			menu.acceptSelection();
 		}

@@ -18,6 +18,9 @@ class PlayState extends MenuState
 		super({
 			optionText: {
 				yOffset: Game.dimensionMultiplication(Height, 0.7),
+			},
+			sounds: {
+				confirmSound: null,
 			}
 		});
 

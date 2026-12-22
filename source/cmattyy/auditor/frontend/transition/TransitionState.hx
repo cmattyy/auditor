@@ -2,10 +2,6 @@ package cmattyy.auditor.frontend.transition;
 
 import flixel.util.FlxTimer;
 import flixel.text.FlxText;
-import openfl.media.Sound;
-import flixel.graphics.FlxGraphic;
-import flixel.sound.FlxSound;
-import lime.utils.AssetType;
 
 class TransitionState extends State
 {

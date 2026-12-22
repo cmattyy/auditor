@@ -16,24 +16,26 @@ bfxr.net - Sounds
 
 --- SPECIAL THANKS ---
 
-Welcome to the Dark Place (Gameplay Inspiration)
+Welcome to the Dark Place - Gameplay Inspiration
     By Zeekerss
 
-Five Nights At Freddy's - (Gameplay Inspiration)
+Five Nights At Freddy's - Gameplay Inspiration
     By Scott Cawthon
 
-Friday Night Funkin' - (The reason I use HaxeFlixel)
+Friday Night Funkin' - The reason I use HaxeFlixel
     By The Funkin' Crew Inc
 
 CoreCat - catcher (UI Inspiration)
+
+Requazar - Reminding me of script files 😭
 
 -------- MISC --------
 
 flixel-controls - Controls Manager
     By Geokureli (github username)
 
-Logarithmic Sound Curves
-    By ninjamuffin99
+Logarithmic Sound Curves for volume control
+    Code for the curves is from ninjamuffin99
 
 Haxe - Programming Language
     By the Haxe Foundation

@@ -31,4 +31,16 @@ class Sound extends FlxSound
 			LabelValuePair.weak("volume", volume)
 		]);
 	}
+
+	public function applyParams(params:SoundParams):Sound
+	{
+		if (params == null || params.filename == null) return this;
+
+		load(params.filename);
+
+		volume = params.volume ?? 1;
+		looped = params.looped ?? false;
+
+		return this;
+	}
 }

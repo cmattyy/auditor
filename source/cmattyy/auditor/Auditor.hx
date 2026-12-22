@@ -1,6 +1,5 @@
 package cmattyy.auditor;
 
-import flixel.sound.FlxSoundGroup;
 import openfl.events.Event;
 
 class Auditor extends FlxGame
