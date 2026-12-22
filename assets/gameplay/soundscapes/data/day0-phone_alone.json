@@ -1,0 +1,19 @@
+{
+    "soundscape": [
+        {
+            "file": "myinstants_mobile_phone_vibration",
+            "volume": 0.6,
+            "looping": true,
+            "effects": [
+                {
+                    "effect": "fade",
+                    "data": {
+                        "fadeIn": true,
+                        "fadeFrom": 0.0,
+                        "fadeDuration": 5
+                    }
+                }
+            ]
+        }
+    ]
+}

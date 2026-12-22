@@ -2,5 +2,5 @@ package cmattyy.auditor.backend.states.menu.params;
 
 typedef MenuCamMenuParams =
 {
-	var ?enabled:Bool;
+	var ?enabled:Null<Bool>;
 }

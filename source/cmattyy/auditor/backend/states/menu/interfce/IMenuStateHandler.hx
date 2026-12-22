@@ -4,9 +4,7 @@ import flixel.group.FlxSpriteGroup.FlxTypedSpriteGroup;
 
 class IMenuStateHandler
 {
-	public var initalized(default, null):Bool;
-
-	public var menu(default, null):IMenuState;
+	public var menu:IMenuState;
 
 	public var controls(get, never):Controls;
 
@@ -16,21 +14,12 @@ class IMenuStateHandler
 	public function new(menu:IMenuState)
 	{
 		this.menu = menu;
-		this.initalized = false;
 	}
 
-	public function setup(sub:Bool = false)
+	public function setup(sub:Null<Bool> = false)
 	{
 		if (menu == null)
 			return;
-
-		if (!this.initalized)
-		{
-			var menutype = ((sub) ? 'Submenu' : 'Menu');
-
-			FlxG.log.add('$menutype Params: ${menu.params}');
-			FlxG.log.add('$menutype Options: ${menu.options}');
-		}
 
 		menu.params ??= {orientation: null};
 
@@ -73,8 +62,6 @@ class IMenuStateHandler
 
 		if (menu.menuCam != null && menu.params?.menuCam?.enabled)
 			menu.menuCam.snapToTarget();
-
-		this.initalized = true;
 	}
 
 	public function refreshOptions()
@@ -93,14 +80,24 @@ class IMenuStateHandler
 		menu.optionsTextGroup.clear();
 
 		if (menu.options != null)
+		{
+			var offset = 0;
+
 			for (i => option in menu.options)
 			{
-				var optionText = new MenuText(menu, option, i);
+				if (option == null)
+				{
+					offset++;
+					continue;
+				}
+
+				var optionText = new MenuText(menu, option, i - offset);
 				menu.optionsTextGroup.add(optionText);
 
 				optionText.xOffset = menu.params?.optionText?.xOffset ?? 32;
 				optionText.yOffset = menu.params?.optionText?.yOffset ?? Game.dimensionMultiplication(Height, 0.5);
 			}
+		}
 
 		if (menu.options.length > 0)
 		{

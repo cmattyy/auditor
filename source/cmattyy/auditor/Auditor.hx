@@ -14,6 +14,7 @@ class Auditor extends FlxGame
 	override function create(_:Event)
 	{
 		Controls.instance = new Controls('Primary');
+		Save.instance = new Save();
 
 		super.create(_);
 	}

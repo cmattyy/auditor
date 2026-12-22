@@ -1,0 +1,18 @@
+{
+    "statement": "Yes.",
+    "options": [
+        {
+            "option": "Okay...",
+            "target": "day0/layer_3/answer"
+        },
+        {
+            "option": "",
+            "target": "day0/layer_4/opportunity_lost"
+        }
+    ],
+    "tags": [
+        {
+            "tag": "stop_soundscape"
+        }
+    ]
+}

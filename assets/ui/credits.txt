@@ -1,6 +1,14 @@
 ---- AUDITOR TEAM ----
 
-CMattyy - Everything (so far)
+CMattyy - Director, Programmer, Sound Designer
+
+------- ASSETS -------
+
+Pixabay - Audio
+        | Soft Rain Ambient
+
+Myinstants - Audio
+        | Mobile Phone Vibration (Uploaded by niks_kips)
 
 --- SPECIAL THANKS ---
 
@@ -25,3 +33,6 @@ Lime + OpenFL - HaxeFlixel Backend
 
 flixel-controls - Controls Manager
     By Geokureli (github username)
+
+Audacity 4 - Audio Editing
+    By Muse Group + The Audacity Team

@@ -9,14 +9,14 @@ class CreditsState extends State
 	var credits:Array<String> = [];
 	var creditsText:FlxTypedSpriteGroup<FlxText>;
 
-	public var menuCam(default, null):FlxCamera;
-	public var menuCamFollow(default, null):FlxObject;
+	public var menuCam:FlxCamera;
+	public var menuCamFollow:FlxObject;
 
 	override function create()
 	{
 		super.create();
 
-		credits = Assets.getText('credits'.uiPath().txtExt()).linebreakSplit();
+		credits = 'credits'.uiPath().txtExt().getText().linebreakSplit();
 
 		FlxG.cameras.add(menuCam = new FlxCamera(), false);
 		final dimensions = Game.dimensionMultiplications(0.5);

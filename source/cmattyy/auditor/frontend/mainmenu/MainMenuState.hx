@@ -5,15 +5,19 @@ import flixel.text.FlxText;
 class MainMenuState extends MenuState
 {
 	override public function new()
-	{
-		super();
+	{		
+		super({optionText: {yOffset: Game.dimensionMultiplication(Height, 0.45)}});
+
 
 		options = [
-			MenuOptions.PLAY,
+			MenuOptions.NEW,
 			MenuOptions.CREDITS,
 			MenuOptions.OPTIONS,
 			#if sys MenuOptions.QUIT, #end
 		];
+
+		if (Save.instance.data?.sequencePath != null)
+			options.insert(1, MenuOptions.CONTINUE);
 	}
 
 	override function create()
@@ -41,12 +45,21 @@ class MainMenuState extends MenuState
 
 		switch (options[selection])
 		{
-			case MenuOptions.PLAY:
+			case MenuOptions.NEW:
+				Save.instance.data.sequencePath = null;
+				Save.instance.data.startingSequencePath = null;
 				FlxG.switchState(() -> new PlayState());
+
+			case MenuOptions.CONTINUE:
+				Save.instance.data.startingSequencePath = Save.instance.data.sequencePath;
+				FlxG.switchState(() -> new PlayState());
+
 			case MenuOptions.CREDITS:
 				FlxG.switchState(() -> new CreditsState());
+
 			case MenuOptions.OPTIONS:
 				FlxG.switchState(() -> new OptionsState(false));
+
 			case MenuOptions.QUIT:
 				#if sys Sys.exit(0); #end
 		}

@@ -5,7 +5,7 @@ import flixel.text.FlxText;
 
 class MenuText extends FlxText
 {
-	public var menu(default, null):IMenuState;
+	public var menu:IMenuState;
 
 	public var xOffset:Float = 0;
 	public var yOffset:Float = 0;

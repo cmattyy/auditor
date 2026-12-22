@@ -7,7 +7,7 @@ class SubState extends FlxSubState
 	function get_controls():Controls
 		return Controls.instance;
 
-	public var mouse_enabled:Bool = false;
+	public var mouse_enabled:Null<Bool> = false;
 
 	override function create()
 	{

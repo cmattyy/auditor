@@ -5,16 +5,16 @@ import flixel.group.FlxSpriteGroup.FlxTypedSpriteGroup;
 
 class MenuState extends State implements IMenuState
 {
-	public var params(default, null):MenuParams;
+	public var params:MenuParams;
 
-	public var options(default, null):Array<String> = [];
-	public var optionsTextGroup(default, null):FlxTypedSpriteGroup<MenuText>;
+	public var options:Array<String> = [];
+	public var optionsTextGroup:FlxTypedSpriteGroup<MenuText>;
 
-	public var selection(default, null):Int = 0;
-	public var selectionPiece(default, null):MenuSelectionPiece;
+	public var selection:Int = 0;
+	public var selectionPiece:MenuSelectionPiece;
 
-	public var menuCam(default, null):FlxCamera;
-	public var menuCamFollow(default, null):FlxObject;
+	public var menuCam:FlxCamera;
+	public var menuCamFollow:FlxObject;
 
 	override public function new(?params:MenuParams)
 	{

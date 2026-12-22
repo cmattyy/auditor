@@ -1,16 +1,79 @@
 package cmattyy.auditor.backend.tools;
 
+import haxe.io.Path;
+import haxe.Json;
+import lime.utils.Assets;
+
 class PathTools
 {
-	public static function path(str:String)
+	public static function file(str:String):String
+		return new Path(str).file;
+
+	public static function path(str:String):String
 		return 'assets/$str';
 
-	public static function ext(str:String, ext:String)
+	public static function ext(str:String, ext:String):String
 		return '$str.$ext';
 
-	public static function uiPath(str:String)
+	public static function gameplayPath(str:String):String
+		return 'gameplay/$str'.path();
+
+	public static function gameplayEndingsPath(str:String):String
+		return 'endings/$str'.gameplayPath();
+
+	public static function gameplaySequencesPath(str:String):String
+		return 'sequences/$str'.gameplayPath();
+
+	public static function gameplaySoundscapesPath(str:String):String
+		return 'soundscapes/$str'.gameplayPath();
+
+	public static function gameplaySoundscapesDataPath(str:String):String
+		return 'data/$str'.gameplaySoundscapesPath();
+
+	public static function gameplaySoundscapesSoundPath(str:String):String
+		return 'sound/$str'.gameplaySoundscapesPath();
+
+	public static function uiPath(str:String):String
 		return 'ui/$str'.path();
 
-	public static function txtExt(str:String)
+	public static function txtExt(str:String):String
 		return '$str'.ext('txt');
+
+	public static function oggExt(str:String):String
+		return '$str'.ext('ogg');
+
+	public static function jsonExt(str:String):String
+		return '$str'.ext('json');
+
+	public static function exists(path:String):Null<Bool>
+		return Assets.exists(path);
+
+	public static function getText(path:String):String
+	{
+		try
+		{
+			return Assets.getText(path);
+		}
+		catch (e)
+		{
+			trace('Text grabbing error: $e');
+			return null;
+		}
+	}
+
+	public static function jsonParse(path:String):Dynamic
+	{
+		try
+		{
+			return Json.parse(path);
+		}
+		catch (e)
+		{
+			trace('Json parsing error: $e');
+			return null;
+		}
+	}
+
+	public static function getJson(path:String):Dynamic
+		return path.getText().jsonParse();
 }

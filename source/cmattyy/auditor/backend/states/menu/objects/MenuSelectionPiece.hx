@@ -5,10 +5,10 @@ import flixel.math.FlxMath;
 
 class MenuSelectionPiece extends Sprite
 {
-	public var menu(default, null):IMenuState;
+	public var menu:IMenuState;
 
-	public var targetX(default, null):Null<Float> = 0;
-	public var targetY(default, null):Null<Float> = 0;
+	public var targetX:Null<Float> = 0;
+	public var targetY:Null<Float> = 0;
 
 	public var xOffset:Float = 0;
 	public var yOffset:Float = 0;

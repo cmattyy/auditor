@@ -1,0 +1,18 @@
+{
+    "statement": "Yes.",
+    "options": [
+        {
+            "option": "Answer.",
+            "target": "day0/layer_2/answer"
+        },
+        {
+            "option": "Why?",
+            "target": "day0/layer_3/why"
+        }
+    ],
+    "tags": [
+        {
+            "tag": "pause_soundscape"
+        }
+    ]
+}

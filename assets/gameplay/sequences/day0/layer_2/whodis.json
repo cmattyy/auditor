@@ -1,0 +1,14 @@
+{
+    "statement": "You think to last week, You were being interviewed for a security job for a containment facility that pays $450 every work day, which is every day",
+    "options": [
+        {
+            "option": "Answer.",
+            "target": "day0/layer_2/answer"
+        },
+        {
+            "option": "Do I really need to?",
+            "target": "day0/layer_3/do_i_gotta"
+        }
+    ],
+    "tags": []
+}

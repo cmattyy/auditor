@@ -1,0 +1,21 @@
+{
+    "statement": "You think to last week quickly, You were being interviewed for a security job for a containment facility that pays $450 every work day, which is every day",
+    "options": [
+        {
+            "option": "ANSWER!",
+            "target": "day0/layer_3/answer"
+        },
+        {
+            "option": "Do I really need to?",
+            "target": "day0/layer_4/do_i_gotta_gotta"
+        }
+    ],
+    "tags": [
+        {
+            "tag": "set_soundscape",
+            "data": {
+                "soundscape": "day0-phone_alone"
+            }
+        }
+    ]
+}

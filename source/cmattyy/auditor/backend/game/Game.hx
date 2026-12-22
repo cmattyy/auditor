@@ -24,18 +24,20 @@ class Game
 	static function get_MOUSE():FlxMouse
 		return FlxG.mouse;
 
-	public static var MOUSE_ENABLED(get, set):Bool;
+	public static var MOUSE_ENABLED(get, set):Null<Bool>;
 
-	static function get_MOUSE_ENABLED():Bool
+	static function get_MOUSE_ENABLED():Null<Bool>
 		return MOUSE.enabled;
 
-	static function set_MOUSE_ENABLED(enabled:Bool):Bool
+	static function set_MOUSE_ENABLED(enabled:Null<Bool>):Null<Bool>
 		return MOUSE.enabled = MOUSE.visible = enabled;
 
-	static var dimensionMultiplicationCache(default, null):Array<GameDimensionMultCacheEntry> = [];
+	static var dimensionMultiplicationCache:Array<GameDimensionMultCacheEntry> = [];
 
 	public static function dimensionMultiplication(dimension:GameDimension, multiplication:Float = 1):Null<Float>
 	{
+		if (dimensionMultiplicationCache == null) dimensionMultiplicationCache = [];
+
 		for (entry in dimensionMultiplicationCache)
 			if (entry.dimension == dimension && entry.multiplication == multiplication)
 				return entry.value;

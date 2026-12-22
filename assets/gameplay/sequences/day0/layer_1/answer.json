@@ -1,0 +1,14 @@
+{
+    "statement": "You're on time, nice",
+    "options": [
+        {
+            "option": "Stare",
+            "event": "ending_2"
+        }
+    ],
+    "tags": [
+        {
+            "tag": "stop_soundscape"
+        }
+    ]
+}

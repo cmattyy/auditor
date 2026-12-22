@@ -44,6 +44,7 @@ class PauseSubState extends MenuSubState
 			case PauseMenuOptions.RESUME:
 				close();
 			case PauseMenuOptions.RESTART:
+				Save.instance.data.sequencePath = Save.instance.data.startingSequencePath;
 				FlxG.switchState(() -> new PlayState());
 
 			case PauseMenuOptions.OPTIONS:

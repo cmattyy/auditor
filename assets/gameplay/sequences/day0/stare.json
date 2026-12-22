@@ -1,0 +1,25 @@
+{
+    "statement": "Your phone starts vibrating.\nThe call is from a \"JOB 'AM I HIRED?' PERSON\"",
+    "options": [
+        {
+            "option": "Answer",
+            "target": "day0/layer_1/answer"
+        },
+        {
+            "option": "Do I really need to?",
+            "target": "day0/layer_2/do_i_gotta"
+        },
+        {
+            "option": "Who's that again?",
+            "target": "day0/layer_2/whodis"
+        }
+    ],
+    "tags": [
+        {
+            "tag": "set_soundscape",
+            "data": {
+                "soundscape": "day0-phone"
+            }
+        }
+    ]
+}

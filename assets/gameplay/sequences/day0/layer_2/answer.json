@@ -1,0 +1,14 @@
+{
+    "statement": "You're a little late but it's okay",
+    "options": [
+        {
+            "option": "Stare",
+            "event": "ending_2"
+        }
+    ],
+    "tags": [
+        {
+            "tag": "stop_soundscape"
+        }
+    ]
+}

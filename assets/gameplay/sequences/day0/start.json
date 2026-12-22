@@ -1,0 +1,17 @@
+{
+    "statement": "It's 6:56 PM, You're laying in bed, staring at the ceiling.",
+    "options": [
+        {
+            "option": "Stare",
+            "target": "day0/stare"
+        }
+    ],
+    "tags": [
+        {
+            "tag": "set_soundscape",
+            "data": {
+                "soundscape": "day0-intro"
+            }
+        }
+    ]
+}

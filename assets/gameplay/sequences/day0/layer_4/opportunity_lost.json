@@ -1,0 +1,14 @@
+{
+    "statement": "The phone stops vibrating...\n\nDoesn't matter now...",
+    "options": [
+        {
+            "option": "Shit.",
+            "event": "ending_1"
+        }
+    ],
+    "tags": [
+        {
+            "tag": "stop_soundscape"
+        }
+    ]
+}
