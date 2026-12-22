@@ -49,7 +49,7 @@ class CreditsState extends State
 		return heightHalf + (creditsText.height * 0.75);
 	}
 
-	function move(multiplier:Float = 1)
+	function move(multiplier:Null<Float> = 1)
 	{
 		menuCamFollow.y += multiplier * 10;
 

@@ -7,10 +7,10 @@ class MenuText extends FlxText
 {
 	public var menu:IMenuState;
 
-	public var xOffset:Float = 0;
-	public var yOffset:Float = 0;
+	public var xOffset:Null<Float> = 0;
+	public var yOffset:Null<Float> = 0;
 
-	override public function new(menu:IMenuState, text:String, id:Int, ?size:Null<Int> = 24)
+	override public function new(menu:IMenuState, text:String, id:Null<Int>, ?size:Null<Int> = 24)
 	{
 		super(0, 0, 0, text, size ?? 24);
 

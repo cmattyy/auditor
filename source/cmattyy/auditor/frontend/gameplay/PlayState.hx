@@ -11,7 +11,7 @@ class PlayState extends MenuState
 
 	public var novelText:FlxText;
 
-	public var paused(default, null):Bool = false;
+	public var paused(default, null):Null<Bool> = false;
 
 	override public function new()
 	{
@@ -78,6 +78,8 @@ class PlayState extends MenuState
 		paused = true;
 		soundscapeHandler.pauseSounds();
 		openSubState(new PauseSubState());
+
+		ScriptBox.instance.call('onPause', []);
 	}
 
 	override function closeSubState()
@@ -88,6 +90,8 @@ class PlayState extends MenuState
 		{
 			soundscapeHandler.resumeSounds();
 			paused = false;
+
+			ScriptBox.instance.call('onUnpause', []);
 		}
 	}
 
@@ -96,6 +100,7 @@ class PlayState extends MenuState
 		super.acceptSelection();
 
 		sequenceHandler.accept(options[selection]);
+		ScriptBox.instance.call('onAcceptSelection', [new PlayPickOptionScriptEvent(options[selection])]);
 	}
 
 	public function parseEntryEvent(event:String)
@@ -106,6 +111,8 @@ class PlayState extends MenuState
 
 		split.remove(split[0]);
 		final suffix = split.join('_');
+
+		ScriptBox.instance.call('onParseEntryEvent', [new PlayParseEntryEventScriptEvent(prefix, suffix)]);
 
 		switch (prefix)
 		{

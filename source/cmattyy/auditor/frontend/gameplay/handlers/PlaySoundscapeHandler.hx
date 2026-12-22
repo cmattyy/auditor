@@ -15,7 +15,7 @@ class PlaySoundscapeHandler implements IPlayHandler
 	function get_files():Array<String>
 		return [for (file in audio) file.filename];
 
-	public var refreshComplete:Bool = false;
+	public var refreshComplete:Null<Bool> = false;
 
 	public var audioToCache:Array<String> = [];
 
@@ -24,7 +24,7 @@ class PlaySoundscapeHandler implements IPlayHandler
 		this.play = play;
 	}
 
-	public function parseSequenceTags(tags:Array<PlaySequenceTagData>, ?fullyInit:Bool = true)
+	public function parseSequenceTags(tags:Array<PlaySequenceTagData>, ?fullyInit:Null<Bool> = true)
 	{
 		if (audio == null)
 			this.audio = [];
@@ -51,7 +51,7 @@ class PlaySoundscapeHandler implements IPlayHandler
 		}
 	}
 
-	public function setSoundscape(soundscape:String, ?fullyInit:Bool = true)
+	public function setSoundscape(soundscape:String, ?fullyInit:Null<Bool> = true)
 	{
 		audioToCache = [];
 

@@ -37,6 +37,9 @@ flixel-controls - Controls Manager
 Logarithmic Sound Curves for volume control
     Code for the curves is from ninjamuffin99
 
+hxscript - Scripting
+    By MeguminBOT
+
 Haxe - Programming Language
     By the Haxe Foundation
 

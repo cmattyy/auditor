@@ -4,7 +4,7 @@ import flixel.util.FlxColor;
 
 class Sprite extends FlxSprite
 {
-	public function new(x:Float = 0.0, y:Float = 0.0)
+	public function new(x:Null<Float> = 0.0, y:Null<Float> = 0.0)
 	{
 		super(x, y);
 	}

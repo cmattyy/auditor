@@ -1,0 +1,41 @@
+import flixel.FlxState;
+import cmattyy.auditor.backend.scripting.events.FlxGScriptEvents.GamePreStateCreateScriptEvent;
+import cmattyy.auditor.backend.scripting.events.FlxGScriptEvents.GameResizedScriptEvent;
+import cmattyy.auditor.backend.scripting.events.PlayScriptEvents.PlayPickOptionScriptEvent;
+import cmattyy.auditor.backend.scripting.events.PlayScriptEvents.PlayParseEntryEventScriptEvent;
+
+// Script.hx
+
+function onAdded() {}
+function onRemoved() {}
+
+function toString():String
+{
+	return null;
+}
+
+// FlxG.signals
+
+function onGameResized(event:GameResizedScriptEvent) {}
+function onPreStateCreate(event:GamePreStateCreateScriptEvent) {}
+function onFocusGained() {}
+function onFocusLost() {}
+function onPreDraw() {}
+function onPostDraw() {}
+function onPreGameReset() {}
+function onPostGameReset() {}
+function onPreGameStart() {}
+function onPostGameStart() {}
+function onPreStateSwitch() {}
+function onPostStateSwitch() {}
+function onPreUpdate() {}
+function onPostUpdate() {}
+
+// gameplay
+
+function onPause() {}
+function onUnpause() {}
+function onAcceptSelection(event:PlayPickOptionScriptEvent) {}
+function onParseEntryEvent(event:PlayParseEntryEventScriptEvent) {}
+function onSequenceSet(event:PlaySetSequenceScriptEvent) {}
+function onParseSequenceTags(event:PlayParseSequenceTagsScriptEvent) {}

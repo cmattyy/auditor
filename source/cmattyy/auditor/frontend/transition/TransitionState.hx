@@ -9,12 +9,12 @@ class TransitionState extends State
 
 	var assets:Map<TransitionAssetType, Array<String>> = [DATA => [], IMAGE => [], AUDIO => [],];
 
-	var assetCount(get, never):Int;
+	var assetCount(get, never):Null<Int>;
 
-	function get_assetCount():Int
+	function get_assetCount():Null<Int>
 		return assets.arrayMapLength();
 
-	var cachedAssets:Int = 0;
+	var cachedAssets:Null<Int> = 0;
 
 	var cacheText:FlxText;
 

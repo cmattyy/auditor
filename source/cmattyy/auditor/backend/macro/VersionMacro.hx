@@ -1,8 +1,5 @@
 package cmattyy.auditor.backend.macro;
 
-#if sys
-import sys.io.File;
-#end
 import haxe.macro.Context;
 
 class VersionMacro

@@ -153,7 +153,7 @@ class IMenuStateHandler
 		}
 	}
 
-	public function changeSelection(amount:Int)
+	public function changeSelection(amount:Null<Int>)
 	{
 		if (menu == null)
 			return;

@@ -12,7 +12,7 @@ class PlaySequenceHandler implements IPlayHandler
 		this.play = play;
 	}
 
-	public function setSequence(newSequence:String, ?fullyInit:Bool = true)
+	public function setSequence(newSequence:String, ?fullyInit:Null<Bool> = true)
 	{
 		sequence = PlaySequenceManager.getSequence(newSequence);
 		sequenceID = newSequence;
@@ -39,6 +39,8 @@ class PlaySequenceHandler implements IPlayHandler
 			parseSequenceTags(sequence.tags);
 			play.soundscapeHandler.parseSequenceTags(sequence.tags, fullyInit);
 		}
+
+		ScriptBox.instance.call('onSequenceSet', [new PlaySetSequenceScriptEvent(sequenceID, sequence)]);
 	}
 
 	public function refreshSequence()
@@ -57,5 +59,8 @@ class PlaySequenceHandler implements IPlayHandler
 			}
 	}
 
-	public function parseSequenceTags(tags:Array<PlaySequenceTagData>) {}
+	public function parseSequenceTags(tags:Array<PlaySequenceTagData>)
+	{
+		ScriptBox.instance.call('onParseSequenceTags', [new PlayParseSequenceTagsScriptEvent(sequenceID, tags)]);
+	}
 }

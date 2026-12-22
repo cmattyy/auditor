@@ -1,5 +1,8 @@
 export/
+
 dump/
+!dump/assets/assets.txt
+
 .haxelib/
 
 .DS_Store

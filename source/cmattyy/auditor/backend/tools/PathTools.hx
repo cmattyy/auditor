@@ -79,4 +79,29 @@ class PathTools
 
 	public static function getJson(path:String):Dynamic
 		return path.getText().jsonParse();
+
+	public static function readDirectory(directory:String)
+	{
+		#if sys
+		if (!FileSystem.exists(directory))
+			return [];
+
+		var files:Array<String> = [];
+
+		for (file in FileSystem.readDirectory(directory))
+		{
+			var path = '${Path.removeTrailingSlashes(directory)}/$file';
+
+			if (FileSystem.isDirectory(path))
+				for (subpath in path.readDirectory())
+					files.push(subpath);
+			else
+				files.push(path);
+		}
+
+		return files;
+		#else
+		return Assets.list().filter(p -> return p.startsWith(directory));
+		#end
+	}
 }

@@ -37,7 +37,7 @@ class Save
 		data.sequencePath ??= null;
 		data.startingSequencePath ??= null;
 
-		trace(data);
+		// trace(data);
 
 		Application.current.onExit.add(l ->
 		{

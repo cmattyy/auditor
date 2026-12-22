@@ -9,14 +9,16 @@ class Auditor extends FlxGame
 	public function new()
 	{
 		super(0, 0, MainMenuState, 60, 60, true, false);
-		
+
+		Controls.instance = new Controls('Primary');
 		Save.instance = new Save();
+
+		ScriptBox.instance = new ScriptBox();
+		ScriptBox.instance.addSignals();
 	}
 
 	override function create(_:Event)
 	{
-		Controls.instance = new Controls('Primary');
-
 		super.create(_);
 
 		FlxG.sound.applySoundCurve = (volume) ->
@@ -30,5 +32,7 @@ class Auditor extends FlxGame
 			final clampedVolume = Math.max(0.001, Math.min(1, curvedVolume));
 			return 1 - (Math.log(clampedVolume) / Math.log(0.001));
 		};
+
+		// trace(ScriptBox.instance.members);
 	}
 }

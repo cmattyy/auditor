@@ -10,7 +10,7 @@ class MenuState extends State implements IMenuState
 	public var options:Array<String> = [];
 	public var optionsTextGroup:FlxTypedSpriteGroup<MenuText>;
 
-	public var selection:Int = 0;
+	public var selection:Null<Int> = 0;
 	public var selectionPiece:MenuSelectionPiece;
 
 	public var menuCam:FlxCamera;
@@ -37,7 +37,7 @@ class MenuState extends State implements IMenuState
 	public function refreshOptions()
 		handler.refreshOptions();
 
-	public function changeSelection(amount:Int)
+	public function changeSelection(amount:Null<Int>)
 		handler.changeSelection(amount);
 
 	public function updateUI()

@@ -44,7 +44,7 @@ class Game
 
 	static var dimensionMultiplicationCache:Array<GameDimensionMultCacheEntry> = [];
 
-	public static function dimensionMultiplication(dimension:GameDimension, multiplication:Float = 1):Null<Float>
+	public static function dimensionMultiplication(dimension:GameDimension, multiplication:Null<Float> = 1):Null<Float>
 	{
 		if (dimensionMultiplicationCache == null) dimensionMultiplicationCache = [];
 
@@ -74,7 +74,7 @@ class Game
 		return null;
 	}
 
-	public static function dimensionMultiplications(multiplication:Float = 1):Array<Null<Float>>
+	public static function dimensionMultiplications(multiplication:Null<Float> = 1):Array<Null<Float>>
 	{
 		return [
 			dimensionMultiplication(Width, multiplication),
