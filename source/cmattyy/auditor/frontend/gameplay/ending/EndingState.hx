@@ -8,8 +8,6 @@ class EndingState extends MenuState
 	var ending:String;
 	var data:EndingData;
 
-	var endingText:FlxText;
-
 	override public function new(ending:String)
 	{
 		super({
@@ -28,7 +26,7 @@ class EndingState extends MenuState
 	{
 		super.create();
 
-		endingText = new FlxText(16, 16, Game.WIDTH - 32, 'Lorem', 32);
+		var endingText = new FlxText(16, 16, Game.WIDTH - 32, 'Lorem', 32);
 		add(endingText);
 
 		endingText.text = data.text ?? 'Ending : $ending';

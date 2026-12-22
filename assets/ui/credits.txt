@@ -12,7 +12,11 @@ Myinstants - Audio
 
 --- SPECIAL THANKS ---
 
-Zeekerss - Welcome to the Dark Place (Primary Inspiration)
+Welcome to the Dark Place (Gameplay Inspiration)
+    By Zeekerss
+
+Five Nights At Freddy's - (Gameplay Inspiration)
+    By Scott Cawthon
 
 Friday Night Funkin' - (The reason I use HaxeFlixel)
     By The Funkin' Crew Inc

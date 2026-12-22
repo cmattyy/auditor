@@ -17,12 +17,14 @@ class PlaySoundscapeHandler implements IPlayHandler
 
 	public var refreshComplete:Bool = false;
 
+	public var audioToCache:Array<String> = [];
+
 	public function new(play:PlayState)
 	{
 		this.play = play;
 	}
 
-	public function parseSequenceTags(tags:Array<PlaySequenceTagData>)
+	public function parseSequenceTags(tags:Array<PlaySequenceTagData>, ?fullyInit:Bool = true)
 	{
 		if (audio == null)
 			this.audio = [];
@@ -35,7 +37,7 @@ class PlaySoundscapeHandler implements IPlayHandler
 			switch (entry.tag.toLowerCase())
 			{
 				case 'set_soundscape':
-					setSoundscape(entry.data.soundscape ?? null);
+					setSoundscape(entry.data.soundscape ?? null, fullyInit);
 
 				case 'pause_soundscape':
 					pauseSounds();
@@ -49,8 +51,10 @@ class PlaySoundscapeHandler implements IPlayHandler
 		}
 	}
 
-	public function setSoundscape(soundscape:String)
+	public function setSoundscape(soundscape:String, ?fullyInit:Bool = true)
 	{
+		audioToCache = [];
+
 		final soundscapeDataPath = soundscape.gameplaySoundscapesDataPath().jsonExt();
 
 		if (soundscape == null || !soundscapeDataPath.exists())
@@ -61,12 +65,27 @@ class PlaySoundscapeHandler implements IPlayHandler
 		if (data == null || data.soundscape == null || data.soundscape.length == 0)
 			return;
 
+		if (!fullyInit)
+		{
+			for (entry in data.soundscape)
+			{
+				final path = entry.file.gameplaySoundscapesSoundPath().oggExt();
+
+				if (!audioToCache.contains(path) && path.exists())
+					audioToCache.push(path);
+			}
+
+			return;
+		}
+
 		for (entry in data.soundscape)
 		{
-			if (files.contains(entry.file.gameplaySoundscapesSoundPath().oggExt()))
+			final path = entry.file.gameplaySoundscapesSoundPath().oggExt();
+
+			if (files.contains(path) || !path.exists())
 				continue;
 
-			var audioFile = new Sound().load(entry.file.gameplaySoundscapesSoundPath().oggExt());
+			var audioFile = new Sound().load(path);
 
 			audio.push(audioFile);
 			FlxG.sound.list.add(audioFile);
@@ -83,7 +102,7 @@ class PlaySoundscapeHandler implements IPlayHandler
 		}
 
 		refreshComplete = false;
-		
+
 		refreshSoundscape();
 	}
 
@@ -112,7 +131,7 @@ class PlaySoundscapeHandler implements IPlayHandler
 
 		for (audioFile in removeQueue)
 			removeAudio(audioFile);
-		
+
 		refreshComplete = true;
 	}
 

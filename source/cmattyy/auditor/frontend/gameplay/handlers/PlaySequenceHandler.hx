@@ -5,18 +5,27 @@ class PlaySequenceHandler implements IPlayHandler
 	public var play:PlayState;
 
 	public var sequence:PlaySequenceData;
+	public var sequenceID:String;
 
 	public function new(play:PlayState)
 	{
 		this.play = play;
 	}
 
-	public function setSequence(newSequence:String)
+	public function setSequence(newSequence:String, ?fullyInit:Bool = true)
 	{
 		sequence = PlaySequenceManager.getSequence(newSequence);
+		sequenceID = newSequence;
 
 		if (sequence.statement != null)
 			Save.instance.data.sequencePath = newSequence;
+
+		if (!fullyInit)
+		{
+			@:privateAccess
+			play.soundscapeHandler.parseSequenceTags(sequence.tags, fullyInit);
+			return;
+		}
 
 		play.novelText.text = sequence.statement ?? 'ERR';
 
@@ -28,9 +37,12 @@ class PlaySequenceHandler implements IPlayHandler
 		@:privateAccess {
 			play.handler.setup();
 			parseSequenceTags(sequence.tags);
-			play.soundscapeHandler.parseSequenceTags(sequence.tags);
+			play.soundscapeHandler.parseSequenceTags(sequence.tags, fullyInit);
 		}
 	}
+
+	public function refreshSequence()
+		setSequence(sequenceID);
 
 	public function accept(selection:String)
 	{

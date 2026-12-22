@@ -1,4 +1,4 @@
-package cmattyy.auditor.backend;
+package cmattyy.auditor.backend.macro;
 
 #if sys
 import sys.io.File;

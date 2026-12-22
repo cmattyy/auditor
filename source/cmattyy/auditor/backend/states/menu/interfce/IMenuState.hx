@@ -2,7 +2,7 @@ package cmattyy.auditor.backend.states.menu.interfce;
 
 import flixel.group.FlxSpriteGroup.FlxTypedSpriteGroup;
 
-interface IMenuState
+interface IMenuState extends IQueryAssetsState
 {
 	public var params:MenuParams;
 

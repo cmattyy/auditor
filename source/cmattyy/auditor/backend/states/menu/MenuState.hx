@@ -68,4 +68,7 @@ class MenuState extends State implements IMenuState
 
 		super.destroy();
 	}
+
+	public function queryAssets(type:TransitionAssetType):Array<String>
+		return [];
 }

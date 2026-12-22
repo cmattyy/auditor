@@ -4,6 +4,15 @@ import flixel.text.FlxText;
 
 class PlayState extends MenuState
 {
+	public static var instance:PlayState;
+
+	var sequenceHandler:PlaySequenceHandler;
+	var soundscapeHandler:PlaySoundscapeHandler;
+
+	public var novelText:FlxText;
+
+	public var paused(default, null):Bool = false;
+
 	override public function new()
 	{
 		super({
@@ -11,28 +20,47 @@ class PlayState extends MenuState
 				yOffset: Game.dimensionMultiplication(Height, 0.7),
 			}
 		});
+
+		sequenceHandler = new PlaySequenceHandler(this);
+		soundscapeHandler = new PlaySoundscapeHandler(this);
+
+		sequenceHandler.setSequence(Save.instance.data.sequencePath ?? 'day0/start', false);
+
+		if (instance != null)
+			instance = null;
+
+		instance = this;
 	}
 
-	var sequenceHandler:PlaySequenceHandler;
-	var soundscapeHandler:PlaySoundscapeHandler;
+	override function queryAssets(type:TransitionAssetType):Array<String>
+	{
+		switch (type)
+		{
+			case AUDIO:
+				if (sequenceHandler == null || soundscapeHandler == null)
+					return [];
 
-	public var novelText:FlxText;
+				trace(soundscapeHandler.audioToCache);
+				return soundscapeHandler.audioToCache;
 
-	public var paused(default,null):Bool = false;
+			case DATA:
+
+			case IMAGE:
+		}
+
+		return super.queryAssets(type);
+	}
 
 	override function create()
 	{
 		super.create();
-
-		sequenceHandler = new PlaySequenceHandler(this);
-		soundscapeHandler = new PlaySoundscapeHandler(this);
 
 		novelText = new FlxText(0, 0, Game.WIDTH - 32,
 			'The fitness gram pacer test is a multistage erobic capacity test that progressively gets more difficult as it continues', 32);
 		add(novelText);
 		novelText.setPosition(novelText.size * 0.5, novelText.size * 0.5);
 
-		sequenceHandler.setSequence(Save.instance.data.sequencePath ?? 'day0/start');
+		sequenceHandler.refreshSequence();
 	}
 
 	override function update(elapsed:Float)

@@ -17,5 +17,7 @@ class Auditor extends FlxGame
 		Save.instance = new Save();
 
 		super.create(_);
+
+		FlxG.signals.preStateSwitch;
 	}
 }

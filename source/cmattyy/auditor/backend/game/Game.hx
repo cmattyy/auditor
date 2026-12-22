@@ -32,6 +32,16 @@ class Game
 	static function set_MOUSE_ENABLED(enabled:Null<Bool>):Null<Bool>
 		return MOUSE.enabled = MOUSE.visible = enabled;
 
+	public static var GIT_COMMIT(get, never):String;
+
+	static function get_GIT_COMMIT():String
+		return GitMacro.getCommit();
+
+	public static var GIT_BRANCH(get, never):String;
+
+	static function get_GIT_BRANCH():String
+		return GitMacro.getBranch();
+
 	static var dimensionMultiplicationCache:Array<GameDimensionMultCacheEntry> = [];
 
 	public static function dimensionMultiplication(dimension:GameDimension, multiplication:Float = 1):Null<Float>

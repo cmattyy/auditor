@@ -80,4 +80,7 @@ class MenuSubState extends SubState implements IMenuState
 
 		super.destroy();
 	}
+
+	public function queryAssets(type:TransitionAssetType):Array<String>
+		return [];
 }
