@@ -8,7 +8,7 @@ class Auditor extends FlxGame
 
 	public function new()
 	{
-		super(0, 0, MainMenuState, 60, 60, true, false);
+		super(0, 0, #if html5 null #else MainMenuState #end, 60, 60, true, false);
 
 		Controls.instance = new Controls('Primary');
 		Save.instance = new Save();
@@ -20,6 +20,7 @@ class Auditor extends FlxGame
 	override function create(_:Event)
 	{
 		super.create(_);
+		createTouchState();
 
 		FlxG.sound.applySoundCurve = (volume) ->
 		{
@@ -34,5 +35,25 @@ class Auditor extends FlxGame
 		};
 
 		// trace(ScriptBox.instance.members);
+	}
+
+
+	function createTouchState()
+	{
+		if (!inTouch)
+			return;
+
+		touch = new FlxSprite().loadGraphic('touch'.uiPath().pngExt());
+		FlxG.state.add(touch);
+	}
+
+	override function update()
+	{
+		super.update();
+
+		if (inTouch && FlxG.mouse.justReleased)
+			TransitionState.switchState({
+				nextState: new MainMenuState(),
+			});
 	}
 }

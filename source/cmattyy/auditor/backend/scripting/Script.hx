@@ -8,7 +8,7 @@ class Script extends Iris
 
 	public function new(file:String)
 	{
-		super(File.getContent(file), {
+		super(file.getText(), {
 			name: file,
 			autoRun: true,
 			autoPreset: true,

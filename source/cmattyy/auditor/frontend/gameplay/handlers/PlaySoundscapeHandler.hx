@@ -69,7 +69,7 @@ class PlaySoundscapeHandler implements IPlayHandler
 		{
 			for (entry in data.soundscape)
 			{
-				final path = entry.file.gameplaySoundscapesSoundPath().oggExt();
+				final path = entry.file.gameplaySoundscapesSoundPath().audioExt();
 
 				if (!audioToCache.contains(path) && path.exists())
 					audioToCache.push(path);
@@ -80,7 +80,7 @@ class PlaySoundscapeHandler implements IPlayHandler
 
 		for (entry in data.soundscape)
 		{
-			final path = entry.file.gameplaySoundscapesSoundPath().oggExt();
+			final path = entry.file.gameplaySoundscapesSoundPath().audioExt();
 
 			if (files.contains(path) || !path.exists())
 				continue;
@@ -118,7 +118,7 @@ class PlaySoundscapeHandler implements IPlayHandler
 			if (audioFile == null)
 				continue;
 
-			final filteredSoundScape = data?.soundscape?.filter(d -> return d.file.gameplaySoundscapesSoundPath().oggExt() == audioFile.filename);
+			final filteredSoundScape = data?.soundscape?.filter(d -> return d.file.gameplaySoundscapesSoundPath().audioExt() == audioFile.filename);
 
 			if (filteredSoundScape.length >= 1)
 			{

@@ -1,7 +1,9 @@
 #if sys
 import sys.FileSystem;
 import sys.io.File;
+import sys.thread.Thread;
 #end
+
 #if !macro
 import flixel.*;
 import cmattyy.auditor.backend.*;

@@ -9,7 +9,18 @@ class PauseSubState extends MenuSubState
 {
 	override public function new()
 	{
-		super({orientation: HORIZONTAL, menuCam: {enabled: true}});
+		super({
+			orientation: HORIZONTAL,
+			menuCam: {enabled: true},
+			sounds: {
+				selectSoundData: {
+					filename: 'gameplay/UI_select'.uiSoundPath().audioExt()
+				},
+				confirmSoundData: {
+					filename: 'gameplay/UI_confirm'.uiSoundPath().audioExt()
+				}
+			},
+		});
 
 		options = [
 			PauseMenuOptions.RESUME,

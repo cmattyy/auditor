@@ -42,19 +42,18 @@ class IMenuStateHandler
 		menu.params.sounds ??= {};
 		menu.params.sounds.enabled ??= true;
 
-		if (menu.params.sounds.confirmSound != null)
-		{
-			menu.params.sounds.confirmSound.filename ??= 'UI_confirm';
-			menu.params.sounds.confirmSound.looped ??= false;
-			menu.params.sounds.confirmSound.volume ??= 1.0;
-		}
+		menu.params.sounds.confirmSoundEnabled ??= true;
+		menu.params.sounds.selectSoundEnabled ??= true;
 
-		if (menu.params.sounds.selectSound != null)
-		{
-			menu.params.sounds.selectSound.filename ??= 'UI_select';
-			menu.params.sounds.selectSound.looped ??= false;
-			menu.params.sounds.selectSound.volume ??= 1.0;
-		}
+		if (menu.params.sounds.confirmSoundEnabled)
+			menu.params.sounds.confirmSoundData ??= {
+				filename: 'UI_confirm'.uiSoundPath().audioExt(),
+			};
+
+		if (menu.params.sounds.selectSoundEnabled)
+			menu.params.sounds.selectSoundData ??= {
+				filename: 'UI_select'.uiSoundPath().audioExt(),
+			};
 
 		if (menu.params?.menuCam?.enabled)
 		{
@@ -169,8 +168,8 @@ class IMenuStateHandler
 
 		menu.updateUI();
 
-		if (menu.params?.sounds?.enabled && menu.params?.sounds?.selectSound != null)
-			SoundManager.playSound(menu.params?.sounds?.selectSound);
+		if (menu.params?.sounds?.enabled && menu.params?.sounds?.selectSoundEnabled)
+			SoundManager.playSound(menu.params?.sounds?.selectSoundData);
 	}
 
 	public function updateUI()
@@ -219,8 +218,8 @@ class IMenuStateHandler
 
 		if (controls.justReleased.ACCEPT)
 		{
-			if (menu.params?.sounds?.enabled)
-				SoundManager.playSound(menu.params?.sounds?.confirmSound);
+			if (menu.params?.sounds?.enabled && menu.params?.sounds?.confirmSoundEnabled)
+				SoundManager.playPersistingSound(menu.params?.sounds?.confirmSoundData);
 
 			menu.acceptSelection();
 		}

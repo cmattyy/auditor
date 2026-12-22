@@ -32,7 +32,11 @@ class Save
 			FlxG.sound.toggleMuted();
 		}
 
-		data ??= {};
+		// #if web
+		// trace(FlxG.save.data);
+		// #end
+
+		FlxG.save.data.game ??= {};
 
 		data.sequencePath ??= null;
 		data.startingSequencePath ??= null;

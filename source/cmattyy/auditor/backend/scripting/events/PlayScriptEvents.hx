@@ -2,34 +2,38 @@ package cmattyy.auditor.backend.scripting.events;
 
 class PlayParseEntryEventScriptEvent extends ScriptEvent
 {
+	public var sequenceID(default, null):String = null;
 	public var prefix(default, null):String = null;
 	public var suffix(default, null):String = null;
 
-	override public function new(prefix:String, suffix:String)
+	override public function new(sequenceID:String, prefix:String, suffix:String)
 	{
 		super();
 
+		this.sequenceID = sequenceID;
 		this.prefix = prefix;
 		this.suffix = suffix;
 	}
 
 	override function toString():String
-		return 'PlayParseEntryEventScriptEvent(prefix: $prefix, suffix: $suffix)';
+		return 'PlayParseEntryEventScriptEvent(sequenceID: $sequenceID, prefix: $prefix, suffix: $suffix)';
 }
 
 class PlayPickOptionScriptEvent extends ScriptEvent
 {
+	public var sequenceID(default, null):String = null;
 	public var option(default, null):String = null;
 
-	override public function new(option:String)
+	override public function new(sequenceID:String, option:String)
 	{
 		super();
 
+        this.sequenceID = sequenceID;
 		this.option = option;
 	}
 
 	override function toString():String
-		return 'PlayPickOptionScriptEvent(option: $option)';
+		return 'PlayPickOptionScriptEvent(sequenceID: $sequenceID, option: $option)';
 }
 
 class PlaySetSequenceScriptEvent extends ScriptEvent

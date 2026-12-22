@@ -42,11 +42,14 @@ class PathTools
 	public static function txtExt(str:String):String
 		return '$str'.ext('txt');
 
-	public static function oggExt(str:String):String
-		return '$str'.ext('ogg');
+	public static function audioExt(str:String):String
+		return '$str'.ext(#if web 'mp3' #else 'ogg' #end);
 
 	public static function jsonExt(str:String):String
 		return '$str'.ext('json');
+
+	public static function pngExt(str:String):String
+		return '$str'.ext('png');
 
 	public static function exists(path:String):Null<Bool>
 		return Assets.exists(path);
@@ -55,7 +58,11 @@ class PathTools
 	{
 		try
 		{
+			#if sys
+			return File.getContent(path);
+			#else
 			return Assets.getText(path);
+			#end
 		}
 		catch (e)
 		{

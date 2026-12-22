@@ -1,8 +1,10 @@
-import flixel.FlxState;
 import cmattyy.auditor.backend.scripting.events.FlxGScriptEvents.GamePreStateCreateScriptEvent;
 import cmattyy.auditor.backend.scripting.events.FlxGScriptEvents.GameResizedScriptEvent;
+
 import cmattyy.auditor.backend.scripting.events.PlayScriptEvents.PlayPickOptionScriptEvent;
 import cmattyy.auditor.backend.scripting.events.PlayScriptEvents.PlayParseEntryEventScriptEvent;
+import cmattyy.auditor.backend.scripting.events.PlayScriptEvents.PlayParseSequenceTagsScriptEvent;
+import cmattyy.auditor.backend.scripting.events.PlayScriptEvents.PlaySetSequenceScriptEvent;
 
 // Script.hx
 
@@ -31,11 +33,14 @@ function onPostStateSwitch() {}
 function onPreUpdate() {}
 function onPostUpdate() {}
 
-// gameplay
+// PlayState.hx
 
 function onPause() {}
 function onUnpause() {}
 function onAcceptSelection(event:PlayPickOptionScriptEvent) {}
 function onParseEntryEvent(event:PlayParseEntryEventScriptEvent) {}
+
+// PlaySequenceHandler.hx
+
 function onSequenceSet(event:PlaySetSequenceScriptEvent) {}
 function onParseSequenceTags(event:PlayParseSequenceTagsScriptEvent) {}

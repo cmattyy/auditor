@@ -22,7 +22,7 @@ class TransitionState extends State
 	{
 		if (!(FlxG.state is TransitionState))
 			params.previousState ??= FlxG.state ?? null;
-		
+
 		FlxG.switchState(() -> new TransitionState(params));
 	}
 
@@ -47,6 +47,12 @@ class TransitionState extends State
 	{
 		super.create();
 
+		if (assetCount == 0)
+		{
+			endTransition();
+			return;
+		}
+
 		cacheText = new FlxText(16, 16, Game.WIDTH - 32, 'Transitioning...', 16);
 		add(cacheText);
 		cacheText.alignment = CENTER;
@@ -54,10 +60,10 @@ class TransitionState extends State
 
 		for (type => assetList in assets)
 			for (asset in assetList)
-				cacheAsset(type, asset);
-
-		if (assetCount == 0)
-			endTransition();
+			{
+				var func = () -> cacheAsset(type, asset);
+				ThreadTools.thread(func);
+			}
 	}
 
 	function cacheAsset(type:TransitionAssetType, assetPath:String)

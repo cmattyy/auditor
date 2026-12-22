@@ -20,7 +20,12 @@ class PlayState extends MenuState
 				yOffset: Game.dimensionMultiplication(Height, 0.7),
 			},
 			sounds: {
-				confirmSound: null,
+				selectSoundData: {
+					filename: 'gameplay/UI_select'.uiSoundPath().audioExt()
+				},
+				confirmSoundData: {
+					filename: 'gameplay/UI_confirm'.uiSoundPath().audioExt()
+				}
 			}
 		});
 
@@ -100,7 +105,7 @@ class PlayState extends MenuState
 		super.acceptSelection();
 
 		sequenceHandler.accept(options[selection]);
-		ScriptBox.instance.call('onAcceptSelection', [new PlayPickOptionScriptEvent(options[selection])]);
+		ScriptBox.instance.call('onAcceptSelection', [new PlayPickOptionScriptEvent(sequenceHandler.sequenceID, options[selection])]);
 	}
 
 	public function parseEntryEvent(event:String)
@@ -112,7 +117,7 @@ class PlayState extends MenuState
 		split.remove(split[0]);
 		final suffix = split.join('_');
 
-		ScriptBox.instance.call('onParseEntryEvent', [new PlayParseEntryEventScriptEvent(prefix, suffix)]);
+		ScriptBox.instance.call('onParseEntryEvent', [new PlayParseEntryEventScriptEvent(sequenceHandler.sequenceID, prefix, suffix)]);
 
 		switch (prefix)
 		{
