@@ -1,5 +1,7 @@
 package cmattyy.auditor.backend.scripting;
 
+import haxe.PosInfos;
+import crowplexus.iris.Iris;
 import flixel.util.FlxSort;
 import crowplexus.iris.Iris.IrisCall;
 
@@ -11,6 +13,8 @@ class ScriptBox
 
 	public function new()
 	{
+		Iris.addProxyImport('cmattyy.auditor.backend.scripting.ScriptTools', ScriptTools);
+
 		loadAllScripts();
 	}
 
@@ -60,8 +64,54 @@ class ScriptBox
 
 		// setup shits will go here
 
+		script.set('trace', Reflect.makeVarArgs(function(x:Array<Dynamic>)
+		{
+			@:privateAccess
+			var pos = #if hscriptPos script.interp != null ? script.interp.posInfos() : #end
+			Iris.getDefaultPos(script.name);
+
+			var v = x.shift();
+
+			if (x.length > 0)
+				pos.customParams = x;
+
+			final vtype = Type.typeof(v);
+			// trace(vtype);
+
+			switch (vtype)
+			{
+				case TClass(c):
+					traceObject(v, pos);
+
+				case TObject:
+					traceObject(v, pos);
+
+				case TEnum(e):
+					traceEnum(v, pos);
+
+				case TFunction:
+					// I wanna put the function name (if I can)
+					traceRegular(v, pos);
+
+				default:
+					traceRegular(v, pos);
+			}
+		}));
+
 		return script;
 	}
+
+	function traceObject(v:Dynamic, pos:PosInfos)
+	{
+		final toString = Reflect.field(v, 'toString') ?? () -> return '$v';
+		traceRegular(toString() ?? Type.getClassName(Type.getClass(v)) ?? '$v', pos);
+	}
+
+	function traceEnum(v:Dynamic, pos:PosInfos)
+		traceRegular(Type.getEnumName(Type.getEnum(v)), pos);
+
+	function traceRegular(v:Dynamic, pos:PosInfos)
+		Iris.print('$v', pos);
 
 	public function set(vari:String, val:Dynamic, canOverride:Null<Bool>)
 	{

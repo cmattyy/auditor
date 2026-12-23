@@ -1,6 +1,11 @@
+import cmattyy.auditor.backend.tools.PathTools;
+import cmattyy.auditor.backend.scripting.ScriptTools;
+import cmattyy.auditor.frontend.options.OptionsState;
+import cmattyy.auditor.frontend.gameplay.PlayState;
+import flixel.FlxG;
 import cmattyy.auditor.backend.scripting.events.FlxGScriptEvents.GamePreStateCreateScriptEvent;
 import cmattyy.auditor.backend.scripting.events.FlxGScriptEvents.GameResizedScriptEvent;
-
+import cmattyy.auditor.backend.scripting.events.GeneralScriptEvents.AssetQueryScriptEvent;
 import cmattyy.auditor.backend.scripting.events.PlayScriptEvents.PlayPickOptionScriptEvent;
 import cmattyy.auditor.backend.scripting.events.PlayScriptEvents.PlayParseEntryEventScriptEvent;
 import cmattyy.auditor.backend.scripting.events.PlayScriptEvents.PlayParseSequenceTagsScriptEvent;
@@ -44,3 +49,24 @@ function onParseEntryEvent(event:PlayParseEntryEventScriptEvent) {}
 
 function onSequenceSet(event:PlaySetSequenceScriptEvent) {}
 function onParseSequenceTags(event:PlayParseSequenceTagsScriptEvent) {}
+
+// general
+
+function onAssetQuery(event:AssetQueryScriptEvent)
+{
+	if (event.assetType == "AUDIO" && ScriptTools.isA_B(event.transitionData.nextState, OptionsState))
+	{
+		return [
+			PathTools.audioExt(PathTools.uiSoundPath('UI_select')),
+			PathTools.audioExt(PathTools.uiSoundPath('UI_confirm')),
+			
+			PathTools.audioExt(PathTools.uiSoundPath('gameplay/UI_select')),
+			PathTools.audioExt(PathTools.uiSoundPath('gameplay/UI_confirm')),
+
+			PathTools.audioExt(PathTools.gameplaySoundscapesSoundPath('myinstants_mobile_phone_vibration')),
+			PathTools.audioExt(PathTools.gameplaySoundscapesSoundPath('pixabay_soft_rain_ambient')),
+		];
+	}
+
+	return null;
+}

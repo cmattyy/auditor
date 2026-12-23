@@ -8,7 +8,7 @@ class VersionMacro
     public static function getVersionFileContents()
     {
         #if sys
-        return File.getContent('.version') ?? '0';
+        return File.getContent('.version')?.trim() ?? '0';
         #else
         return '0';
         #end
