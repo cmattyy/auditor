@@ -2,10 +2,10 @@ package cmattyy.auditor.backend.scripting.events;
 
 class GameResizedScriptEvent extends ScriptEvent
 {
-	public var width(default, null):Null<Int> = null;
-	public var height(default, null):Null<Int> = null;
+	public var width(default, null):NInt = null;
+	public var height(default, null):NInt = null;
 
-	override public function new(width:Null<Int>, height:Null<Int>)
+	override public function new(width:NInt, height:NInt)
 	{
 		super();
 

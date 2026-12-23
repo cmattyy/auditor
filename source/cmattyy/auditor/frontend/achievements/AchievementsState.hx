@@ -2,9 +2,9 @@ package cmattyy.auditor.frontend.achievements;
 
 class AchievementsState extends MenuState
 {
-	public var ingame:Bool = false;
+	public var ingame:NBool = false;
 
-	override public function new(ingame:Null<Bool>)
+	override public function new(ingame:NBool)
 	{
 		super();
 

@@ -50,7 +50,7 @@ class Auditor extends FlxGame
 
 	function addSignals() {}
 
-	var inTouch:Bool = #if web true #else false #end;
+	var inTouch:NBool = #if web true #else false #end;
 	var touch:FlxSprite;
 
 	function createTouchState()

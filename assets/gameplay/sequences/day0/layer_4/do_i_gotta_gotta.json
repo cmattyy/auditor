@@ -3,7 +3,10 @@
     "options": [
         {
             "option": "Shit.",
-            "event": "ending_0"
+            "event": {
+                "event": "ending",
+                "data": "0"
+            }
         }
     ],
     "tags": [

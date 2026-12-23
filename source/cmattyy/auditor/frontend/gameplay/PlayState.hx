@@ -11,7 +11,7 @@ class PlayState extends MenuState
 
 	public var novelText:FlxText;
 
-	public var paused(default, null):Null<Bool> = false;
+	public var paused(default, null):NBool = false;
 
 	override public function new()
 	{
@@ -32,7 +32,7 @@ class PlayState extends MenuState
 		sequenceHandler = new PlaySequenceHandler(this);
 		soundscapeHandler = new PlaySoundscapeHandler(this);
 
-		sequenceHandler.setSequence(Save.instance.data.sequencePath ?? 'day0/start', false);
+		sequenceHandler.setSequence(Save.instance.data.sequencePath ?? Game.STARTING_SEQUENCE, false);
 
 		if (instance != null)
 			instance = null;
@@ -40,7 +40,7 @@ class PlayState extends MenuState
 		instance = this;
 	}
 
-	override function queryAssets(type:TransitionAssetType):Array<String>
+	override function queryAssets(type:TransitionAssetType):NStringArray
 	{
 		switch (type)
 		{
@@ -63,7 +63,7 @@ class PlayState extends MenuState
 		super.create();
 
 		novelText = new FlxText(0, 0, Game.WIDTH - 32,
-			'The fitness gram pacer test is a multistage erobic capacity test that progressively gets more difficult as it continues', 32);
+			'N / A', 32);
 		add(novelText);
 		novelText.setPosition(novelText.size * 0.5, novelText.size * 0.5);
 
@@ -108,29 +108,23 @@ class PlayState extends MenuState
 		ScriptBox.instance.call('onAcceptSelection', [new PlayPickOptionScriptEvent(sequenceHandler.sequenceID, options[selection])]);
 	}
 
-	public function parseEntryEvent(event:String)
+	public function parseEntryEvent(event:PlaySequenceOptionEventData)
 	{
-		var split = event.split('_');
+		ScriptBox.instance.call('onParseEntryEvent', [new PlayParseEntryEventScriptEvent(sequenceHandler.sequenceID, event)]);
 
-		final prefix = split[0].toLowerCase();
-
-		split.remove(split[0]);
-		final suffix = split.join('_');
-
-		ScriptBox.instance.call('onParseEntryEvent', [new PlayParseEntryEventScriptEvent(sequenceHandler.sequenceID, prefix, suffix)]);
-
-		switch (prefix)
+		switch (event.event)
 		{
 			case 'err', 'error':
-				'Error: $suffix'.log();
+				'Error: ${event.data}'.log();
+				TransitionState.switchState({nextState: new ErrorState(event.data),});
 
 			case 'ending', 'end':
-				'Ending: $suffix'.log();
-				TransitionState.switchState({nextState: new EndingState(suffix),});
+				'Ending: ${event.data}'.log();
+				TransitionState.switchState({nextState: new EndingState(event.data),});
 
 			default:
-				'Unimplemented entry event prefix: ${prefix}'.log();
-				'                          suffix: $suffix'.log();
+				'Unimplemented entry event: ${event.event}'.log();
+				'                     data: ${event.data}'.log();
 		}
 	}
 

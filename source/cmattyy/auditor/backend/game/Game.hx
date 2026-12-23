@@ -9,14 +9,14 @@ class Game
 	static function get_VERSION():String
 		return Auditor.VERSION;
 
-	public static var WIDTH(get, never):Null<Float>;
+	public static var WIDTH(get, never):NFloat;
 
-	static function get_WIDTH():Null<Float>
+	static function get_WIDTH():NFloat
 		return FlxG.width;
 
-	public static var HEIGHT(get, never):Null<Float>;
+	public static var HEIGHT(get, never):NFloat;
 
-	static function get_HEIGHT():Null<Float>
+	static function get_HEIGHT():NFloat
 		return FlxG.height;
 
 	public static var MOUSE(get, never):FlxMouse;
@@ -24,12 +24,12 @@ class Game
 	static function get_MOUSE():FlxMouse
 		return FlxG.mouse;
 
-	public static var MOUSE_ENABLED(get, set):Null<Bool>;
+	public static var MOUSE_ENABLED(get, set):NBool;
 
-	static function get_MOUSE_ENABLED():Null<Bool>
+	static function get_MOUSE_ENABLED():NBool
 		return MOUSE.enabled;
 
-	static function set_MOUSE_ENABLED(enabled:Null<Bool>):Null<Bool>
+	static function set_MOUSE_ENABLED(enabled:NBool):NBool
 		return MOUSE.enabled = MOUSE.visible = enabled;
 
 	public static var GIT_COMMIT(get, never):String;
@@ -40,9 +40,11 @@ class Game
 
 	static function get_GIT_BRANCH():String #if GIT_INFO return GitMacro.getBranch(); #else return ''; #end
 
-	static var dimensionMultiplicationCache:Array<GameDimensionMultCacheEntry> = [];
+	public static var STARTING_SEQUENCE:String = null;
+		
+	static var dimensionMultiplicationCache:NArray<GameDimensionMultCacheEntry> = [];
 
-	public static function dimensionMultiplication(dimension:GameDimension, multiplication:Null<Float> = 1):Null<Float>
+	public static function dimensionMultiplication(dimension:GameDimension, multiplication:NFloat = 1):NFloat
 	{
 		if (dimensionMultiplicationCache == null)
 			dimensionMultiplicationCache = [];
@@ -73,7 +75,7 @@ class Game
 		return null;
 	}
 
-	public static function dimensionMultiplications(multiplication:Null<Float> = 1):Array<Null<Float>>
+	public static function dimensionMultiplications(multiplication:NFloat = 1):NFloatArray
 	{
 		return [
 			dimensionMultiplication(Width, multiplication),
@@ -81,7 +83,7 @@ class Game
 		];
 	}
 
-	public static function close(forceClose:Bool = false, save:Bool = true)
+	public static function close(forceClose:NBool = false, save:NBool = true)
 	{
 		var performSave = () -> if (save) Save.instance.flush();
 

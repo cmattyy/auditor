@@ -16,7 +16,7 @@ class IMenuStateHandler
 		this.menu = menu;
 	}
 
-	public function setup(sub:Null<Bool> = false)
+	public function setup(sub:NBool = false)
 	{
 		if (menu == null)
 			return;
@@ -152,7 +152,7 @@ class IMenuStateHandler
 		}
 	}
 
-	public function changeSelection(amount:Null<Int>)
+	public function changeSelection(amount:NInt)
 	{
 		if (menu == null)
 			return;

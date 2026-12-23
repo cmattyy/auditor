@@ -3,5 +3,5 @@ package cmattyy.auditor.frontend.gameplay.soundscape;
 typedef PlaySoundscapeAudioEffectData =
 {
 	var effect:String;
-	var ?data:Dynamic;
+	var ?data:NDynamic;
 }

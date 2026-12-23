@@ -2,7 +2,7 @@ package cmattyy.auditor.backend.tools;
 
 class ThreadTools
 {
-	public static function thread(process:Void->Void)
+	public static function thread(process:NFunc)
 	{
 		#if sys
 		Thread.create(() ->

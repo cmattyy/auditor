@@ -4,7 +4,7 @@ import flixel.math.FlxMath;
 
 class FloatTools
 {
-	public static function convert(params:FloatConvertParams):Null<Float>
+	public static function convert(params:FloatConvertParams):NFloat
 	{
 		if (params == null || params.float == null || params.conversion == null)
 			return params?.float ?? null;

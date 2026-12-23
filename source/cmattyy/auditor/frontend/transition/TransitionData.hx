@@ -9,5 +9,5 @@ typedef TransitionData =
 	var nextState:FlxState;
 	var ?errorState:FlxState;
 
-	var ?queryAssets:TransitionAssetType->Array<String>;
+	var ?queryAssets:NABFunc<TransitionAssetType, NStringArray>;
 }

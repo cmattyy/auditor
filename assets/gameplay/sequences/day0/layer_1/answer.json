@@ -3,7 +3,10 @@
     "options": [
         {
             "option": "Stare",
-            "event": "ending_2"
+            "event": {
+                "event": "ending",
+                "data": "2"
+            }
         }
     ],
     "tags": [

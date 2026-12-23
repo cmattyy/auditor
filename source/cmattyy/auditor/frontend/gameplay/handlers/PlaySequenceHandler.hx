@@ -4,40 +4,41 @@ class PlaySequenceHandler implements IPlayHandler
 {
 	public var play:PlayState;
 
-	public var sequence:PlaySequenceData;
-	public var sequenceID:String;
+	public var sequence(default, null):PlaySequenceData;
+	public var sequenceID(default, null):String = '${FlxG.random.float(0, Math.PI * 100000)}';
 
 	public function new(play:PlayState)
 	{
 		this.play = play;
 	}
 
-	public function setSequence(newSequence:String, ?fullyInit:Null<Bool> = true)
+	public function setSequence(newSequence:String, ?fullyInit:NBool = true)
 	{
-		sequence = PlaySequenceManager.getSequence(newSequence);
+		if (newSequence != sequenceID)
+			sequence = PlaySequenceManager.getSequence(newSequence);
 		sequenceID = newSequence;
 
-		if (sequence.statement != null)
+		if (sequence?.statement != null)
 			Save.instance.data.sequencePath = newSequence;
 
 		if (!fullyInit)
 		{
 			@:privateAccess
-			play.soundscapeHandler.parseSequenceTags(sequence.tags, fullyInit);
+			play.soundscapeHandler.parseSequenceTags(sequence?.tags, fullyInit);
 			return;
 		}
 
-		play.novelText.text = sequence.statement ?? 'ERR';
+		play.novelText.text = sequence?.statement ?? 'ERR : Null Statement';
 
 		play.selection = 0;
 		play.options = [];
-		for (entry in sequence.options ?? [])
+		for (entry in sequence?.options ?? [])
 			play.options.push(entry.option);
 
 		@:privateAccess {
 			play.handler.setup();
-			parseSequenceTags(sequence.tags);
-			play.soundscapeHandler.parseSequenceTags(sequence.tags, fullyInit);
+			parseSequenceTags(sequence?.tags);
+			play.soundscapeHandler.parseSequenceTags(sequence?.tags, fullyInit);
 		}
 
 		ScriptBox.instance.call('onSequenceSet', [new PlaySetSequenceScriptEvent(sequenceID, sequence)]);
@@ -48,7 +49,7 @@ class PlaySequenceHandler implements IPlayHandler
 
 	public function accept(selection:String)
 	{
-		for (entry in sequence.options ?? [])
+		for (entry in sequence?.options ?? [])
 			if (play.options[play.selection] == entry.option)
 			{
 				if (entry.event != null)
@@ -59,7 +60,7 @@ class PlaySequenceHandler implements IPlayHandler
 			}
 	}
 
-	public function parseSequenceTags(tags:Array<PlaySequenceTagData>)
+	public function parseSequenceTags(tags:NArray<PlaySequenceTagData>)
 	{
 		ScriptBox.instance.call('onParseSequenceTags', [new PlayParseSequenceTagsScriptEvent(sequenceID, tags)]);
 	}

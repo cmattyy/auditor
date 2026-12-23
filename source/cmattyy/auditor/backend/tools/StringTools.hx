@@ -2,7 +2,7 @@ package cmattyy.auditor.backend.tools;
 
 class StringTools
 {
-	public static function linebreakSplit(str:String, includeEmptySpace:Null<Bool> = true):Array<String>
+	public static function linebreakSplit(str:String, includeEmptySpace:NBool = true):NStringArray
 	{
 		if (str == null) return [];
 

@@ -3,20 +3,18 @@ package cmattyy.auditor.backend.scripting.events;
 class PlayParseEntryEventScriptEvent extends ScriptEvent
 {
 	public var sequenceID(default, null):String = null;
-	public var prefix(default, null):String = null;
-	public var suffix(default, null):String = null;
+	public var event(default, null):PlaySequenceOptionEventData = null;
 
-	override public function new(sequenceID:String, prefix:String, suffix:String)
+	override public function new(sequenceID:String, event:PlaySequenceOptionEventData)
 	{
 		super();
 
 		this.sequenceID = sequenceID;
-		this.prefix = prefix;
-		this.suffix = suffix;
+		this.event = event;
 	}
 
 	override function toString():String
-		return 'PlayParseEntryEventScriptEvent(sequenceID: $sequenceID, prefix: $prefix, suffix: $suffix)';
+		return 'PlayParseEntryEventScriptEvent(sequenceID: $sequenceID, event: $event)';
 }
 
 class PlayPickOptionScriptEvent extends ScriptEvent
@@ -56,9 +54,9 @@ class PlaySetSequenceScriptEvent extends ScriptEvent
 class PlayParseSequenceTagsScriptEvent extends ScriptEvent
 {
 	public var sequenceID(default, null):String = null;
-	public var tags(default, null):Array<PlaySequenceTagData> = null;
+	public var tags(default, null):NArray<PlaySequenceTagData> = null;
 
-	override public function new(sequenceID:String, tags:Array<PlaySequenceTagData>)
+	override public function new(sequenceID:String, tags:NArray<PlaySequenceTagData>)
 	{
 		super();
 

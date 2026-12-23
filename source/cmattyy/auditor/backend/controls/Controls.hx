@@ -18,7 +18,7 @@ class Controls extends FlxControls<Inputs>
 {
 	public static var instance:Controls;
 
-	public var keys(default, never):Map<Inputs, Array<Key>> = [
+	public var keys(default, never):Map<Inputs, NKeyArray> = [
 		LEFT => [Key.LEFT, Key.A],
 		DOWN => [Key.DOWN, Key.S],
 		UP => [Key.UP, Key.W],
@@ -46,7 +46,7 @@ class Controls extends FlxControls<Inputs>
 
 		for (input => key in keys)
 		{
-			var newKeys:Array<FlxControlInputType> = [];
+			var newKeys:NArray<FlxControlInputType> = [];
 
 			for (ks in key)
 				newKeys.push(convertKeyToFCIT(ks));
@@ -57,16 +57,18 @@ class Controls extends FlxControls<Inputs>
 		return k;
 	}
 
-	public function convertKeyToFCIT(ks:FlxKey)
+	public function convertKeyToFCIT(ks:NKey)
 		return FlxControlInputType.fromKey(ks);
 
-	public function getKeyStrings(input:Inputs):Array<String>
+	public function getKeyStringList(input:Inputs):NStringArray
 	{
-		var keyStrings:Array<String> = [];
+		var keyArray = keys.get(input);
+		return (keyArray == null) ? null : keyArray?.toStringList();
+	}
 
-		for (key in keys.get(input))
-			keyStrings.push(key.toString());
-
-		return keyStrings;
+	public function getKeyReadableStringList(input:Inputs):String
+	{
+		var keyArray = keys.get(input);
+		return (keyArray == null) ? null : keyArray?.toReadableString();
 	}
 }

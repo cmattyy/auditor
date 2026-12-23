@@ -4,7 +4,7 @@ import crowplexus.iris.Iris;
 
 class Script extends Iris
 {
-	public var priority(default, null):Null<Int> = 0;
+	public var priority(default, null):NInt = 0;
 
 	public function new(file:String)
 	{
@@ -20,7 +20,7 @@ class Script extends Iris
 
 	public function toString()
 	{
-		final ret:Dynamic = callAndGet('toString');
+		final ret:NDynamic = callAndGet('toString');
 
 		if (ret != null)
 			return '$ret';
@@ -28,11 +28,11 @@ class Script extends Iris
 		return 'Script(${this.config.name})';
 	}
 
-	override function call(fun:String, ?args:Array<Dynamic>):IrisCall
+	override function call(fun:String, ?args:NArray<Dynamic>):IrisCall
 	{
 		args ??= [];
 
-		var ny:Dynamic = interp.variables.get(fun); // function signature
+		var ny:NDynamic = interp.variables.get(fun); // function signature
 		var isFunction = ny != null && Reflect.isFunction(ny);
 
 		if (!isFunction)
@@ -44,6 +44,6 @@ class Script extends Iris
 		return super.call(fun, args);
 	}
 
-	public function callAndGet(fun:String, ?args:Array<Dynamic>):Dynamic
+	public function callAndGet(fun:String, ?args:NArray<Dynamic>):NDynamic
 		return call(fun, args)?.returnValue;
 }

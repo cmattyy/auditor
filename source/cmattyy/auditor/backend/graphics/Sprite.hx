@@ -4,12 +4,12 @@ import flixel.util.FlxColor;
 
 class Sprite extends FlxSprite
 {
-	public function new(x:Null<Float> = 0.0, y:Null<Float> = 0.0)
+	public function new(x:NFloat = 0.0, y:NFloat = 0.0)
 	{
 		super(x, y);
 	}
 
-	public function makeGraphicOptimized(width:Null<Float>, height:Null<Float>, ?colour:FlxColor):Sprite
+	public function makeGraphicOptimized(width:NFloat, height:NFloat, ?colour:FlxColor):Sprite
 	{
 		makeGraphic(1, 1);
 

@@ -1,11 +1,11 @@
 package cmattyy.auditor.backend.states.menu.params;
 
 typedef SoundsMenuParams = {
-    var ?enabled:Null<Bool>;
+    var ?enabled:NBool;
 
-    var ?selectSoundEnabled:Null<Bool>;
+    var ?selectSoundEnabled:NBool;
     var ?selectSoundData:SoundParams;
 
-    var ?confirmSoundEnabled:Null<Bool>;
+    var ?confirmSoundEnabled:NBool;
     var ?confirmSoundData:SoundParams;
 }

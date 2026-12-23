@@ -57,7 +57,7 @@ class EndingState extends MenuState
 		}
 	}
 
-	function resetPath(l:Null<Int>)
+	function resetPath(l:NInt)
 	{
 		Save.instance.data.sequencePath = Save.instance.data.startingSequencePath = null;
 	}

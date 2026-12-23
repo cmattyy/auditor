@@ -1,12 +1,12 @@
 package cmattyy.auditor.backend.tools.float;
 
 typedef FloatConvertParams = {
-    var ?float:Null<Float>;
-    var ?conversion:Null<Float>->Null<Float>;
+    var ?float:NFloat;
+    var ?conversion:NAAFunc<NFloat>;
 
-    var ?decimalRound:Bool;
+    var ?decimalRound:NBool;
     
-    var ?decimalRoundStart:Int;
-    var ?decimalRoundInc:Int;
-    var ?decimalRoundMax:Int;
+    var ?decimalRoundStart:NInt;
+    var ?decimalRoundInc:NInt;
+    var ?decimalRoundMax:NInt;
 }

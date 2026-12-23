@@ -10,10 +10,10 @@ class MenuSubState extends SubState implements IMenuState
 {
 	public var params:MenuParams;
 
-	public var options:Array<String> = [];
+	public var options:NStringArray = [];
 	public var optionsTextGroup:FlxTypedSpriteGroup<MenuText>;
 
-	public var selection:Null<Int> = 0;
+	public var selection:NInt = 0;
 	public var selectionPiece:MenuSelectionPiece;
 
 	public var menuCam:FlxCamera;
@@ -49,7 +49,7 @@ class MenuSubState extends SubState implements IMenuState
 	public function refreshOptions()
 		handler.refreshOptions();
 
-	public function changeSelection(amount:Null<Int>)
+	public function changeSelection(amount:NInt)
 		handler.changeSelection(amount);
 
 	public function updateUI()
@@ -81,6 +81,6 @@ class MenuSubState extends SubState implements IMenuState
 		super.destroy();
 	}
 
-	public function queryAssets(type:TransitionAssetType):Array<String>
+	public function queryAssets(type:TransitionAssetType):NStringArray
 		return [];
 }

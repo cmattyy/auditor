@@ -2,7 +2,7 @@ package cmattyy.auditor.backend.game;
 
 typedef GameDimensionMultCacheEntry =
 {
-	var multiplication:Null<Float>;
-	var value:Null<Float>;
+	var multiplication:NFloat;
+	var value:NFloat;
 	var dimension:GameDimension;
 }

@@ -7,7 +7,7 @@ class State extends FlxState
 	function get_controls():Controls
 		return Controls.instance;
 
-	public var mouse_enabled:Null<Bool> = false;
+	public var mouse_enabled:NBool = false;
 
 	override function create()
 	{

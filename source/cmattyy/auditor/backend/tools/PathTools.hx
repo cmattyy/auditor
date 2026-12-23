@@ -51,7 +51,7 @@ class PathTools
 	public static function pngExt(str:String):String
 		return '$str'.ext('png');
 
-	public static function exists(path:String):Null<Bool>
+	public static function exists(path:String):NBool
 		return Assets.exists(path);
 
 	public static function getText(path:String):String
@@ -71,7 +71,7 @@ class PathTools
 		}
 	}
 
-	public static function jsonParse(path:String):Dynamic
+	public static function jsonParse(path:String):NDynamic
 	{
 		try
 		{
@@ -84,16 +84,16 @@ class PathTools
 		}
 	}
 
-	public static function getJson(path:String):Dynamic
+	public static function getJson(path:String):NDynamic
 		return path.getText().jsonParse();
 
-	public static function readDirectory(directory:String, ?recursive:Bool = true)
+	public static function readDirectory(directory:String, ?recursive:NBool = true)
 	{
 		#if sys
 		if (!FileSystem.exists(directory))
 			return [];
 
-		var files:Array<String> = [];
+		var files:NStringArray = [];
 
 		for (file in FileSystem.readDirectory(directory))
 		{

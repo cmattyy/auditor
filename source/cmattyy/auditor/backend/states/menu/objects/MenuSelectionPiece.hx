@@ -7,11 +7,11 @@ class MenuSelectionPiece extends Sprite
 {
 	public var menu:IMenuState;
 
-	public var targetX:Null<Float> = 0;
-	public var targetY:Null<Float> = 0;
+	public var targetX:NFloat = 0;
+	public var targetY:NFloat = 0;
 
-	public var xOffset:Null<Float> = 0;
-	public var yOffset:Null<Float> = 0;
+	public var xOffset:NFloat = 0;
+	public var yOffset:NFloat = 0;
 
 	override public function new(menu:IMenuState)
 	{

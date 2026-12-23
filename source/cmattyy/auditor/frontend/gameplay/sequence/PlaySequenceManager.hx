@@ -6,23 +6,36 @@ class PlaySequenceManager
 	{
 		final dummy:PlaySequenceData = {
 			statement: null,
-			options: [{option: 'Okay.', event: 'error'}],
+			options: [{option: 'Okay.', event: {event: 'error'}}],
 		};
+
+		var report = (err:String) ->
+		{
+			err.log();
+
+			dummy.statement = err;
+			dummy.options[0].event.data = dummy.statement;
+
+			return dummy;
+		}
+
+		if (id == null)
+			return report('Null id');
 
 		final path = id.gameplaySequencesPath().jsonExt();
 
-		if (path.exists())
+		if (!path.exists())
+			return report('Missing sequence file : $path');
+
+		try
 		{
-			final file:PlaySequenceData = path.getJson();
-
-			if (file.statement != null)
-				return file;
-			else
-				'File parsed wrong: $path'.log();
+			return path.getJson();
 		}
-		else
-			'Missing file: $path'.log();
+		catch (e)
+		{
+			return report('File ($path) parsed wrong : ${e.message}');
+		}
 
-		return dummy;
+		return report('idk');
 	}
 }

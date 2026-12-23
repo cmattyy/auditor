@@ -6,30 +6,30 @@ class PlaySoundscapeHandler implements IPlayHandler
 {
 	public var play:PlayState;
 
-	public var audio:Array<Sound>;
+	public var audio:NArray<Sound>;
 
 	public var data:PlaySoundscapeData = null;
 
-	public var files(get, never):Array<String>;
+	public var files(get, never):NStringArray;
 
-	function get_files():Array<String>
+	function get_files():NStringArray
 		return [for (file in audio) file.filename];
 
-	public var refreshComplete:Null<Bool> = false;
+	public var refreshComplete:NBool = false;
 
-	public var audioToCache:Array<String> = [];
+	public var audioToCache:NStringArray = [];
 
 	public function new(play:PlayState)
 	{
 		this.play = play;
 	}
 
-	public function parseSequenceTags(tags:Array<PlaySequenceTagData>, ?fullyInit:Null<Bool> = true)
+	public function parseSequenceTags(tags:NArray<PlaySequenceTagData>, ?fullyInit:NBool = true)
 	{
 		if (audio == null)
 			this.audio = [];
 
-		if (tags == null || tags.length == 0)
+		if (!tags.valid())
 			return;
 
 		for (entry in tags)
@@ -51,7 +51,7 @@ class PlaySoundscapeHandler implements IPlayHandler
 		}
 	}
 
-	public function setSoundscape(soundscape:String, ?fullyInit:Null<Bool> = true)
+	public function setSoundscape(soundscape:String, ?fullyInit:NBool = true)
 	{
 		audioToCache = [];
 
@@ -62,7 +62,7 @@ class PlaySoundscapeHandler implements IPlayHandler
 		else
 			data = soundscapeDataPath.getJson();
 
-		if (data == null || data.soundscape == null || data.soundscape.length == 0)
+		if (data == null || !data.soundscape.valid())
 			return;
 
 		if (!fullyInit)
@@ -111,7 +111,7 @@ class PlaySoundscapeHandler implements IPlayHandler
 
 	public function refreshSoundscape()
 	{
-		var removeQueue:Array<Sound> = [];
+		var removeQueue:NArray<Sound> = [];
 
 		for (i => audioFile in audio)
 		{
@@ -141,9 +141,9 @@ class PlaySoundscapeHandler implements IPlayHandler
 		refreshComplete = true;
 	}
 
-	public function parseAudioEffects(audio:Sound, effects:Array<PlaySoundscapeAudioEffectData>)
+	public function parseAudioEffects(audio:Sound, effects:NArray<PlaySoundscapeAudioEffectData>)
 	{
-		if (effects == null || effects.length == 0)
+		if (!effects.valid())
 			return;
 
 		for (entry in effects)
@@ -154,14 +154,14 @@ class PlaySoundscapeHandler implements IPlayHandler
 					if (entry.data == null)
 						continue;
 
-					final fadeDuration:Null<Float> = entry.data?.fadeDuration;
+					final fadeDuration:NFloat = entry.data?.fadeDuration;
 
 					if (fadeDuration == null)
 						continue;
 
-					final fadeIn:Null<Bool> = entry.data?.fadeIn ?? false;
-					final fadeFrom:Null<Float> = entry.data?.fadeFrom ?? 0;
-					final fadeTo:Null<Float> = entry.data?.fadeTo ?? 0;
+					final fadeIn:NBool = entry.data?.fadeIn ?? false;
+					final fadeFrom:NFloat = entry.data?.fadeFrom ?? 0;
+					final fadeTo:NFloat = entry.data?.fadeTo ?? 0;
 
 					if (fadeIn)
 						audio.fadeIn(fadeDuration, fadeFrom, audio.volume);

@@ -6,7 +6,7 @@ import lime.utils.Assets;
 
 class CreditsState extends State
 {
-	var credits:Array<String> = [];
+	var credits:NStringArray = [];
 	var creditsText:FlxTypedSpriteGroup<FlxText>;
 
 	public var menuCam:FlxCamera;
@@ -42,14 +42,14 @@ class CreditsState extends State
 	}
 
 	final heightHalf = Game.dimensionMultiplication(Height, 0.5);
-	var maxY(get, null):Null<Float>;
+	var maxY(get, null):NFloat;
 
-	function get_maxY():Null<Float>
+	function get_maxY():NFloat
 	{
 		return heightHalf + (creditsText.height * 0.75);
 	}
 
-	function move(multiplier:Null<Float> = 1)
+	function move(multiplier:NFloat = 1)
 	{
 		menuCamFollow.y += multiplier * 10;
 

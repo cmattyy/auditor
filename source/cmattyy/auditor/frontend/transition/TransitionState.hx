@@ -14,20 +14,20 @@ class TransitionState extends State
 {
 	var params:TransitionData;
 
-	var assets:Map<TransitionAssetType, Array<String>> = [DATA => [], IMAGE => [], AUDIO => [],];
+	var assets:Map<TransitionAssetType, NStringArray> = [DATA => [], IMAGE => [], AUDIO => [],];
 
-	var assetCount(get, never):Null<Int>;
+	var assetCount(get, never):NInt;
 
-	function get_assetCount():Null<Int>
+	function get_assetCount():NInt
 		return assets.arrayMapLength();
 
-	var cachedAssets:Null<Int> = 0;
+	var cachedAssets:NInt = 0;
 
 	var cacheText:FlxText;
 
-	var percent(get, never):Float;
+	var percent(get, never):NFloat;
 
-	function get_percent():Float
+	function get_percent():NFloat
 	{
 		return FlxMath.roundDecimal((cachedAssets / assetCount) * 100, 2);
 	}
@@ -65,8 +65,8 @@ class TransitionState extends State
 		{
 			assets.set(type, []);
 
-			final regularAssets:Array<String> = this.params?.queryAssets(type) ?? [];
-			final scriptedAssets:Array<String> = ScriptBox.instance.call('onAssetQuery', [new AssetQueryScriptEvent(type, params)]);
+			final regularAssets:NStringArray = this.params?.queryAssets(type) ?? [];
+			final scriptedAssets:NStringArray = ScriptBox.instance.call('onAssetQuery', [new AssetQueryScriptEvent(type, params)]);
 
 			for (assetsList in [regularAssets, scriptedAssets])
 				for (asset in assetsList ?? [])
@@ -104,12 +104,12 @@ class TransitionState extends State
 
 	function cacheAsset(type:TransitionAssetType, assetPath:String)
 	{
-		var finished = (iserr:Bool, err:String) ->
+		var finished = (iserr:NBool, err:String) ->
 		{
 			statusQueuer.add(() -> onAssetFinishedCache(assetPath, !iserr, err));
 		}
 
-		var convertBytes = (bytes:Float) ->
+		var convertBytes = (bytes:NFloat) ->
 		{
 			return {float: bytes, conversion: FloatConversions.BYTES_TO_MB, decimalRoundStart: 2,}.convert();
 		}
@@ -203,7 +203,7 @@ class TransitionState extends State
 		});
 	}
 
-	function onAssetFinishedCache(assetPath:String, success:Bool, err:String)
+	function onAssetFinishedCache(assetPath:String, success:NBool, err:String)
 	{
 		cachedAssets++;
 
@@ -255,7 +255,7 @@ class TransitionState extends State
 		setStatus('No state exists to go to ;-;', true, true);
 	}
 
-	function setStatus(text:String, replace = true, ?log:Null<Bool> = false)
+	function setStatus(text:String, replace = true, ?log:NBool = false)
 	{
 		if (cacheText == null || text == null)
 		{

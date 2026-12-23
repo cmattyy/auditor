@@ -6,12 +6,12 @@ import haxe.PosInfos;
 
 class LogTools
 {
-	public static function formatOutput(message:Dynamic, ?infos:PosInfos)
+	public static function formatOutput(message:NDynamic, ?infos:PosInfos)
 	{
 		return '[${new Path(infos.fileName).file}.hx:${infos.lineNumber}] $message';
 	}
 
-	public static function log(message:Dynamic, ?infos:PosInfos)
+	public static function log(message:NDynamic, ?infos:PosInfos)
 	{
 		var str = formatOutput(message, infos);
 

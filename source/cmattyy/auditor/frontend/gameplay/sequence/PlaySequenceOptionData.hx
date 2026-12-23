@@ -4,5 +4,5 @@ typedef PlaySequenceOptionData =
 {
 	var option:String;
 	var ?target:String;
-	var ?event:String;
+	var ?event:PlaySequenceOptionEventData;
 }

@@ -2,7 +2,7 @@ package cmattyy.auditor.backend;
 
 class FunctionQueuer extends FlxBasic
 {
-	public var members(default, null):Array<Void->Void> = [];
+	public var members(default, null):NArray<NFunc> = [];
 
 	public function new()
 	{
@@ -33,7 +33,7 @@ class FunctionQueuer extends FlxBasic
 		}
 	}
 
-	public function add(func:Void->Void)
+	public function add(func:NFunc)
 	{		
 		reinitMembers();
 		
@@ -43,7 +43,7 @@ class FunctionQueuer extends FlxBasic
 		members.push(func);
 	}
 
-	public function remove(func:Void->Void)
+	public function remove(func:NFunc)
 	{
 		reinitMembers();
 		

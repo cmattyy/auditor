@@ -6,6 +6,7 @@ import sys.thread.Thread;
 #if !macro
 import flixel.*;
 import cmattyy.auditor.backend.*;
+import cmattyy.auditor.backend.Aliases;
 import cmattyy.auditor.backend.audio.*;
 import cmattyy.auditor.backend.cache.*;
 import cmattyy.auditor.backend.controls.*;
@@ -41,6 +42,8 @@ import js.Browser;
 #end
 
 using cmattyy.auditor.backend.tools.float.FloatTools;
+using cmattyy.auditor.backend.tools.ArrayTools;
+using cmattyy.auditor.backend.tools.KeyTools;
 using cmattyy.auditor.backend.tools.LogTools;
 using cmattyy.auditor.backend.tools.MapTools;
 using cmattyy.auditor.backend.tools.PathTools;

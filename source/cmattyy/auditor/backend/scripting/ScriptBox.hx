@@ -9,7 +9,7 @@ class ScriptBox
 {
 	public static var instance:ScriptBox;
 
-	public var members(default, null):Array<Script> = [];
+	public var members(default, null):NArray<Script> = [];
 
 	public function new()
 	{
@@ -64,7 +64,7 @@ class ScriptBox
 
 		// setup shits will go here
 
-		script.set('trace', Reflect.makeVarArgs(function(x:Array<Dynamic>)
+		script.set('trace', Reflect.makeVarArgs(function(x:NArray<Dynamic>)
 		{
 			@:privateAccess
 			var pos = #if hscriptPos script.interp != null ? script.interp.posInfos() : #end
@@ -100,32 +100,32 @@ class ScriptBox
 		return script;
 	}
 
-	function traceObject(v:Dynamic, pos:PosInfos)
+	function traceObject(v:NDynamic, pos:PosInfos)
 	{
 		final toString = Reflect.field(v, 'toString') ?? () -> return '$v';
 		traceRegular(toString() ?? Type.getClassName(Type.getClass(v)) ?? '$v', pos);
 	}
 
-	function traceEnum(v:Dynamic, pos:PosInfos)
+	function traceEnum(v:NDynamic, pos:PosInfos)
 		traceRegular(Type.getEnumName(Type.getEnum(v)), pos);
 
-	function traceRegular(v:Dynamic, pos:PosInfos)
+	function traceRegular(v:NDynamic, pos:PosInfos)
 		Iris.print('$v', pos);
 
-	public function set(vari:String, val:Dynamic, canOverride:Null<Bool>)
+	public function set(vari:String, val:NDynamic, canOverride:NBool)
 	{
 		prioritySort();
 		for (script in members)
 			script.set(vari, val, canOverride);
 	}
 
-	public function call(func:String, ?args:Array<Dynamic>, ?defaultReturn:Dynamic):Dynamic
+	public function call(func:String, ?args:NArray<Dynamic>, ?defaultReturn:NDynamic):NDynamic
 	{
 		prioritySort();
 
 		for (script in members)
 		{
-			var ret:Dynamic = script.callAndGet(func, args);
+			var ret:NDynamic = script.callAndGet(func, args);
 
 			if (ret != null)
 				return ret;
