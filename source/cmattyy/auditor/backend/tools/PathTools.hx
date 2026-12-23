@@ -66,7 +66,7 @@ class PathTools
 		}
 		catch (e)
 		{
-			trace('Text grabbing error: $e');
+			'Text grabbing error: $e'.log();
 			return null;
 		}
 	}
@@ -79,7 +79,7 @@ class PathTools
 		}
 		catch (e)
 		{
-			trace('Json parsing error: $e');
+			'Json parsing error: $e'.log();
 			return null;
 		}
 	}

@@ -122,15 +122,15 @@ class PlayState extends MenuState
 		switch (prefix)
 		{
 			case 'err', 'error':
-				trace('Error: $suffix');
+				'Error: $suffix'.log();
 
 			case 'ending', 'end':
-				trace('Ending: $suffix');
+				'Ending: $suffix'.log();
 				TransitionState.switchState({nextState: new EndingState(suffix),});
 
 			default:
-				trace('Unimplemented entry event prefix: ${prefix}');
-				trace('                          suffix: $suffix');
+				'Unimplemented entry event prefix: ${prefix}'.log();
+				'                          suffix: $suffix'.log();
 		}
 	}
 

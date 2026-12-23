@@ -55,7 +55,7 @@ class LimeAsyncHandler
 
 				if (promise == null)
 				{
-					trace('Null promise: stupid');
+					'Null promise: stupid'.log();
 					return;
 				}
 

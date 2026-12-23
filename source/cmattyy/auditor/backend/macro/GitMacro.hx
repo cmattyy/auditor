@@ -18,7 +18,7 @@ class GitMacro
 		if (process.exitCode() != 0)
 		{
 			var message = process.stderr.readAll().toString();
-			trace('Git Commit Error : $message');
+			Sys.println('Git Commit Error : $message');
 
 			return macro '';
 		}
@@ -45,7 +45,7 @@ class GitMacro
 		if (process.exitCode() != 0)
 		{
 			var message = process.stderr.readAll().toString();
-			trace('Git Branch Error : $message');
+			Sys.println('Git Branch Error : $message');
 
 			return macro '';
 		}

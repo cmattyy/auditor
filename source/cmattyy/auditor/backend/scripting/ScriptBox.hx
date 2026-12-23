@@ -76,7 +76,6 @@ class ScriptBox
 				pos.customParams = x;
 
 			final vtype = Type.typeof(v);
-			// trace(vtype);
 
 			switch (vtype)
 			{

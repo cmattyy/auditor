@@ -1,0 +1,29 @@
+package cmattyy.auditor.backend.tools;
+
+import haxe.io.Path;
+import haxe.Log;
+import haxe.PosInfos;
+
+class LogTools
+{
+	public static function formatOutput(message:Dynamic, ?infos:PosInfos)
+	{
+		return '[${new Path(infos.fileName).file}.hx:${infos.lineNumber}] $message';
+	}
+
+	public static function log(message:Dynamic, ?infos:PosInfos)
+	{
+		var str = formatOutput(message, infos);
+
+		#if js
+		if (js.Syntax.typeof(untyped console) != "undefined" && (untyped console).log != null)
+			(untyped console).log(str);
+		#elseif lua
+		untyped __define_feature__("use._hx_print", _hx_print(str));
+		#elseif sys
+		Sys.println(str);
+		#else
+		throw new haxe.exceptions.NotImplementedException()
+		#end
+	}
+}

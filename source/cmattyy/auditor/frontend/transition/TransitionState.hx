@@ -182,9 +182,11 @@ class TransitionState extends State
 
 		if (!success)
 		{
-			trace(err);
+			err.log();
 			setStatus('\n$err', false);
 		}
+		else
+			'Cached: $assetPath'.log();
 
 		if (cachedAssets >= assetCount)
 			endTransition();
@@ -194,27 +196,27 @@ class TransitionState extends State
 	{
 		if (params.nextState != null)
 		{
-			FlxTimer.wait((assetCount == 0) ? 0 : 1, () -> FlxG.switchState(() -> params.nextState));
+			FlxG.switchState(() -> params.nextState);
 			return;
 		}
 
-		setStatus('\n\nNext state missing', false);
+		'Next state missing'.log();
 
 		if (params.errorState != null)
 		{
-			FlxTimer.wait(2, () -> FlxG.switchState(() -> params.errorState));
+			FlxG.switchState(() -> params.errorState);
 			return;
 		}
 
-		setStatus('\nError state missing', false);
+		'Error state missing'.log();
 
 		if (params.previousState != null)
 		{
-			FlxTimer.wait(2, () -> FlxG.switchState(() -> params.previousState));
+			FlxG.switchState(() -> params.previousState);
 			return;
 		}
 
-		setStatus('No state exists to go to ;-;', true);
+		setStatus('No state exists to go to ;-;', true, true);
 	}
 
 	function setStatus(text:String, replace = true, ?log:Null<Bool> = false)
@@ -233,7 +235,7 @@ class TransitionState extends State
 			cacheText.text += text;
 
 		if (log)
-			trace(text.trim());
+			text.trim().log();
 
 		cacheText.screenCenter();
 	}

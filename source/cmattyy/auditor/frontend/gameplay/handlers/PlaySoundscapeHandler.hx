@@ -46,7 +46,7 @@ class PlaySoundscapeHandler implements IPlayHandler
 					clearSounds();
 
 				default:
-					trace('Unimplemented entry tag: ${entry.tag.toLowerCase()}');
+					'Unimplemented entry tag: ${entry.tag.toLowerCase()}'.log();
 			}
 		}
 	}
@@ -58,7 +58,7 @@ class PlaySoundscapeHandler implements IPlayHandler
 		final soundscapeDataPath = soundscape.gameplaySoundscapesDataPath().jsonExt();
 
 		if (soundscape == null || !soundscapeDataPath.exists())
-			trace('Unknown soundscape: $soundscape');
+			'Unknown soundscape: $soundscape'.log();
 		else
 			data = soundscapeDataPath.getJson();
 
@@ -169,8 +169,8 @@ class PlaySoundscapeHandler implements IPlayHandler
 						audio.fadeOut(fadeDuration, fadeTo);
 
 				default:
-					trace('Unimplemented effect: ${entry.effect}');
-					trace('                data: ${entry.data}');
+					'Unimplemented effect: ${entry.effect}'.log();
+					'                data: ${entry.data}'.log();
 			}
 		}
 	}
@@ -186,7 +186,7 @@ class PlaySoundscapeHandler implements IPlayHandler
 		}
 		catch (e)
 		{
-			trace(e);
+			e.message.log();
 		}
 	}
 

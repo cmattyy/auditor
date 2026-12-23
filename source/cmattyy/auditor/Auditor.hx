@@ -1,5 +1,6 @@
 package cmattyy.auditor;
 
+import haxe.Log;
 import lime.utils.AssetType;
 import haxe.io.Path;
 import lime.utils.Assets;
@@ -15,6 +16,10 @@ class Auditor extends FlxGame
 	public function new()
 	{
 		super(0, 0, #if html5 null #else MainMenuState #end, 60, 60, true, false);
+
+		Log.trace = LogTools.log;
+
+		'Lorem'.log();
 
 		Controls.instance = new Controls('Primary');
 		Save.instance = new Save();
@@ -41,8 +46,6 @@ class Auditor extends FlxGame
 			final clampedVolume = Math.max(0.001, Math.min(1, curvedVolume));
 			return 1 - (Math.log(clampedVolume) / Math.log(0.001));
 		};
-
-		// trace(ScriptBox.instance.members);
 	}
 
 	function addSignals() {}

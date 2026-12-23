@@ -18,10 +18,10 @@ class PlaySequenceManager
 			if (file.statement != null)
 				return file;
 			else
-				trace('File parsed wrong: $path');
+				'File parsed wrong: $path'.log();
 		}
 		else
-			trace('Missing file: $path');
+			'Missing file: $path'.log();
 
 		return dummy;
 	}

@@ -12,11 +12,8 @@ class OptionsState extends MenuState
 		this.ingame = ingame == true;
 
 		// @:privateAccess {
-		// 	trace(controls.inputsByAction);
 		// 	controls.keys.set(LEFT,[]);
-		// 	trace(controls.keys);
 		// 	controls.replaceMappings();
-		// 	trace(controls.inputsByAction);
 		// }
 	}
 
