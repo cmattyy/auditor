@@ -68,18 +68,15 @@ function onAssetQuery(event:AssetQueryScriptEvent)
 
 					PathTools.audioExt(PathTools.gameplaySoundscapesSoundPath('myinstants_mobile_phone_vibration')),
 					PathTools.audioExt(PathTools.gameplaySoundscapesSoundPath('pixabay_soft_rain_ambient')),
-
-					PathTools.audioExt(PathTools.path('Inst')),
-					PathTools.ext(PathTools.path('BF Dadbattle Chromatic'), 'wav'),
 				];
 
 			case 'DATA':
-				return [PathTools.ext(PathTools.path('Canvas Dimension Presets'), 'lua'),];
+				return [];
 
 			case 'IMAGE':
-				return [PathTools.pngExt(PathTools.path('spritemap1')),];
+				return [];
 		}
 	}
 
-	return null;
+	return [];
 }

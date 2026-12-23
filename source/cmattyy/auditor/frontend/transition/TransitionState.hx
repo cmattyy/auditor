@@ -125,6 +125,12 @@ class TransitionState extends State
 			switch (type)
 			{
 				case AUDIO:
+					if (Assets.cache.audio.exists(assetPath))
+					{
+						finished(false, 'Non-existant(?)');
+						return;
+					}
+
 					try
 					{
 						var promise = AudioBuffer.loadFromFile(assetPath);
@@ -165,6 +171,12 @@ class TransitionState extends State
 					}
 
 				case IMAGE:
+					if (Assets.cache.image.exists(assetPath))
+					{
+						finished(false, 'Non-existant(?)');
+						return;
+					}
+
 					try
 					{
 						var promise = Image.loadFromFile(assetPath);
