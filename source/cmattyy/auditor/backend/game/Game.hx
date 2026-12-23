@@ -34,19 +34,18 @@ class Game
 
 	public static var GIT_COMMIT(get, never):String;
 
-	static function get_GIT_COMMIT():String
-		return GitMacro.getCommit();
+	static function get_GIT_COMMIT():String #if GIT_INFO return GitMacro.getCommit(); #else return ''; #end
 
 	public static var GIT_BRANCH(get, never):String;
 
-	static function get_GIT_BRANCH():String
-		return GitMacro.getBranch();
+	static function get_GIT_BRANCH():String #if GIT_INFO return GitMacro.getBranch(); #else return ''; #end
 
 	static var dimensionMultiplicationCache:Array<GameDimensionMultCacheEntry> = [];
 
 	public static function dimensionMultiplication(dimension:GameDimension, multiplication:Null<Float> = 1):Null<Float>
 	{
-		if (dimensionMultiplicationCache == null) dimensionMultiplicationCache = [];
+		if (dimensionMultiplicationCache == null)
+			dimensionMultiplicationCache = [];
 
 		for (entry in dimensionMultiplicationCache)
 			if (entry.dimension == dimension && entry.multiplication == multiplication)

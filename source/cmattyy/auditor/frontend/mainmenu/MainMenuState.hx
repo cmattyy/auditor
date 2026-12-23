@@ -27,9 +27,12 @@ class MainMenuState extends MenuState
 		add(titleText);
 		titleText.setPosition(titleText.size * 0.5, titleText.size);
 
-		var versionText = new FlxText(titleText.x, titleText.y + titleText.height * 0.9, 0, 'v${Game.VERSION} (${Game.GIT_BRANCH} : ${Game.GIT_COMMIT})', 8);
+		var versionText = new FlxText(titleText.x, titleText.y + titleText.height * 0.9, 0, 'v${Game.VERSION}', 8);
 		add(versionText);
 		versionText.alpha = 0.25;
+		#if GIT_INFO
+		versionText.text += ' (${Game.GIT_BRANCH} : ${Game.GIT_COMMIT})';
+		#end
 
 		var creditText = new FlxText(0, 0, 0, 'Made by CMattyy');
 		add(creditText);
