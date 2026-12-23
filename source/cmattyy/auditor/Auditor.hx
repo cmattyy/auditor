@@ -37,6 +37,8 @@ class Auditor extends FlxGame
 		// trace(ScriptBox.instance.members);
 	}
 
+	var inTouch:Bool = #if web true #else false #end;
+	var touch:FlxSprite;
 
 	function createTouchState()
 	{
@@ -45,6 +47,7 @@ class Auditor extends FlxGame
 
 		touch = new FlxSprite().loadGraphic('touch'.uiPath().pngExt());
 		FlxG.state.add(touch);
+		touch.screenCenter();
 	}
 
 	override function update()
