@@ -3,7 +3,6 @@ import sys.FileSystem;
 import sys.io.File;
 import sys.thread.Thread;
 #end
-
 #if !macro
 import flixel.*;
 import cmattyy.auditor.backend.*;
@@ -35,6 +34,9 @@ import cmattyy.auditor.frontend.gameplay.soundscape.*;
 import cmattyy.auditor.frontend.mainmenu.*;
 import cmattyy.auditor.frontend.options.*;
 import cmattyy.auditor.frontend.transition.*;
+#if web
+import js.Browser;
+#end
 
 using cmattyy.auditor.backend.tools.MapTools;
 using cmattyy.auditor.backend.tools.PathTools;

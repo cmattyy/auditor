@@ -7,5 +7,5 @@ enum abstract MenuOptions(String) from String to String
 	var CREDITS = 'CREDITS';
 	var ACHIEVEMENTS = 'ACHIEVEMENTS';
 	var OPTIONS = 'OPTIONS';
-	var QUIT = 'QUIT';
+	var QUIT = #if web 'CLOSE GAME' #else 'QUIT GAME' #end;
 }

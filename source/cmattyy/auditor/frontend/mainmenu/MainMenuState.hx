@@ -8,12 +8,7 @@ class MainMenuState extends MenuState
 	{
 		super({optionText: {yOffset: Game.dimensionMultiplication(Height, 0.45)}});
 
-		options = [
-			MenuOptions.NEW,
-			MenuOptions.CREDITS,
-			MenuOptions.OPTIONS,
-			#if sys MenuOptions.QUIT, #end
-		];
+		options = [MenuOptions.NEW, MenuOptions.CREDITS, MenuOptions.OPTIONS, MenuOptions.QUIT,];
 
 		if (Save.instance.data?.sequencePath != null)
 			options.insert(1, MenuOptions.CONTINUE);
@@ -62,8 +57,7 @@ class MainMenuState extends MenuState
 				TransitionState.switchState({nextState: new OptionsState(false),});
 
 			case MenuOptions.QUIT:
-				Save.instance.flush();
-				#if sys Sys.exit(0); #end
+				Game.close();
 		}
 	}
 }

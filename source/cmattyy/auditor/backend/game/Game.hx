@@ -80,4 +80,20 @@ class Game
 			dimensionMultiplication(Height, multiplication)
 		];
 	}
+
+	public static function close(forceClose:Bool = false, save:Bool = true)
+	{
+		var performSave = () -> if (save) Save.instance.flush();
+
+		#if sys
+		performSave();
+		Sys.exit(0);
+		#elseif web
+		if (forceClose || Browser.window.confirm('Would you like to close the tab?'))
+		{
+			performSave();
+			Browser.window.close();
+		}
+		#end
+	}
 }
