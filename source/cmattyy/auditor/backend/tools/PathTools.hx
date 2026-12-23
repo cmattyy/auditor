@@ -87,7 +87,7 @@ class PathTools
 	public static function getJson(path:String):Dynamic
 		return path.getText().jsonParse();
 
-	public static function readDirectory(directory:String)
+	public static function readDirectory(directory:String, ?recursive:Bool = true)
 	{
 		#if sys
 		if (!FileSystem.exists(directory))
@@ -100,15 +100,18 @@ class PathTools
 			var path = '${Path.removeTrailingSlashes(directory)}/$file';
 
 			if (FileSystem.isDirectory(path))
-				for (subpath in path.readDirectory())
-					files.push(subpath);
+			{
+				if (recursive)
+					for (subpath in path.readDirectory())
+						files.push(subpath);
+			}
 			else
 				files.push(path);
 		}
 
 		return files;
 		#else
-		return Assets.list().filter(p -> return p.startsWith(directory));
+		return Assets.list().filter(p -> return p.startsWith(directory) && (recursive ? true : new Path(p).dir == directory));
 		#end
 	}
 }

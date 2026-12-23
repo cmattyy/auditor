@@ -65,6 +65,8 @@ function onAssetQuery(event:AssetQueryScriptEvent)
 
 			PathTools.audioExt(PathTools.gameplaySoundscapesSoundPath('myinstants_mobile_phone_vibration')),
 			PathTools.audioExt(PathTools.gameplaySoundscapesSoundPath('pixabay_soft_rain_ambient')),
+
+			PathTools.audioExt(PathTools.gameplayPath('Inst')),
 		];
 	}
 

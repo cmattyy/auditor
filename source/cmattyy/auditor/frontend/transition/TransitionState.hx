@@ -1,7 +1,11 @@
 package cmattyy.auditor.frontend.transition;
 
+import lime.graphics.Image;
+import openfl.display.BitmapData;
+import lime.media.AudioBuffer;
+import lime.utils.Assets;
+import openfl.media.Sound;
 import flixel.math.FlxMath;
-import flixel.util.FlxAxes;
 import flixel.util.FlxTimer;
 import flixel.text.FlxText;
 
@@ -28,6 +32,8 @@ class TransitionState extends State
 	}
 
 	var statusQueuer:FunctionQueuer;
+
+	var errors:Array<String> = [];
 
 	public static function switchState(params:TransitionData)
 	{
@@ -94,28 +100,91 @@ class TransitionState extends State
 
 	function cacheAsset(type:TransitionAssetType, assetPath:String)
 	{
-		if (assetPath != null)
+		var finished = (iserr:Bool, err:String) ->
+		{
+			statusQueuer.add(() -> onAssetFinishedCache(assetPath, !iserr, err));
+		}
+
+		if (assetPath == null)
+		{
+			finished(true, 'Non-existant');
+			return;
+		}
+
+		statusQueuer.add(() ->
+		{
 			switch (type)
 			{
 				case AUDIO:
-					FlxG.assets.getSound(assetPath, true, FlxG.log.styles.error);
+					try
+					{
+						var promise = AudioBuffer.loadFromFile(assetPath);
+
+						promise.onComplete(file ->
+						{
+							Assets.cache.audio.set(assetPath, file);
+							finished(file == null, 'Non-existant(?)');
+						});
+
+						promise.onError(perr ->
+						{
+							finished(true, '$perr');
+						});
+					}
+					catch (e)
+					{
+						finished(true, e.message);
+					}
 
 				case DATA:
-					FlxG.assets.getText(assetPath, true, FlxG.log.styles.error);
+					try
+					{
+						final file = assetPath.getText();
+
+						Assets.cache.set(assetPath, TEXT, file);
+						finished(file == null, 'Non-existant(?)');
+					}
+					catch (e)
+					{
+						finished(true, e.message);
+					}
 
 				case IMAGE:
-					FlxG.assets.getBitmapData(assetPath, true, FlxG.log.styles.error);
-			}
+					try
+					{
+						var promise = Image.loadFromFile(assetPath);
 
-		statusQueuer.add(() -> onAssetFinishedCache(assetPath));
+						promise.onComplete(file ->
+						{
+							Assets.cache.image.set(assetPath, file);
+							finished(file == null, 'Non-existant(?)');
+						});
+
+						promise.onError(perr ->
+						{
+							finished(true, '$perr');
+						});
+					}
+					catch (e)
+					{
+						finished(true, e.message);
+					}
+			}
+		});
 	}
 
-	function onAssetFinishedCache(assetPath:String)
+	function onAssetFinishedCache(assetPath:String, success:Bool, err:String)
 	{
 		cachedAssets++;
 
-		setStatus('Transitioning... ($percent% done)\n', true);
-		setStatus('$assetPath', false, true);
+		setStatus('Transitioning... ($percent% done)\n');
+		setStatus('$assetPath', false);
+
+		if (!success)
+		{
+			trace(err);
+			setStatus('\n$err', false);
+		}
 
 		if (cachedAssets >= assetCount)
 			endTransition();
@@ -154,7 +223,7 @@ class TransitionState extends State
 		{
 			if (cacheText != null)
 				cacheText.screenCenter();
-			
+
 			return;
 		}
 

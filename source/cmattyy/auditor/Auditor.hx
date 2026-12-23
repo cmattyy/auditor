@@ -1,5 +1,11 @@
 package cmattyy.auditor;
 
+import lime.utils.AssetType;
+import haxe.io.Path;
+import lime.utils.Assets;
+import flixel.system.debug.log.FlxLogStyle;
+import openfl.display.BitmapData;
+import openfl.media.Sound;
 import openfl.events.Event;
 
 class Auditor extends FlxGame
@@ -12,6 +18,8 @@ class Auditor extends FlxGame
 
 		Controls.instance = new Controls('Primary');
 		Save.instance = new Save();
+
+		addSignals();
 
 		ScriptBox.instance = new ScriptBox();
 		ScriptBox.instance.addSignals();
@@ -36,6 +44,8 @@ class Auditor extends FlxGame
 
 		// trace(ScriptBox.instance.members);
 	}
+
+	function addSignals() {}
 
 	var inTouch:Bool = #if web true #else false #end;
 	var touch:FlxSprite;
