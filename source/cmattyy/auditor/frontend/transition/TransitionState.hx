@@ -27,7 +27,7 @@ class TransitionState extends State
 		return FlxMath.roundDecimal((cachedAssets / assetCount) * 100, 2);
 	}
 
-	var statusQueue:Array<Void->Void> = [];
+	var statusQueuer:FunctionQueuer;
 
 	public static function switchState(params:TransitionData)
 	{
@@ -77,6 +77,8 @@ class TransitionState extends State
 			return;
 		}
 
+		add(statusQueuer = new FunctionQueuer());
+
 		cacheText = new FlxText(16, 16, Game.WIDTH - 32, 'Transitioning...', 16);
 		add(cacheText);
 		cacheText.alignment = CENTER;
@@ -87,19 +89,6 @@ class TransitionState extends State
 			{
 				var func = () -> cacheAsset(type, asset);
 				ThreadTools.thread(func);
-			}
-	}
-
-	override function update(elapsed:Float)
-	{
-		super.update(elapsed);
-
-		if (statusQueue.length > 0)
-			for (queue in statusQueue)
-			{
-				statusQueue.remove(queue);
-				if (queue != null)
-					queue();
 			}
 	}
 
@@ -118,15 +107,14 @@ class TransitionState extends State
 					FlxG.assets.getBitmapData(assetPath, true, FlxG.log.styles.error);
 			}
 
-		statusQueue.push(() -> onAssetFinishedCache(assetPath));
+		statusQueuer.add(() -> onAssetFinishedCache(assetPath));
 	}
 
 	function onAssetFinishedCache(assetPath:String)
 	{
 		cachedAssets++;
 
-		setStatus('Transitioning... ($percent%)\n');
-		setStatus('Cached $assetPath',false,null,true);
+		setStatus('Cached $assetPath', true, null, true);
 
 		if (cachedAssets >= assetCount)
 			endTransition();
@@ -159,21 +147,24 @@ class TransitionState extends State
 		setStatus('No state exists to go to ;-;', true, XY);
 	}
 
-	function setStatus(text:String, replace = true, ?axes:FlxAxes, ?log = false)
+	function setStatus(text:String, replace = true, ?axes:FlxAxes, ?log:Null<Bool> = false)
 	{
-		try
+		if (cacheText == null || text == null)
 		{
-			if (text != null)
-			{
-				if (replace)
-					cacheText.text = text;
-				else
-					cacheText.text += text;
-				if (log)
-					trace(text.trim());
-			}
-
-			cacheText.screenCenter(axes ?? Y);
+			if (cacheText != null)
+				cacheText.screenCenter(axes ?? Y);
+			
+			return;
 		}
+
+		if (replace)
+			cacheText.text = text;
+		else
+			cacheText.text += text;
+
+		if (log)
+			trace(text.trim());
+
+		cacheText.screenCenter(axes ?? Y);
 	}
 }
