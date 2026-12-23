@@ -54,20 +54,31 @@ function onParseSequenceTags(event:PlayParseSequenceTagsScriptEvent) {}
 
 function onAssetQuery(event:AssetQueryScriptEvent)
 {
-	if (event.assetType == "AUDIO" && ScriptTools.isA_B(event.transitionData.nextState, OptionsState))
+	if (ScriptTools.isA_B(event.transitionData.nextState, OptionsState))
 	{
-		return [
-			PathTools.audioExt(PathTools.uiSoundPath('UI_select')),
-			PathTools.audioExt(PathTools.uiSoundPath('UI_confirm')),
-			
-			PathTools.audioExt(PathTools.uiSoundPath('gameplay/UI_select')),
-			PathTools.audioExt(PathTools.uiSoundPath('gameplay/UI_confirm')),
+		switch (event.assetType)
+		{
+			case 'AUDIO':
+				return [
+					PathTools.audioExt(PathTools.uiSoundPath('UI_select')),
+					PathTools.audioExt(PathTools.uiSoundPath('UI_confirm')),
 
-			PathTools.audioExt(PathTools.gameplaySoundscapesSoundPath('myinstants_mobile_phone_vibration')),
-			PathTools.audioExt(PathTools.gameplaySoundscapesSoundPath('pixabay_soft_rain_ambient')),
+					PathTools.audioExt(PathTools.uiSoundPath('gameplay/UI_select')),
+					PathTools.audioExt(PathTools.uiSoundPath('gameplay/UI_confirm')),
 
-			PathTools.audioExt(PathTools.gameplayPath('Inst')),
-		];
+					PathTools.audioExt(PathTools.gameplaySoundscapesSoundPath('myinstants_mobile_phone_vibration')),
+					PathTools.audioExt(PathTools.gameplaySoundscapesSoundPath('pixabay_soft_rain_ambient')),
+
+					PathTools.audioExt(PathTools.path('Inst')),
+					PathTools.ext(PathTools.path('BF Dadbattle Chromatic'), 'wav'),
+				];
+
+			case 'DATA':
+				return [PathTools.ext(PathTools.path('Canvas Dimension Presets'), 'lua'),];
+
+			case 'IMAGE':
+				return [PathTools.pngExt(PathTools.path('spritemap1')),];
+		}
 	}
 
 	return null;

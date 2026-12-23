@@ -1,5 +1,6 @@
 package cmattyy.auditor.frontend.transition;
 
+import lime.utils.Bytes;
 import lime.graphics.Image;
 import openfl.display.BitmapData;
 import lime.media.AudioBuffer;
@@ -33,7 +34,7 @@ class TransitionState extends State
 
 	var statusQueuer:FunctionQueuer;
 
-	var errors:Array<String> = [];
+	var startTime:Date;
 
 	public static function switchState(params:TransitionData)
 	{
@@ -90,6 +91,9 @@ class TransitionState extends State
 		cacheText.alignment = CENTER;
 		cacheText.screenCenter(Y);
 
+		'Beginning caching process'.log();
+		startTime = Date.now();
+
 		for (type => assetList in assets)
 			for (asset in assetList)
 			{
@@ -103,6 +107,11 @@ class TransitionState extends State
 		var finished = (iserr:Bool, err:String) ->
 		{
 			statusQueuer.add(() -> onAssetFinishedCache(assetPath, !iserr, err));
+		}
+
+		var convertBytes = (bytes:Float) ->
+		{
+			return {float: bytes, conversion: FloatConversions.BYTES_TO_MB, decimalRoundStart: 2,}.convert();
 		}
 
 		if (assetPath == null)
@@ -124,6 +133,9 @@ class TransitionState extends State
 						{
 							Assets.cache.audio.set(assetPath, file);
 							finished(file == null, 'Non-existant(?)');
+
+							if (file != null)
+								'Cached AUDIO : $assetPath (${convertBytes(file.data.length)} MB)'.log();
 						});
 
 						promise.onError(perr ->
@@ -141,8 +153,11 @@ class TransitionState extends State
 					{
 						final file = assetPath.getText();
 
-						Assets.cache.set(assetPath, TEXT, file);
+						// Assets.cache.set(assetPath, TEXT, file);
 						finished(file == null, 'Non-existant(?)');
+
+						if (file != null)
+							'Loaded DATA : $assetPath (${convertBytes(Bytes.ofString(file).length)} MB)'.log();
 					}
 					catch (e)
 					{
@@ -158,6 +173,9 @@ class TransitionState extends State
 						{
 							Assets.cache.image.set(assetPath, file);
 							finished(file == null, 'Non-existant(?)');
+
+							if (file != null)
+								'Cached IMAGE : $assetPath (${convertBytes(file.data.length)} MB)'.log();
 						});
 
 						promise.onError(perr ->
@@ -185,8 +203,6 @@ class TransitionState extends State
 			err.log();
 			setStatus('\n$err', false);
 		}
-		else
-			'Cached: $assetPath'.log();
 
 		if (cachedAssets >= assetCount)
 			endTransition();
@@ -194,6 +210,14 @@ class TransitionState extends State
 
 	function endTransition()
 	{
+		if (assetCount > 0)
+		{
+			var timeTaken = (Date.now().getTime() - startTime.getTime());
+			var timeConverted = {float: timeTaken, conversion: FloatConversions.MS_TO_SECONDS}.convert();
+
+			'Cache Took : ${timeConverted}s'.log();
+		}
+
 		if (params.nextState != null)
 		{
 			FlxG.switchState(() -> params.nextState);

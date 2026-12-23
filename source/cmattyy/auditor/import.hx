@@ -24,6 +24,7 @@ import cmattyy.auditor.backend.states.menu.imenu.*;
 import cmattyy.auditor.backend.states.menu.objects.*;
 import cmattyy.auditor.backend.states.menu.params.*;
 import cmattyy.auditor.backend.tools.*;
+import cmattyy.auditor.backend.tools.float.*;
 import cmattyy.auditor.frontend.*;
 import cmattyy.auditor.frontend.achievements.*;
 import cmattyy.auditor.frontend.gameplay.*;
@@ -39,6 +40,7 @@ import cmattyy.auditor.frontend.transition.*;
 import js.Browser;
 #end
 
+using cmattyy.auditor.backend.tools.float.FloatTools;
 using cmattyy.auditor.backend.tools.LogTools;
 using cmattyy.auditor.backend.tools.MapTools;
 using cmattyy.auditor.backend.tools.PathTools;
