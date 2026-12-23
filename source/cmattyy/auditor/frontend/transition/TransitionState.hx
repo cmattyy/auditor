@@ -114,7 +114,8 @@ class TransitionState extends State
 	{
 		cachedAssets++;
 
-		setStatus('Cached $assetPath', true, null, true);
+		setStatus('Transitioning... ($percent% done)\n', true);
+		setStatus('$assetPath', false, true);
 
 		if (cachedAssets >= assetCount)
 			endTransition();
@@ -144,15 +145,15 @@ class TransitionState extends State
 			return;
 		}
 
-		setStatus('No state exists to go to ;-;', true, XY);
+		setStatus('No state exists to go to ;-;', true);
 	}
 
-	function setStatus(text:String, replace = true, ?axes:FlxAxes, ?log:Null<Bool> = false)
+	function setStatus(text:String, replace = true, ?log:Null<Bool> = false)
 	{
 		if (cacheText == null || text == null)
 		{
 			if (cacheText != null)
-				cacheText.screenCenter(axes ?? Y);
+				cacheText.screenCenter();
 			
 			return;
 		}
@@ -165,6 +166,6 @@ class TransitionState extends State
 		if (log)
 			trace(text.trim());
 
-		cacheText.screenCenter(axes ?? Y);
+		cacheText.screenCenter();
 	}
 }
