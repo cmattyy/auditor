@@ -2,11 +2,14 @@ package cmattyy.auditor.frontend.options;
 
 class OptionsState extends MenuState
 {
+	public var ingame:Bool = false;
+
 	override public function new(ingame:Null<Bool>)
 	{
 		super();
 
 		options = [];
+		this.ingame = ingame == true;
 
 		// @:privateAccess {
 		// 	trace(controls.inputsByAction);
@@ -28,6 +31,6 @@ class OptionsState extends MenuState
 	{
 		super.leave();
 
-		TransitionState.switchState({nextState: new MainMenuState(),});
+		TransitionState.switchState({nextState: (ingame) ? new PlayState() : new MainMenuState(),});
 	}
 }

@@ -6,12 +6,20 @@ class MainMenuState extends MenuState
 {
 	override public function new()
 	{
-		super({optionText: {yOffset: Game.dimensionMultiplication(Height, 0.45)}});
-
-		options = [MenuOptions.NEW, MenuOptions.CREDITS, MenuOptions.OPTIONS, MenuOptions.QUIT,];
+		var options = [
+			MainMenuOptions.NEW,
+			// MainMenuOptions.ACHIEVEMENTS,
+			MainMenuOptions.CREDITS,
+			MainMenuOptions.OPTIONS,
+			MainMenuOptions.QUIT,
+		];
 
 		if (Save.instance.data?.sequencePath != null)
-			options.insert(1, MenuOptions.CONTINUE);
+			options.insert(1, MainMenuOptions.CONTINUE);
+
+		super({optionText: {yOffset: Game.dimensionMultiplication(Height, ((options.length > 5) ? 0.35 : 0.457))}});
+
+		this.options = options;
 	}
 
 	override function create()
@@ -42,21 +50,24 @@ class MainMenuState extends MenuState
 
 		switch (options[selection])
 		{
-			case MenuOptions.NEW:
+			case MainMenuOptions.NEW:
 				Save.instance.data.sequencePath = Save.instance.data.startingSequencePath = null;
 				TransitionState.switchState({nextState: new PlayState(),});
 
-			case MenuOptions.CONTINUE:
+			case MainMenuOptions.CONTINUE:
 				Save.instance.data.startingSequencePath = Save.instance.data.sequencePath;
 				TransitionState.switchState({nextState: new PlayState(),});
 
-			case MenuOptions.CREDITS:
+			case MainMenuOptions.ACHIEVEMENTS:
+				TransitionState.switchState({nextState: new AchievementsState(false),});
+
+			case MainMenuOptions.CREDITS:
 				TransitionState.switchState({nextState: new CreditsState(),});
 
-			case MenuOptions.OPTIONS:
+			case MainMenuOptions.OPTIONS:
 				TransitionState.switchState({nextState: new OptionsState(false),});
 
-			case MenuOptions.QUIT:
+			case MainMenuOptions.QUIT:
 				Game.close();
 		}
 	}

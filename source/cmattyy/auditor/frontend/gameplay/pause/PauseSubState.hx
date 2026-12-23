@@ -25,7 +25,8 @@ class PauseSubState extends MenuSubState
 		options = [
 			PauseMenuOptions.RESUME,
 			PauseMenuOptions.RESTART,
-			PauseMenuOptions.OPTIONS,
+			// MainMenuOptions.ACHIEVEMENTS,
+			MainMenuOptions.OPTIONS,
 			PauseMenuOptions.LEAVE,
 		];
 	}
@@ -58,7 +59,10 @@ class PauseSubState extends MenuSubState
 				Save.instance.data.sequencePath = Save.instance.data.startingSequencePath;
 				TransitionState.switchState({nextState: new PlayState(),});
 
-			case PauseMenuOptions.OPTIONS:
+			case MainMenuOptions.ACHIEVEMENTS:
+				TransitionState.switchState({nextState: new AchievementsState(true),});
+
+			case MainMenuOptions.OPTIONS:
 				TransitionState.switchState({nextState: new OptionsState(true),});
 
 			case PauseMenuOptions.LEAVE:

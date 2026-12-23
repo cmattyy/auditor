@@ -25,6 +25,7 @@ import cmattyy.auditor.backend.states.menu.objects.*;
 import cmattyy.auditor.backend.states.menu.params.*;
 import cmattyy.auditor.backend.tools.*;
 import cmattyy.auditor.frontend.*;
+import cmattyy.auditor.frontend.achievements.*;
 import cmattyy.auditor.frontend.gameplay.*;
 import cmattyy.auditor.frontend.gameplay.ending.*;
 import cmattyy.auditor.frontend.gameplay.handlers.*;

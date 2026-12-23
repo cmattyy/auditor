@@ -1,6 +1,6 @@
 package cmattyy.auditor.frontend.mainmenu;
 
-enum abstract MenuOptions(String) from String to String
+enum abstract MainMenuOptions(String) from String to String
 {
 	var NEW = 'NEW GAME';
 	var CONTINUE = 'CONTINUE GAME';
