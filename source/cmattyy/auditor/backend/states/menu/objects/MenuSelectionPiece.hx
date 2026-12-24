@@ -10,6 +10,9 @@ class MenuSelectionPiece extends Sprite
 	public var targetX:NFloat = 0;
 	public var targetY:NFloat = 0;
 
+	public var pieceWidth:NInt = 8;
+	public var pieceHeight:NInt = 48;
+
 	public var xOffset:NFloat = 0;
 	public var yOffset:NFloat = 0;
 
@@ -17,13 +20,16 @@ class MenuSelectionPiece extends Sprite
 	{
 		super();
 
-		makeGraphicOptimized(8, 48, 0xFFFFF987);
+		makeGraphicOptimized(1, 1, 0xFFFFF987);
 
 		this.menu = menu;
 	}
 
 	public function updatePiece()
 	{
+		setGraphicSize(pieceWidth ?? 8, pieceHeight ?? 48);
+		updateHitbox();
+
 		if (menu == null)
 			return;
 

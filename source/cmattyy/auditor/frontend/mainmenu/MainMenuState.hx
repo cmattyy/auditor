@@ -84,20 +84,33 @@ class MainMenuState extends MenuState
 		{
 			case MainMenuOptions.NEW:
 				Save.instance.data.sequencePath = Save.instance.data.startingSequencePath = null;
-				TransitionState.switchState({nextState: new PlayState(),});
+				TransitionState.switchState({
+					nextState: new PlayState(),
+				});
 
 			case MainMenuOptions.CONTINUE:
 				Save.instance.data.startingSequencePath = Save.instance.data.sequencePath;
-				TransitionState.switchState({nextState: new PlayState(),});
+				TransitionState.switchState({
+					nextState: new PlayState(),
+				});
 
 			case MainMenuOptions.ACHIEVEMENTS:
-				TransitionState.switchState({nextState: new AchievementsState(false),});
+				TransitionState.switchState({
+					nextState: new AchievementsState(false),
+					clearCache: false,
+				});
 
 			case MainMenuOptions.CREDITS:
-				TransitionState.switchState({nextState: new CreditsState(),});
+				TransitionState.switchState({
+					nextState: new CreditsState(),
+					clearCache: false,
+				});
 
 			case MainMenuOptions.OPTIONS:
-				TransitionState.switchState({nextState: new OptionsState(false),});
+				TransitionState.switchState({
+					nextState: new OptionsState(false),
+					clearCache: false,
+				});
 
 			case MainMenuOptions.QUIT:
 				Game.close();
@@ -109,6 +122,11 @@ class MainMenuState extends MenuState
 		super.update(elapsed);
 
 		exaudi.alpha = Math.sin(Game.TIME) * 0.025;
-		FlxG.watch.addQuick('exaudi.alpha', exaudi.alpha);
+
+		if (controls.justReleased.DEBUG_MENU)
+			TransitionState.switchState({
+				nextState: new DebugMenuSelector(),
+				clearCache: false
+			});
 	}
 }

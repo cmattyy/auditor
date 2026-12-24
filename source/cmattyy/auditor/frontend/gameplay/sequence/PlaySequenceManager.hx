@@ -38,4 +38,22 @@ class PlaySequenceManager
 
 		return report('idk');
 	}
+
+	public static function getAllSequences():NStringArray
+	{
+		final dir = ''.gameplaySequencesPath();
+		final readDir = dir.readDirectory(true).filter(f -> return f.endsWith(''.jsonExt()));
+
+		final list = [];
+
+		for (file in readDir)
+		{
+			var sequencePath = file.substr(dir.length);
+			sequencePath = sequencePath.substr(0, sequencePath.indexOf('.'));
+
+			list.push(sequencePath);
+		}
+
+		return list;
+	}
 }

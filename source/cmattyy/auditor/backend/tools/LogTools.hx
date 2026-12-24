@@ -8,7 +8,7 @@ class LogTools
 {
 	public static function formatOutput(message:NDynamic, ?infos:PosInfos)
 	{
-		return '[${new Path(infos.fileName).file}.hx:${infos.lineNumber}] $message';
+		return '[${new Path(infos.fileName).file}.hx:' + '${infos.lineNumber}'.rpad(' ', 3) + '] $message';
 	}
 
 	public static function log(message:NDynamic, ?infos:PosInfos)

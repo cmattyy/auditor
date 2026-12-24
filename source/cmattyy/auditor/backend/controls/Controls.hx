@@ -26,6 +26,7 @@ class Controls extends FlxControls<Inputs>
 		ACCEPT => [Key.ENTER],
 		LEAVE => [Key.ESCAPE],
 		DEBUG_RELOAD => [Key.F5],
+		DEBUG_MENU => [Key.SEVEN],
 		CREDITS_RELOAD => [Key.F1],
 	];
 

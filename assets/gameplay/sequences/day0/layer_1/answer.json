@@ -1,11 +1,18 @@
 {
-    "statement": "You're on time, nice",
+    "statement": "Hello There!\nCharles right?\nGlad to talk to you again!",
     "options": [
         {
-            "option": "Stare",
+            "option": "Glad to talk to you aswell",
             "event": {
                 "event": "ending",
-                "data": "2"
+                "data": "debug"
+            }
+        },
+        {
+            "option": "Glad to talk to you aswell",
+            "event": {
+                "event": "ending",
+                "data": "debug"
             }
         }
     ],

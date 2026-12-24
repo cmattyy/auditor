@@ -21,11 +21,14 @@ class PlayState extends MenuState
 			},
 			sounds: {
 				selectSoundData: {
-					filename: 'gameplay/UI_select'.uiSoundPath().audioExt()
+					filename: 'UI_select'.uiGameplaySoundPath().audioExt()
 				},
 				confirmSoundData: {
-					filename: 'gameplay/UI_confirm'.uiSoundPath().audioExt()
+					filename: 'UI_confirm'.uiGameplaySoundPath().audioExt()
 				}
+			},
+			menuCam: {
+				enabled: true,
 			}
 		});
 
@@ -115,11 +118,15 @@ class PlayState extends MenuState
 		{
 			case 'err', 'error':
 				'Error: ${event.data}'.log();
-				TransitionState.switchState({nextState: new ErrorState(event.data),});
+				TransitionState.switchState({
+					nextState: new ErrorState(event.data),
+				});
 
 			case 'ending', 'end':
 				'Ending: ${event.data}'.log();
-				TransitionState.switchState({nextState: new EndingState(event.data),});
+				TransitionState.switchState({
+					nextState: new EndingState(event.data),
+				});
 
 			default:
 				'Unimplemented entry event: ${event.event}'.log();

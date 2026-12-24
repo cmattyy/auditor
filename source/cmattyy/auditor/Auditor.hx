@@ -19,13 +19,7 @@ class Auditor extends FlxGame
 	{
 		super(0, 0, null, 60, 60, true, false);
 
-		Log.trace = LogTools.log;
-
-		Controls.instance = new Controls('Primary');
-		Save.instance = new Save();
-
-		ScriptBox.instance = new ScriptBox();
-		ScriptBox.instance.addSignals();
+		init();
 	}
 
 	override function create(_:Event)
@@ -44,6 +38,17 @@ class Auditor extends FlxGame
 			final clampedVolume = Math.max(0.001, Math.min(1, curvedVolume));
 			return 1 - (Math.log(clampedVolume) / Math.log(0.001));
 		};
+	}
+
+	function init()
+	{
+		Log.trace = LogTools.log;
+
+		Controls.instance = new Controls('Primary');
+		Save.instance = new Save();
+
+		ScriptBox.instance = new ScriptBox();
+		ScriptBox.instance.addSignals();
 	}
 
 	var inTouch:NBool = #if web true #else false #end;
@@ -72,5 +77,7 @@ class Auditor extends FlxGame
 	}
 
 	function endTouch()
-		TransitionState.switchState({nextState: new MainMenuState(),});
+		TransitionState.switchState({
+			nextState: new MainMenuState(),
+		});
 }

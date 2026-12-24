@@ -10,4 +10,5 @@ typedef TransitionData =
 	var ?errorState:FlxState;
 
 	var ?queryAssets:NABFunc<TransitionAssetType, NStringArray>;
+	var ?clearCache:NBool;
 }

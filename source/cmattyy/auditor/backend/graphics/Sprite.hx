@@ -1,5 +1,6 @@
 package cmattyy.auditor.backend.graphics;
 
+import flixel.graphics.FlxGraphic;
 import flixel.system.FlxAssets.FlxGraphicAsset;
 import flixel.util.FlxColor;
 

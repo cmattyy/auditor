@@ -1,5 +1,6 @@
 package cmattyy.auditor.frontend.transition;
 
+import flixel.graphics.FlxGraphic;
 import lime.utils.Bytes;
 import lime.graphics.Image;
 import openfl.display.BitmapData;
@@ -78,8 +79,20 @@ class TransitionState extends State
 	{
 		super.create();
 
+		if (params?.clearCache ?? true)
+		{
+			'Clearing Cache...'.log();
+
+			FlxG.bitmap.keepLoaded = [];
+
+			FlxG.bitmap.clearCache();
+			Assets.cache.audio.clear();
+		}
+
 		if (assetCount == 0)
 		{
+			'Cache unrequired'.log();
+
 			endTransition();
 			return;
 		}
@@ -172,7 +185,7 @@ class TransitionState extends State
 					}
 
 				case IMAGE:
-					if (Assets.cache.image.exists(assetPath))
+					if (FlxG.bitmap.keepLoaded.contains(assetPath))
 					{
 						finished(false, 'Non-existant(?)');
 						return;
@@ -180,21 +193,12 @@ class TransitionState extends State
 
 					try
 					{
-						var promise = Image.loadFromFile(assetPath);
+						var graphic = FlxG.bitmap.add(assetPath);
+						FlxG.bitmap.keepLoaded.push(assetPath);
 
-						promise.onComplete(file ->
-						{
-							Assets.cache.image.set(assetPath, file);
-							finished(file == null, 'Non-existant(?)');
-
-							if (file != null)
-								'Cached IMAGE : $assetPath (${convertBytes(file.data.length)} MB)'.log();
-						});
-
-						promise.onError(perr ->
-						{
-							finished(true, '$perr');
-						});
+						finished(graphic == null, 'Non-existant(?)');
+						if (graphic != null)
+							'Cached IMAGE : $assetPath (${convertBytes(graphic.bitmap.image.data.length)} MB)'.log();
 					}
 					catch (e)
 					{
@@ -245,7 +249,7 @@ class TransitionState extends State
 			return;
 		}
 
-		'Error state missing'.log();
+		'Custom Error state missing'.log();
 
 		if (params.previousState != null)
 		{
@@ -253,7 +257,7 @@ class TransitionState extends State
 			return;
 		}
 
-		setStatus('No state exists to go to ;-;', true, true);
+		FlxG.switchState(() -> new ErrorState('No state to move into after transition'));
 	}
 
 	function setStatus(text:String, replace = true, ?log:NBool = false)

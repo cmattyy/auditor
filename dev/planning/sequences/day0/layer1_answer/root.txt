@@ -1,0 +1,7 @@
+Hello There!
+Charles right?
+Glad to talk to you again!
+
+> "Glad to talk to you aswell" (call/glad)
+> "Is this a good call or a bad call?" (call/good_or_bad)
+> Hang up (call/hangup)

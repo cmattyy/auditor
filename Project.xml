@@ -23,6 +23,8 @@
 	
 	<define name="GIT_INFO" if="debug" />
 
+	<define name="lime_disable_assets_version" />
+
 	<!-- _______________________________ Libraries ______________________________ -->
 
 	<haxelib name="flixel" />

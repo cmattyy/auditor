@@ -29,10 +29,14 @@ class IMenuStateHandler
 		menu.params.menuCam.enabled ??= false;
 
 		menu.params.optionText ??= {};
+		menu.params.optionText.size ??= 24;
 		menu.params.optionText.xOffset ??= 32;
 		menu.params.optionText.yOffset ??= Game.dimensionMultiplication(Height, 0.5);
 
 		menu.params.selectionPiece ??= {};
+
+		menu.params.selectionPiece.width ??= 8;
+		menu.params.selectionPiece.height ??= 48;
 
 		final orientationMult = ((menu.params?.orientation == HORIZONTAL) ? -1 : 1);
 		menu.params.selectionPiece.xOffset ??= 12 * orientationMult;
@@ -110,7 +114,7 @@ class IMenuStateHandler
 					continue;
 				}
 
-				var optionText = new MenuText(menu, option, i - offset);
+				var optionText = new MenuText(menu, option, i - offset, menu.params?.optionText?.size ?? 24);
 				menu.optionsTextGroup.add(optionText);
 
 				optionText.xOffset = menu.params?.optionText?.xOffset;
@@ -127,6 +131,9 @@ class IMenuStateHandler
 				menu.selectionPiece.x = -menu.selectionPiece.width * 2;
 				menu.selectionPiece.y = -menu.selectionPiece.height * 2;
 			}
+
+			menu.selectionPiece.pieceWidth = menu.params?.selectionPiece?.width;
+			menu.selectionPiece.pieceHeight = menu.params?.selectionPiece?.height;
 
 			menu.selectionPiece.xOffset = menu.params?.selectionPiece?.xOffset;
 			menu.selectionPiece.yOffset = menu.params?.selectionPiece?.yOffset;

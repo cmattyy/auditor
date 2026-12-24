@@ -11,5 +11,7 @@ enum Inputs
 	LEAVE;
 
 	DEBUG_RELOAD;
+	DEBUG_MENU;
+
 	CREDITS_RELOAD;
 }

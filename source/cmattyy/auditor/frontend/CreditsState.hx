@@ -74,11 +74,9 @@ class CreditsState extends State
 			menuCamFollow.y = Game.dimensionMultiplication(Height, 0.5);
 
 		if (controls.justReleased.LEAVE)
-			leave();
-	}
-
-	function leave()
-	{
-		TransitionState.switchState({nextState: new MainMenuState(),});
+			TransitionState.switchState({
+				nextState: new MainMenuState(),
+				clearCache: false,
+			});
 	}
 }
