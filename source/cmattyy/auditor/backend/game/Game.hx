@@ -9,6 +9,11 @@ class Game
 	static function get_VERSION():String
 		return Auditor.VERSION;
 
+	public static var TIME(get, never):NFloat;
+
+	static function get_TIME():NFloat
+		return Auditor.TIME;
+
 	public static var WIDTH(get, never):NFloat;
 
 	static function get_WIDTH():NFloat

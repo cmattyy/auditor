@@ -13,6 +13,8 @@ class Auditor extends FlxGame
 {
 	public static final VERSION = VersionMacro.getVersion();
 
+	public static var TIME(default, null):NFloat = 0.0;
+
 	public function new()
 	{
 		super(0, 0, null, 60, 60, true, false);
@@ -55,14 +57,15 @@ class Auditor extends FlxGame
 			return;
 		}
 
-		touch = new Sprite().loadGraphic('touch'.uiPath().pngExt());
+		touch = new Sprite().applyParams({graphic: 'touch'.uiPath().pngExt(), center: [true, true]});
 		FlxG.state.add(touch);
-		touch.screenCenter();
 	}
 
 	override function update()
 	{
 		super.update();
+
+		TIME += FlxG.elapsed;
 
 		if (inTouch && FlxG.mouse.justReleased)
 			endTouch();

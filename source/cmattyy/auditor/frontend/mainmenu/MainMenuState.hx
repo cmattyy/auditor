@@ -4,6 +4,8 @@ import flixel.text.FlxText;
 
 class MainMenuState extends MenuState
 {
+	var exaudi:Sprite;
+
 	override public function new()
 	{
 		var options = [
@@ -27,7 +29,7 @@ class MainMenuState extends MenuState
 		switch (type)
 		{
 			case IMAGE:
-				return ['icon'.uiPath().pngExt(),];
+				return ['icon'.uiMainmenuPath().pngExt(), 'exaudi'.uiMainmenuPath().pngExt(),];
 
 			default:
 		}
@@ -43,10 +45,22 @@ class MainMenuState extends MenuState
 		add(titleText);
 		titleText.setPosition(titleText.size * 0.5, titleText.size);
 
-		var icon = new Sprite(0, 0);
-		icon.loadGraphic('icon'.uiPath().pngExt());
-		add(icon);
-		icon.setPosition(titleText.x + (titleText.width * 0.666), titleText.y + (titleText.height * 0.25));
+		add(new Sprite().applyParams({
+			graphic: 'icon'.uiMainmenuPath().pngExt(),
+			position: [titleText.x + (titleText.width * 0.666), titleText.y + (titleText.height * 0.25)],
+		}));
+
+		add(exaudi = new Sprite().applyParams({
+			graphic: 'exaudi'.uiMainmenuPath().pngExt(),
+			center: [false, true],
+			rescale: true,
+			newWidth: 180
+		}));
+		exaudi.x = FlxG.width - (exaudi.width * 0.8);
+
+		var labelText = new FlxText(0, 0, 0, 'PROTOTYPE', 16);
+		add(labelText);
+		labelText.setPosition(titleText.x + titleText.width - labelText.width, titleText.y + titleText.height * 1.05);
 
 		var versionText = new FlxText(titleText.x, titleText.y + titleText.height * 0.9, 0, 'v${Game.VERSION}', 8);
 		add(versionText);
@@ -88,5 +102,13 @@ class MainMenuState extends MenuState
 			case MainMenuOptions.QUIT:
 				Game.close();
 		}
+	}
+
+	override function update(elapsed:Float)
+	{
+		super.update(elapsed);
+
+		exaudi.alpha = Math.sin(Game.TIME) * 0.025;
+		FlxG.watch.addQuick('exaudi.alpha', exaudi.alpha);
 	}
 }
