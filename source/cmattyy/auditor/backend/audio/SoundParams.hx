@@ -4,5 +4,5 @@ typedef SoundParams =
 {
 	var ?filename:String;
 	var ?volume:NFloat;
-    var ?looped:NBool;
+	var ?looped:NBool;
 }

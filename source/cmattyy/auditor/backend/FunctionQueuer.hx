@@ -34,9 +34,9 @@ class FunctionQueuer extends FlxBasic
 	}
 
 	public function add(func:NFunc)
-	{		
+	{
 		reinitMembers();
-		
+
 		if (func == null || members.indexOf(func) > -1)
 			return;
 
@@ -46,7 +46,7 @@ class FunctionQueuer extends FlxBasic
 	public function remove(func:NFunc)
 	{
 		reinitMembers();
-		
+
 		if (func == null || members.indexOf(func) < 0)
 			return;
 

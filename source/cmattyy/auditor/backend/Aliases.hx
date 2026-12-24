@@ -14,8 +14,6 @@ typedef NFloat = Null<Float>;
 typedef NFloatArray = NArray<NFloat>;
 typedef NKey = FlxKey;
 typedef NKeyArray = NArray<NKey>;
-
 typedef NFunc = Null<Void->Void>;
 typedef NAAFunc<A> = Null<A->A>;
-typedef NABFunc<A,B> = Null<A->B>;
-
+typedef NABFunc<A, B> = Null<A->B>;

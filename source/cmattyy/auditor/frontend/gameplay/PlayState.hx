@@ -62,8 +62,7 @@ class PlayState extends MenuState
 	{
 		super.create();
 
-		novelText = new FlxText(0, 0, Game.WIDTH - 32,
-			'N / A', 32);
+		novelText = new FlxText(0, 0, Game.WIDTH - 32, 'N / A', 32);
 		add(novelText);
 		novelText.setPosition(novelText.size * 0.5, novelText.size * 0.5);
 

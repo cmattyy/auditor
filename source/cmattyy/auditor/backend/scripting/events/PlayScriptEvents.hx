@@ -26,7 +26,7 @@ class PlayPickOptionScriptEvent extends ScriptEvent
 	{
 		super();
 
-        this.sequenceID = sequenceID;
+		this.sequenceID = sequenceID;
 		this.option = option;
 	}
 

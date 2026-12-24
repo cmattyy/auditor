@@ -34,7 +34,8 @@ class Sound extends FlxSound
 
 	public function applyParams(params:SoundParams):Sound
 	{
-		if (params == null || params.filename == null) return this;
+		if (params == null || params.filename == null)
+			return this;
 
 		load(params.filename);
 

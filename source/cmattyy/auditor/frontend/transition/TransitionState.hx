@@ -83,6 +83,8 @@ class TransitionState extends State
 			endTransition();
 			return;
 		}
+		
+		startTime = Date.now();
 
 		add(statusQueuer = new FunctionQueuer());
 
@@ -92,7 +94,6 @@ class TransitionState extends State
 		cacheText.screenCenter(Y);
 
 		'Beginning caching process'.log();
-		startTime = Date.now();
 
 		for (type => assetList in assets)
 			for (asset in assetList)

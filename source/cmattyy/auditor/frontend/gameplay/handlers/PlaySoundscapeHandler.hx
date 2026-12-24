@@ -192,7 +192,8 @@ class PlaySoundscapeHandler implements IPlayHandler
 
 	public function clearSounds()
 	{
-		if (audio.length < 1) return;
+		if (audio.length < 1)
+			return;
 
 		for (i in 0...audio.length)
 			removeAudio(audio[i]);

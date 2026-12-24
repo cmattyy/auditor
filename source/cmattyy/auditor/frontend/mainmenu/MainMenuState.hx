@@ -22,13 +22,31 @@ class MainMenuState extends MenuState
 		this.options = options;
 	}
 
+	override function queryAssets(type:TransitionAssetType):NStringArray
+	{
+		switch (type)
+		{
+			case IMAGE:
+				return ['icon'.uiPath().pngExt(),];
+
+			default:
+		}
+
+		return super.queryAssets(type);
+	}
+
 	override function create()
 	{
 		super.create();
 
-		var titleText:FlxText = new FlxText(0, 0, 0, 'Auditor', 64);
+		var titleText = new FlxText(0, 0, 0, 'Auditor', 64);
 		add(titleText);
 		titleText.setPosition(titleText.size * 0.5, titleText.size);
+
+		var icon = new Sprite(0, 0);
+		icon.loadGraphic('icon'.uiPath().pngExt());
+		add(icon);
+		icon.setPosition(titleText.x + (titleText.width * 0.666), titleText.y + (titleText.height * 0.25));
 
 		var versionText = new FlxText(titleText.x, titleText.y + titleText.height * 0.9, 0, 'v${Game.VERSION}', 8);
 		add(versionText);

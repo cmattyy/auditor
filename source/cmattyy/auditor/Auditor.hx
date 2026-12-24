@@ -15,14 +15,12 @@ class Auditor extends FlxGame
 
 	public function new()
 	{
-		super(0, 0, #if html5 null #else MainMenuState #end, 60, 60, true, false);
+		super(0, 0, null, 60, 60, true, false);
 
 		Log.trace = LogTools.log;
 
 		Controls.instance = new Controls('Primary');
 		Save.instance = new Save();
-
-		addSignals();
 
 		ScriptBox.instance = new ScriptBox();
 		ScriptBox.instance.addSignals();
@@ -46,17 +44,18 @@ class Auditor extends FlxGame
 		};
 	}
 
-	function addSignals() {}
-
 	var inTouch:NBool = #if web true #else false #end;
-	var touch:FlxSprite;
+	var touch:Sprite;
 
 	function createTouchState()
 	{
 		if (!inTouch)
+		{
+			endTouch();
 			return;
+		}
 
-		touch = new FlxSprite().loadGraphic('touch'.uiPath().pngExt());
+		touch = new Sprite().loadGraphic('touch'.uiPath().pngExt());
 		FlxG.state.add(touch);
 		touch.screenCenter();
 	}
@@ -66,8 +65,9 @@ class Auditor extends FlxGame
 		super.update();
 
 		if (inTouch && FlxG.mouse.justReleased)
-			TransitionState.switchState({
-				nextState: new MainMenuState(),
-			});
+			endTouch();
 	}
+
+	function endTouch()
+		TransitionState.switchState({nextState: new MainMenuState(),});
 }

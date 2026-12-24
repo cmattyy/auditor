@@ -72,14 +72,15 @@ class LimeAsyncHandler
 				{
 					process();
 				}
-				catch (e) {
-
-				if (process == null)
+				catch (e)
 				{
-					localThreadPool.sendError('Process Error: $task');
-					promise.complete(false);
-					return;
-				}}
+					if (process == null)
+					{
+						localThreadPool.sendError('Process Error: $task');
+						promise.complete(false);
+						return;
+					}
+				}
 
 				localThreadPool.sendProgress({
 					bytesLoaded: 100,

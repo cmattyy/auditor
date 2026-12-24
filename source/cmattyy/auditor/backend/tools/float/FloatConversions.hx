@@ -4,7 +4,7 @@ class FloatConversions
 {
 	public static var BYTES_TO_KB = (bytes:NFloat) -> return bytes / 1000;
 	public static var BYTES_TO_MB = (bytes:NFloat) -> return bytes / 1000 / 1000;
-    
+
 	public static var KB_TO_BYTES = (kilobytes:NFloat) -> return kilobytes * 1000;
 	public static var KB_TO_MEGABYTES = (kilobytes:NFloat) -> return kilobytes / 1000;
 

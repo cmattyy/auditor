@@ -41,7 +41,7 @@ class Game
 	static function get_GIT_BRANCH():String #if GIT_INFO return GitMacro.getBranch(); #else return ''; #end
 
 	public static var STARTING_SEQUENCE:String = null;
-		
+
 	static var dimensionMultiplicationCache:NArray<GameDimensionMultCacheEntry> = [];
 
 	public static function dimensionMultiplication(dimension:GameDimension, multiplication:NFloat = 1):NFloat
