@@ -9,6 +9,8 @@ class ScriptBox
 {
 	public static var instance:ScriptBox;
 
+	private var dirty(default, null):Bool = false;
+
 	public var members(default, null):NArray<Script> = [];
 
 	public function new()
@@ -135,7 +137,13 @@ class ScriptBox
 	}
 
 	function prioritySort()
+	{
+		if (!dirty)
+			return;
+
 		members.sort((a, b) -> FlxSort.byValues(FlxSort.ASCENDING, a?.priority, b?.priority));
+		dirty = false;
+	}
 
 	public function add(script:Script)
 	{
@@ -144,8 +152,8 @@ class ScriptBox
 
 		script.callAndGet('onAdded');
 
+		dirty = true;
 		members.push(script);
-		prioritySort();
 	}
 
 	public function remove(script:Script)
@@ -155,7 +163,7 @@ class ScriptBox
 
 		script.callAndGet('onRemoved');
 
+		dirty = true;
 		members.remove(script);
-		prioritySort();
 	}
 }

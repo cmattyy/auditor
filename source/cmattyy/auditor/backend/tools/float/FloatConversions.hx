@@ -13,4 +13,7 @@ class FloatConversions
 
 	public static var SECONDS_TO_MS = (seconds:NFloat) -> return seconds * 1000;
 	public static var SECONDS_TO_MINUTES = (seconds:NFloat) -> return seconds / 60;
+
+	public static var MINUTES_TO_MS = (minutes:NFloat) -> return minutes / 60 / 1000;
+	public static var MINUTES_TO_SECONDS = (minutes:NFloat) -> return minutes / 60;
 }

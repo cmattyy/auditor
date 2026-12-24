@@ -83,7 +83,7 @@ class TransitionState extends State
 			endTransition();
 			return;
 		}
-		
+
 		startTime = Date.now();
 
 		add(statusQueuer = new FunctionQueuer());
@@ -112,7 +112,7 @@ class TransitionState extends State
 
 		var convertBytes = (bytes:NFloat) ->
 		{
-			return {float: bytes, conversion: FloatConversions.BYTES_TO_MB, decimalRoundStart: 2,}.convert();
+			return new FloatConvert(bytes, FloatConversions.BYTES_TO_MB).setDecimalRoundStart(2).convert();
 		}
 
 		if (assetPath == null)
@@ -226,7 +226,7 @@ class TransitionState extends State
 		if (assetCount > 0)
 		{
 			var timeTaken = (Date.now().getTime() - startTime.getTime());
-			var timeConverted = {float: timeTaken, conversion: FloatConversions.MS_TO_SECONDS}.convert();
+			var timeConverted = new FloatConvert(timeTaken, FloatConversions.MS_TO_SECONDS).convert();
 
 			'Cache Took : ${timeConverted}s'.log();
 		}
