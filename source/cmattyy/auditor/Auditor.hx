@@ -19,8 +19,6 @@ class Auditor extends FlxGame
 
 		Log.trace = LogTools.log;
 
-		'Lorem'.log();
-
 		Controls.instance = new Controls('Primary');
 		Save.instance = new Save();
 
