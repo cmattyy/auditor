@@ -1,0 +1,9 @@
+{
+	"statement": "\"No need to be embarassed!\"\r\n\"Just try to tone it down when you're on duty!\"\r",
+	"options": [
+		{
+			"option": "\"See you!\"",
+			"target": "day1/embarassed"
+		}
+	]
+}

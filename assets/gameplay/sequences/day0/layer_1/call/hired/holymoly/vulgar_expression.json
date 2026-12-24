@@ -1,0 +1,9 @@
+{
+	"statement": "\"I see...\"\r\n\"Cya\"\r",
+	"options": [
+		{
+			"option": "\"See you!\"",
+			"target": "day1/vulgar_excited"
+		}
+	]
+}

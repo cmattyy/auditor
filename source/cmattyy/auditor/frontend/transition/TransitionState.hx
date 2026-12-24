@@ -118,7 +118,24 @@ class TransitionState extends State
 
 		var convertBytes = (bytes:NFloat) ->
 		{
-			return new FloatConvert(bytes, FloatConversions.BYTES_TO_MB).setDecimalRoundStart(2).convert();
+			var conversion = FloatConversions.BYTES_TO_MB;
+			var resultingUnit = 'MB';
+
+			if (bytes < 1000 * 1000)
+			{
+				conversion = FloatConversions.BYTES_TO_KB;
+				resultingUnit = 'KB';
+			}
+
+			if (bytes < 1000)
+			{
+				conversion = null;
+				resultingUnit = 'Bytes';
+			}
+
+			var convert = new FloatConvert(bytes, conversion).setDecimalRoundStart(2).convert();
+
+			return '$convert $resultingUnit';
 		}
 
 		if (assetPath == null)
@@ -147,7 +164,7 @@ class TransitionState extends State
 							Assets.cache.audio.set(assetPath, file);
 							finished(file == null, 'Non-existant(?)');
 
-							if (file != null) 'Cached AUDIO : $assetPath (${convertBytes(file.data.length)} MB)'.log();
+							if (file != null) 'Cached AUDIO : $assetPath (${convertBytes(file.data.length)})'.log();
 						});
 
 						promise.onError(perr ->
@@ -168,7 +185,7 @@ class TransitionState extends State
 						// Assets.cache.set(assetPath, TEXT, file);
 						finished(file == null, 'Non-existant(?)');
 
-						if (file != null) 'Loaded DATA : $assetPath (${convertBytes(Bytes.ofString(file).length)} MB)'.log();
+						if (file != null) 'Loaded DATA : $assetPath (${convertBytes(Bytes.ofString(file).length)})'.log();
 					}
 					catch (e)
 					{
@@ -188,7 +205,7 @@ class TransitionState extends State
 						FlxG.bitmap.keepLoaded.push(assetPath);
 
 						finished(graphic == null, 'Non-existant(?)');
-						if (graphic != null) 'Cached IMAGE : $assetPath (${convertBytes(graphic.bitmap.image.data.length)} MB)'.log();
+						if (graphic != null) 'Cached IMAGE : $assetPath (${convertBytes(graphic.bitmap.image.data.length)})'.log();
 					}
 					catch (e)
 					{

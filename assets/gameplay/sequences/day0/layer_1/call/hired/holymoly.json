@@ -1,0 +1,9 @@
+{
+	"statement": "\"Wow! Quite the language!\"\r",
+	"options": [
+		{
+			"option": "\"You have no idea!\"",
+			"target": "day0/layer1_answer/call/hired/holymoly/no_idea"
+		}
+	]
+}

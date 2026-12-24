@@ -1,0 +1,12 @@
+{
+	"statement": "You hang up,\r",
+	"options": [
+		{
+			"option": "",
+			"event": {
+				"data": "2",
+				"event": "ending"
+			}
+		}
+	]
+}

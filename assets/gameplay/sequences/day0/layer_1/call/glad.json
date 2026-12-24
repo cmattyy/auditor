@@ -1,0 +1,13 @@
+{
+	"statement": "\"Well don't be too glad!\"\r\n\"You've been hired!\"\r",
+	"options": [
+		{
+			"option": "\"Holy shit!\"",
+			"target": "day0/layer1_answer/call/hired/holymoly"
+		},
+		{
+			"option": "Squeal",
+			"target": "day0/layer1_answer/call/hired/squeal"
+		}
+	]
+}

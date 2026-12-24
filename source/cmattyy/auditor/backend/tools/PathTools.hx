@@ -1,7 +1,7 @@
 package cmattyy.auditor.backend.tools;
 
+import json2object.JsonParser;
 import haxe.io.Path;
-import haxe.Json;
 import lime.utils.Assets;
 
 class PathTools
@@ -59,11 +59,16 @@ class PathTools
 		}
 	}
 
-	public static function jsonParse(path:String):NDynamic
+	public static function jsonParse(data:String):NDynamic
 	{
 		try
 		{
-			return Json.parse(path);
+			var parser = new JsonParser<NDynamic>(null, null, NONE, true);
+			parser.fromJson(data, null);
+
+			if (parser.errors.length > 0) throw parser.errors;
+
+			return parser.value;
 		}
 		catch (e)
 		{

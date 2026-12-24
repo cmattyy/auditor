@@ -1,5 +1,7 @@
 package cmattyy.auditor.frontend.gameplay.sequence;
 
+import cmattyy.auditor.backend.Aliases;
+
 typedef PlaySequenceData =
 {
 	var statement:String;

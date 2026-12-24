@@ -52,6 +52,17 @@
       "name": "formatter",
       "type": "haxelib",
       "version": "1.18.0"
+    },
+    {
+      "name": "json2object",
+      "type": "git",
+      "ref": "dc945d58c1239a6ab6e37e0a6c128387193c9af5",
+      "url": "https://github.com/FunkinCrew/json2object"
+    },
+    {
+      "name": "hxjsonast",
+      "type": "haxelib",
+      "version": "1.1.0"
     }
   ]
 }

@@ -31,6 +31,11 @@ class IMenuStateHandler
 		menu.params.optionText.xOffset ??= 32;
 		menu.params.optionText.yOffset ??= Game.dimensionMultiplication(Height, 0.5);
 
+		menu.params.selection ??= {};
+		menu.params.selection.shift ??= {};
+		menu.params.selection.shift.enabled ??= false;
+		menu.params.selection.shift.amount ??= 2;
+
 		menu.params.selectionPiece ??= {};
 
 		menu.params.selectionPiece.width ??= 8;
@@ -180,20 +185,29 @@ class IMenuStateHandler
 		}
 	}
 
+	public var selectionAmount(get, null):Int;
+
+	function get_selectionAmount():Int
+	{
+		if (menu != null && FlxG.keys.pressed.SHIFT) return menu.params?.selection?.shift?.amount ?? 1;
+
+		return 1;
+	}
+
 	public function handleControls()
 	{
 		if (menu.params?.orientation == VERTICAL)
 		{
-			if (controls.justReleased.UP) menu.changeSelection(-1);
+			if (controls.justReleased.UP) menu.changeSelection(-selectionAmount);
 
-			if (controls.justReleased.DOWN) menu.changeSelection(1);
+			if (controls.justReleased.DOWN) menu.changeSelection(selectionAmount);
 		}
 
 		if (menu.params?.orientation == HORIZONTAL)
 		{
-			if (controls.justReleased.LEFT) menu.changeSelection(-1);
+			if (controls.justReleased.LEFT) menu.changeSelection(-selectionAmount);
 
-			if (controls.justReleased.RIGHT) menu.changeSelection(1);
+			if (controls.justReleased.RIGHT) menu.changeSelection(selectionAmount);
 		}
 
 		if (controls.justReleased.ACCEPT)

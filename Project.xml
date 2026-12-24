@@ -30,6 +30,7 @@
 	<haxelib name="flixel" />
 	<haxelib name="flixel-controls" />
 	<haxelib name="hscript-iris" />
+	<haxelib name="json2object" />
 
 	<!-- _________________________ Application Settings _________________________ -->
 

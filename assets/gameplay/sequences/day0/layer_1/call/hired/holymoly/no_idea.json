@@ -1,0 +1,9 @@
+{
+	"statement": "\"Well, we've all had our moments\"\r\n\"Cya\"\r",
+	"options": [
+		{
+			"option": "\"See you!\"",
+			"target": "day1/no_idea_excited"
+		}
+	]
+}

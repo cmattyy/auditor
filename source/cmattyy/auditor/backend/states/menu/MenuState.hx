@@ -31,6 +31,8 @@ class MenuState extends State implements IMenuState
 	{
 		super.create();
 
+		FlxG.cameras.reset();
+
 		handler.setup();
 	}
 

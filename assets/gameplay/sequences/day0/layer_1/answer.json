@@ -1,31 +1,13 @@
 {
-    "statement": "\"Hello There!\"\n\"Charles right?\"\n\"Glad to talk to you again!\"",
-    "options": [
-        {
-            "option": "\"Glad to talk to you!\"",
-            "event": {
-                "event": "ending",
-                "data": "debug"
-            }
-        },
-        {
-            "option": "\"Is this a good call or a bad call?\"",
-            "event": {
-                "event": "ending",
-                "data": "debug"
-            }
-        },
-        {
-            "option": "Hang up",
-            "event": {
-                "event": "ending",
-                "data": "2"
-            }
-        }
-    ],
-    "tags": [
-        {
-            "tag": "stop_soundscape"
-        }
-    ]
+	"statement": "\"Hello There!\"\r\n\"Glad to talk to you again!\"\r",
+	"options": [
+		{
+			"option": "\"Glad to talk to you!\"",
+			"target": "day0/layer1_answer/call/glad"
+		},
+		{
+			"option": "Hang up",
+			"target": "day0/layer1_answer/call/hangup"
+		}
+	]
 }

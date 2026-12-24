@@ -1,17 +1,4 @@
 {
-    "statement": "You're a little late but it's okay",
-    "options": [
-        {
-            "option": "Stare",
-            "event": {
-                "event": "ending",
-                "data": "debug"
-            }
-        }
-    ],
-    "tags": [
-        {
-            "tag": "stop_soundscape"
-        }
-    ]
+	"options": [],
+	"statement": "\"Hello there Charles!\"\r\n>\r\n>"
 }

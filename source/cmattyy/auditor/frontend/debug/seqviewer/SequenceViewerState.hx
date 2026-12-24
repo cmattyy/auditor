@@ -21,6 +21,13 @@ class SequenceViewerState extends MenuState
 						yOffset: Game.dimensionMultiplication(Height, 0.7),
 						size: 16,
 					},
+				selection:
+					{
+						shift:
+							{
+								enabled: true,
+							}
+					},
 				selectionPiece:
 					{
 						height: 24,

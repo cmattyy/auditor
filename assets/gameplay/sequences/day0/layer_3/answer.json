@@ -1,17 +1,13 @@
 {
-    "statement": "You're late and it not really okay",
-    "options": [
-        {
-            "option": "Stare",
-            "event": {
-                "event": "ending",
-                "data": "debug"
-            }
-        }
-    ],
-    "tags": [
-        {
-            "tag": "stop_soundscape"
-        }
-    ]
+	"statement": "\"Hello there Charles...\"\r",
+	"options": [
+		{
+			"option": "\"Apologies...\"",
+			"target": "day0/layer1_answer/call/sorry"
+		},
+		{
+			"option": "\"...\"",
+			"target": "day0/layer1_answer/call/silent"
+		}
+	]
 }

@@ -24,6 +24,7 @@ import cmattyy.auditor.backend.states.menu.*;
 import cmattyy.auditor.backend.states.menu.imenu.*;
 import cmattyy.auditor.backend.states.menu.objects.*;
 import cmattyy.auditor.backend.states.menu.params.*;
+import cmattyy.auditor.backend.states.menu.params.selection.*;
 import cmattyy.auditor.backend.tools.*;
 import cmattyy.auditor.backend.tools.float.*;
 import cmattyy.auditor.frontend.*;

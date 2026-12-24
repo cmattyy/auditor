@@ -76,15 +76,10 @@ class PlayState extends MenuState
 		sequenceHandler.refreshSequence();
 	}
 
-	override function update(elapsed:Float)
+	override function leave()
 	{
-		super.update(elapsed);
+		super.leave();
 
-		if (controls.justReleased.LEAVE) pause();
-	}
-
-	function pause()
-	{
 		paused = true;
 		soundscapeHandler.pauseSounds();
 		openSubState(new PauseSubState());
@@ -117,7 +112,9 @@ class PlayState extends MenuState
 	{
 		ScriptBox.instance.call('onParseEntryEvent', [new PlayParseEntryEventScriptEvent(sequenceHandler.sequenceID, event)]);
 
-		switch (event.event)
+		if (event == null || event.event == null || event.data == null) return;
+
+		switch (event.event.toLowerCase())
 		{
 			case 'err', 'error':
 				'Error: ${event.data}'.log();
