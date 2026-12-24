@@ -2,12 +2,12 @@
     "soundscape": [
         {
             "file": "pixabay_soft_rain_ambient",
-            "volume": 0.4,
+            "volume": 0.6,
             "looping": true
         },
         {
             "file": "myinstants_mobile_phone_vibration",
-            "volume": 0.6,
+            "volume": 0.8,
             "looping": true,
             "effects": [
                 {
