@@ -4,8 +4,7 @@ class SubState extends FlxSubState
 {
 	public var controls(get, never):Controls;
 
-	function get_controls():Controls
-		return Controls.instance;
+	function get_controls():Controls return Controls.instance;
 
 	public var mouse_enabled:NBool = false;
 

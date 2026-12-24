@@ -13,6 +13,5 @@ class AssetQueryScriptEvent extends ScriptEvent
 		this.transitionData = transitionData;
 	}
 
-	override function toString():String
-		return 'AssetQueryScriptEvent(assetType: $assetType, transitionData: $transitionData)';
+	override function toString():String return 'AssetQueryScriptEvent(assetType: $assetType, transitionData: $transitionData)';
 }

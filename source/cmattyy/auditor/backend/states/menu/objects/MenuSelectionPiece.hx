@@ -30,8 +30,7 @@ class MenuSelectionPiece extends Sprite
 		setGraphicSize(pieceWidth ?? 8, pieceHeight ?? 48);
 		updateHitbox();
 
-		if (menu == null)
-			return;
+		if (menu == null) return;
 
 		final text = menu?.optionsTextGroup?.members[menu.selection];
 
@@ -40,8 +39,7 @@ class MenuSelectionPiece extends Sprite
 			targetX = xOffset;
 			targetY = yOffset;
 
-			if (menu.params?.orientation == HORIZONTAL)
-				targetX += text.x - (width * 0.5);
+			if (menu.params?.orientation == HORIZONTAL) targetX += text.x - (width * 0.5);
 
 			targetY += text.y - text.height + (height * 0.5);
 		}
@@ -49,21 +47,17 @@ class MenuSelectionPiece extends Sprite
 
 	public function snapTo(axes:FlxAxes)
 	{
-		if (axes.x)
-			x = targetX;
+		if (axes.x) x = targetX;
 
-		if (axes.y)
-			y = targetY;
+		if (axes.y) y = targetY;
 	}
 
 	override function update(elapsed:Float)
 	{
 		super.update(elapsed);
 
-		if (targetX != null)
-			x = FlxMath.lerp(this.x, targetX, 0.2);
+		if (targetX != null) x = FlxMath.lerp(this.x, targetX, 0.2);
 
-		if (targetY != null)
-			y = FlxMath.lerp(this.y, targetY, 0.2);
+		if (targetY != null) y = FlxMath.lerp(this.y, targetY, 0.2);
 	}
 }

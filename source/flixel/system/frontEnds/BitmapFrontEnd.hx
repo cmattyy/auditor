@@ -146,8 +146,7 @@ class BitmapFrontEnd
 		for (key in _cache.keys())
 		{
 			var obj = _cache.get(key);
-			if (obj != null && obj.bitmap == bmd)
-				return key;
+			if (obj != null && obj.bitmap == bmd) return key;
 		}
 		return null;
 	}
@@ -174,11 +173,9 @@ class BitmapFrontEnd
 	public function generateKey(systemKey:String, userKey:String, unique = false):String
 	{
 		var key:String = userKey;
-		if (key == null)
-			key = systemKey;
+		if (key == null) key = systemKey;
 
-		if (unique || key == null)
-			key = getUniqueKey(key);
+		if (unique || key == null) key = getUniqueKey(key);
 
 		return key;
 	}
@@ -191,11 +188,9 @@ class BitmapFrontEnd
 	 */
 	public function getUniqueKey(?baseKey:String):String
 	{
-		if (baseKey == null)
-			baseKey = "pixels";
+		if (baseKey == null) baseKey = "pixels";
 
-		if (!checkCache(baseKey))
-			return baseKey;
+		if (!checkCache(baseKey)) return baseKey;
 
 		var i:Int = _lastUniqueKeyIndex;
 		var uniqueKey:String;
@@ -224,17 +219,13 @@ class BitmapFrontEnd
 	{
 		var result:String = baseKey;
 
-		if (region != null)
-			result += "_Region:" + region.x + "_" + region.y + "_" + region.width + "_" + region.height;
+		if (region != null) result += "_Region:" + region.x + "_" + region.y + "_" + region.width + "_" + region.height;
 
-		if (frameSize != null)
-			result += "_FrameSize:" + frameSize.x + "_" + frameSize.y;
+		if (frameSize != null) result += "_FrameSize:" + frameSize.x + "_" + frameSize.y;
 
-		if (frameSpacing != null)
-			result += "_Spaces:" + frameSpacing.x + "_" + frameSpacing.y;
+		if (frameSpacing != null) result += "_Spaces:" + frameSpacing.x + "_" + frameSpacing.y;
 
-		if (frameBorder != null)
-			result += "_Border:" + frameBorder.x + "_" + frameBorder.y;
+		if (frameBorder != null) result += "_Border:" + frameBorder.x + "_" + frameBorder.y;
 
 		return result;
 	}
@@ -257,8 +248,7 @@ class BitmapFrontEnd
 		{
 			removeKey(graphic.key);
 			// TODO: find causes of this, and prevent crashes from double graphic destroys
-			if (!graphic.isDestroyed)
-				graphic.destroy();
+			if (!graphic.isDestroyed) graphic.destroy();
 		}
 	}
 
@@ -281,15 +271,13 @@ class BitmapFrontEnd
 			var obj = get(key);
 			removeKey(key);
 
-			if (obj != null)
-				obj.destroy();
+			if (obj != null) obj.destroy();
 		}
 	}
 
 	public function removeIfNoUse(graphic:FlxGraphic):Void
 	{
-		if (graphic != null && graphic.useCount == 0 && !graphic.persist && !keepLoaded.contains(graphic?.assetsKey))
-			remove(graphic);
+		if (graphic != null && graphic.useCount == 0 && !graphic.persist && !keepLoaded.contains(graphic?.assetsKey)) remove(graphic);
 	}
 
 	/**
@@ -326,8 +314,7 @@ class BitmapFrontEnd
 
 	inline function removeKey(key:String):Void
 	{
-		if (keepLoaded.contains(key) || key == null)
-			return;
+		if (keepLoaded.contains(key) || key == null) return;
 
 		Assets.cache.removeBitmapData(key);
 		_cache.remove(key);
@@ -351,8 +338,7 @@ class BitmapFrontEnd
 			var obj = get(key);
 			removeKey(key);
 
-			if (obj != null)
-				obj.destroy();
+			if (obj != null) obj.destroy();
 		}
 	}
 
@@ -364,8 +350,7 @@ class BitmapFrontEnd
 	{
 		for (key in _cache.keys())
 		{
-			if (keepLoaded.contains(key))
-				continue;
+			if (keepLoaded.contains(key)) continue;
 
 			var obj = _cache.get(key);
 			if (obj != null && obj.useCount <= 0 && !obj.persist && obj.destroyOnNoUse)
@@ -381,8 +366,7 @@ class BitmapFrontEnd
 	@:allow(flixel.FlxG)
 	function get_maxTextureSize():Int
 	{
-		if (_maxTextureSize < 0)
-			_maxTextureSize = FlxG.renderTile ? cast GL.getParameter(GL.MAX_TEXTURE_SIZE) : 0;
+		if (_maxTextureSize < 0) _maxTextureSize = FlxG.renderTile ? cast GL.getParameter(GL.MAX_TEXTURE_SIZE) : 0;
 
 		return _maxTextureSize;
 	}

@@ -9,8 +9,7 @@ class GitMacro
 {
 	public static macro function getCommit()
 	{
-		if (Context.defined('display'))
-			return macro '';
+		if (Context.defined('display')) return macro '';
 
 		#if sys
 		var process = new Process('git rev-parse HEAD');
@@ -36,8 +35,7 @@ class GitMacro
 
 	public static macro function getBranch()
 	{
-		if (Context.defined('display'))
-			return macro '';
+		if (Context.defined('display')) return macro '';
 
 		#if sys
 		var process = new Process('git rev-parse --abbrev-ref HEAD');

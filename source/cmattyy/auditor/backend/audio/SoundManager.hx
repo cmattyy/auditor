@@ -4,8 +4,7 @@ class SoundManager
 {
 	public static function playSound(params:SoundParams):Sound
 	{
-		if (params == null)
-			return null;
+		if (params == null) return null;
 
 		var sound = new Sound().applyParams(params);
 		FlxG.sound.list.add(sound);
@@ -18,8 +17,7 @@ class SoundManager
 	{
 		var sound = playSound(params);
 
-		if (sound == null)
-			return null;
+		if (sound == null) return null;
 
 		sound.persist = true;
 		return sound;

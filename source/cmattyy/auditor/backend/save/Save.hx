@@ -8,11 +8,9 @@ class Save
 
 	public var data(get, null):SaveData;
 
-	function get_data():SaveData
-		return FlxG.save.data.game;
+	function get_data():SaveData return FlxG.save.data.game;
 
-	function set_data(data:SaveData):SaveData
-		return FlxG.save.data.game = data;
+	function set_data(data:SaveData):SaveData return FlxG.save.data.game = data;
 
 	public function new()
 	{
@@ -23,8 +21,7 @@ class Save
 	{
 		FlxG.save.bind('Auditor', '.CMattyy');
 
-		if (FlxG.save.data.volume != null)
-			FlxG.sound.volume = FlxG.save.data.volume;
+		if (FlxG.save.data.volume != null) FlxG.sound.volume = FlxG.save.data.volume;
 
 		if (FlxG.save.data.mute != null)
 		{
@@ -43,15 +40,15 @@ class Save
 		});
 	}
 
-	public function clear()
-		data = {};
+	public function clear() data = {};
 
 	public function flush()
 	{
-		data = {
-			sequencePath: data.sequencePath ?? null,
-			startingSequencePath: data.sequencePath ?? null,
-		};
+		data =
+			{
+				sequencePath: data.sequencePath ?? null,
+				startingSequencePath: data.sequencePath ?? null,
+			};
 
 		FlxG.save.data.volume = FlxG.sound.volume;
 		FlxG.save.data.mute = FlxG.sound.muted;

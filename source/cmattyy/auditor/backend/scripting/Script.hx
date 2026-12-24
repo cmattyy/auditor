@@ -8,11 +8,12 @@ class Script extends Iris
 
 	public function new(file:String)
 	{
-		super(file.getText(), {
-			name: file,
-			autoRun: true,
-			autoPreset: true,
-		});
+		super(file.getText(),
+			{
+				name: file,
+				autoRun: true,
+				autoPreset: true,
+			});
 
 		set('file', file, false);
 		set('priority', priority, true);
@@ -22,8 +23,7 @@ class Script extends Iris
 	{
 		final ret:NDynamic = callAndGet('toString');
 
-		if (ret != null)
-			return '$ret';
+		if (ret != null) return '$ret';
 
 		return 'Script(${this.config.name})';
 	}
@@ -44,6 +44,5 @@ class Script extends Iris
 		return super.call(fun, args);
 	}
 
-	public function callAndGet(fun:String, ?args:NArray<Dynamic>):NDynamic
-		return call(fun, args)?.returnValue;
+	public function callAndGet(fun:String, ?args:NArray<Dynamic>):NDynamic return call(fun, args)?.returnValue;
 }

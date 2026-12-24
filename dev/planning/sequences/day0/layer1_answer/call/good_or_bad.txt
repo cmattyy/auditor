@@ -1,0 +1,6 @@
+"I would consider it quite a good call!"
+"You've got the job!"
+
+> "Holy shit!" (day0/layer1_answer/call/hired/holymoly)
+> Fidget (day0/layer1_answer/call/hired/fidget)
+> Squeal (day0/layer1_answer/call/hired/squeal)

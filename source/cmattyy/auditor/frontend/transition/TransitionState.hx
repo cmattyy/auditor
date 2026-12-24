@@ -19,8 +19,7 @@ class TransitionState extends State
 
 	var assetCount(get, never):NInt;
 
-	function get_assetCount():NInt
-		return assets.arrayMapLength();
+	function get_assetCount():NInt return assets.arrayMapLength();
 
 	var cachedAssets:NInt = 0;
 
@@ -39,8 +38,7 @@ class TransitionState extends State
 
 	public static function switchState(params:TransitionData)
 	{
-		if (!(FlxG.state is TransitionState))
-			params.previousState ??= FlxG.state ?? null;
+		if (!(FlxG.state is TransitionState)) params.previousState ??= FlxG.state ?? null;
 
 		FlxG.switchState(() -> new TransitionState(params));
 	}
@@ -51,15 +49,13 @@ class TransitionState extends State
 
 		this.params = params;
 
-		if (this.params == null)
-			return;
+		if (this.params == null) return;
 
 		if (this.params?.queryAssets == null)
 		{
-			if (this.params.nextState != null && this.params.nextState is IQueryAssetsState)
-				this.params.queryAssets = cast(this.params.nextState, IQueryAssetsState).queryAssets;
-			else
-				this.params.queryAssets = t -> return [];
+			if (this.params.nextState != null
+				&& this.params.nextState is IQueryAssetsState) this.params.queryAssets = cast(this.params.nextState, IQueryAssetsState).queryAssets;
+			else this.params.queryAssets = t -> return [];
 		}
 
 		for (type => array in assets)
@@ -69,9 +65,7 @@ class TransitionState extends State
 			final regularAssets:NStringArray = this.params?.queryAssets(type) ?? [];
 			final scriptedAssets:NStringArray = ScriptBox.instance.call('onAssetQuery', [new AssetQueryScriptEvent(type, params)]);
 
-			for (assetsList in [regularAssets, scriptedAssets])
-				for (asset in assetsList ?? [])
-					assets.get(type).push(asset);
+			for (assetsList in [regularAssets, scriptedAssets]) for (asset in assetsList ?? []) assets.get(type).push(asset);
 		}
 	}
 
@@ -108,12 +102,11 @@ class TransitionState extends State
 
 		'Beginning caching process'.log();
 
-		for (type => assetList in assets)
-			for (asset in assetList)
-			{
-				var func = () -> cacheAsset(type, asset);
-				ThreadTools.thread(func);
-			}
+		for (type => assetList in assets) for (asset in assetList)
+		{
+			var func = () -> cacheAsset(type, asset);
+			ThreadTools.thread(func);
+		}
 	}
 
 	function cacheAsset(type:TransitionAssetType, assetPath:String)
@@ -154,8 +147,7 @@ class TransitionState extends State
 							Assets.cache.audio.set(assetPath, file);
 							finished(file == null, 'Non-existant(?)');
 
-							if (file != null)
-								'Cached AUDIO : $assetPath (${convertBytes(file.data.length)} MB)'.log();
+							if (file != null) 'Cached AUDIO : $assetPath (${convertBytes(file.data.length)} MB)'.log();
 						});
 
 						promise.onError(perr ->
@@ -176,8 +168,7 @@ class TransitionState extends State
 						// Assets.cache.set(assetPath, TEXT, file);
 						finished(file == null, 'Non-existant(?)');
 
-						if (file != null)
-							'Loaded DATA : $assetPath (${convertBytes(Bytes.ofString(file).length)} MB)'.log();
+						if (file != null) 'Loaded DATA : $assetPath (${convertBytes(Bytes.ofString(file).length)} MB)'.log();
 					}
 					catch (e)
 					{
@@ -197,8 +188,7 @@ class TransitionState extends State
 						FlxG.bitmap.keepLoaded.push(assetPath);
 
 						finished(graphic == null, 'Non-existant(?)');
-						if (graphic != null)
-							'Cached IMAGE : $assetPath (${convertBytes(graphic.bitmap.image.data.length)} MB)'.log();
+						if (graphic != null) 'Cached IMAGE : $assetPath (${convertBytes(graphic.bitmap.image.data.length)} MB)'.log();
 					}
 					catch (e)
 					{
@@ -221,8 +211,7 @@ class TransitionState extends State
 			setStatus('\n$err', false);
 		}
 
-		if (cachedAssets >= assetCount)
-			endTransition();
+		if (cachedAssets >= assetCount) endTransition();
 	}
 
 	function endTransition()
@@ -264,19 +253,15 @@ class TransitionState extends State
 	{
 		if (cacheText == null || text == null)
 		{
-			if (cacheText != null)
-				cacheText.screenCenter();
+			if (cacheText != null) cacheText.screenCenter();
 
 			return;
 		}
 
-		if (replace)
-			cacheText.text = text;
-		else
-			cacheText.text += text;
+		if (replace) cacheText.text = text;
+		else cacheText.text += text;
 
-		if (log)
-			text.trim().log();
+		if (log) text.trim().log();
 
 		cacheText.screenCenter();
 	}

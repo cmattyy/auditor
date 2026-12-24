@@ -31,8 +31,7 @@ class CreditsState extends State
 
 		for (i => line in credits)
 		{
-			if (line.length < 1)
-				continue;
+			if (line.length < 1) continue;
 
 			var creditText = new FlxText(0, 0, Game.WIDTH, line, 16);
 			creditsText.add(creditText);
@@ -53,28 +52,23 @@ class CreditsState extends State
 	{
 		menuCamFollow.y += multiplier * 10;
 
-		if (menuCamFollow.y < heightHalf)
-			menuCamFollow.y = heightHalf;
+		if (menuCamFollow.y < heightHalf) menuCamFollow.y = heightHalf;
 
-		if (menuCamFollow.y > maxY)
-			menuCamFollow.y = maxY;
+		if (menuCamFollow.y > maxY) menuCamFollow.y = maxY;
 	}
 
 	override function update(elapsed:Float)
 	{
 		super.update(elapsed);
 
-		if (controls.pressed.UP)
-			move(-1);
+		if (controls.pressed.UP) move(-1);
 
-		if (controls.pressed.DOWN)
-			move(1);
+		if (controls.pressed.DOWN) move(1);
 
-		if (controls.pressed.CREDITS_RELOAD)
-			menuCamFollow.y = Game.dimensionMultiplication(Height, 0.5);
+		if (controls.pressed.CREDITS_RELOAD) menuCamFollow.y = Game.dimensionMultiplication(Height, 0.5);
 
-		if (controls.justReleased.LEAVE)
-			TransitionState.switchState({
+		if (controls.justReleased.LEAVE) TransitionState.switchState(
+			{
 				nextState: new MainMenuState(),
 				clearCache: false,
 			});

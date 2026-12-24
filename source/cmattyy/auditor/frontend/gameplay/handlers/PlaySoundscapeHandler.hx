@@ -12,8 +12,7 @@ class PlaySoundscapeHandler implements IPlayHandler
 
 	public var files(get, never):NStringArray;
 
-	function get_files():NStringArray
-		return [for (file in audio) file.filename];
+	function get_files():NStringArray return [for (file in audio) file.filename];
 
 	public var refreshComplete:NBool = false;
 
@@ -26,11 +25,9 @@ class PlaySoundscapeHandler implements IPlayHandler
 
 	public function parseSequenceTags(tags:NArray<PlaySequenceTagData>, ?fullyInit:NBool = true)
 	{
-		if (audio == null)
-			this.audio = [];
+		if (audio == null) this.audio = [];
 
-		if (!tags.valid())
-			return;
+		if (!tags.valid()) return;
 
 		for (entry in tags)
 		{
@@ -57,13 +54,10 @@ class PlaySoundscapeHandler implements IPlayHandler
 
 		final soundscapeDataPath = soundscape.gameplaySoundscapesDataPath().jsonExt();
 
-		if (soundscape == null || !soundscapeDataPath.exists())
-			'Unknown soundscape: $soundscape'.log();
-		else
-			data = soundscapeDataPath.getJson();
+		if (soundscape == null || !soundscapeDataPath.exists()) 'Unknown soundscape: $soundscape'.log();
+		else data = soundscapeDataPath.getJson();
 
-		if (data == null || !data.soundscape.valid())
-			return;
+		if (data == null || !data.soundscape.valid()) return;
 
 		if (!fullyInit)
 		{
@@ -71,8 +65,7 @@ class PlaySoundscapeHandler implements IPlayHandler
 			{
 				final path = entry.file.gameplaySoundscapesSoundPath().audioExt();
 
-				if (!audioToCache.contains(path) && path.exists())
-					audioToCache.push(path);
+				if (!audioToCache.contains(path) && path.exists()) audioToCache.push(path);
 			}
 
 			return;
@@ -82,8 +75,7 @@ class PlaySoundscapeHandler implements IPlayHandler
 		{
 			final path = entry.file.gameplaySoundscapesSoundPath().audioExt();
 
-			if (files.contains(path) || !path.exists())
-				continue;
+			if (files.contains(path) || !path.exists()) continue;
 
 			var audioFile = new Sound().load(path);
 			audio.push(audioFile);
@@ -115,8 +107,7 @@ class PlaySoundscapeHandler implements IPlayHandler
 
 		for (i => audioFile in audio)
 		{
-			if (audioFile == null)
-				continue;
+			if (audioFile == null) continue;
 
 			final filteredSoundScape = data?.soundscape?.filter(d -> return d.file.gameplaySoundscapesSoundPath().audioExt() == audioFile.filename);
 
@@ -125,11 +116,9 @@ class PlaySoundscapeHandler implements IPlayHandler
 				audioFile.looped = filteredSoundScape[0].looping;
 				audioFile.play();
 
-				if (!refreshComplete)
-					parseAudioEffects(audioFile, filteredSoundScape[0].effects);
+				if (!refreshComplete) parseAudioEffects(audioFile, filteredSoundScape[0].effects);
 			}
-			else
-				removeQueue.push(audioFile);
+			else removeQueue.push(audioFile);
 		}
 
 		for (audioFile in removeQueue)
@@ -143,30 +132,25 @@ class PlaySoundscapeHandler implements IPlayHandler
 
 	public function parseAudioEffects(audio:Sound, effects:NArray<PlaySoundscapeAudioEffectData>)
 	{
-		if (!effects.valid())
-			return;
+		if (!effects.valid()) return;
 
 		for (entry in effects)
 		{
 			switch (entry.effect.toLowerCase())
 			{
 				case 'fade':
-					if (entry.data == null)
-						continue;
+					if (entry.data == null) continue;
 
 					final fadeDuration:NFloat = entry.data?.fadeDuration;
 
-					if (fadeDuration == null)
-						continue;
+					if (fadeDuration == null) continue;
 
 					final fadeIn:NBool = entry.data?.fadeIn ?? false;
 					final fadeFrom:NFloat = entry.data?.fadeFrom ?? 0;
 					final fadeTo:NFloat = entry.data?.fadeTo ?? 0;
 
-					if (fadeIn)
-						audio.fadeIn(fadeDuration, fadeFrom, audio.volume);
-					else
-						audio.fadeOut(fadeDuration, fadeTo);
+					if (fadeIn) audio.fadeIn(fadeDuration, fadeFrom, audio.volume);
+					else audio.fadeOut(fadeDuration, fadeTo);
 
 				default:
 					'Unimplemented effect: ${entry.effect}'.log();
@@ -192,24 +176,20 @@ class PlaySoundscapeHandler implements IPlayHandler
 
 	public function clearSounds()
 	{
-		if (audio.length < 1)
-			return;
+		if (audio.length < 1) return;
 
-		for (i in 0...audio.length)
-			removeAudio(audio[i]);
+		for (i in 0...audio.length) removeAudio(audio[i]);
 		audio = [];
 	}
 
 	public function pauseSounds()
 	{
-		for (audioFile in audio)
-			if (audioFile != null)
-				audioFile.pause();
-			else
-			{
-				audio.remove(audioFile);
-				removeAudio(audioFile);
-			}
+		for (audioFile in audio) if (audioFile != null) audioFile.pause();
+		else
+		{
+			audio.remove(audioFile);
+			removeAudio(audioFile);
+		}
 	}
 
 	public function resumeSounds()

@@ -1,15 +1,28 @@
 {
 	"lineEnds": {
 		"leftCurly": "both",
-		"rightCurly": "both",
-		"objectLiteralCurly": {
-			"leftCurly": "after"
-		}
+		"rightCurly": "after"
 	},
 	"sameLine": {
 		"ifElse": "next",
 		"doWhile": "next",
-		"tryBody": "next",
-		"tryCatch": "next"
+		"tryBody": "same",
+		"tryCatch": "next",
+		"forBody": "same",
+		"caseBody": "next",
+		"elseBody": "same",
+		"catchBody": "same",
+		"whileBody": "same",
+		"returnBody": "same",
+		"ifBody": "same",
+		"returnBodySingleLine": "same",
+		"doWhileBody": "same",
+		"untypedBody": "same",
+		"functionBody": "same",
+		"anonFunctionBody": "same"
+	},
+	"indentation": {
+		"character": "tab",
+		"tabWidth": 4
 	}
 }

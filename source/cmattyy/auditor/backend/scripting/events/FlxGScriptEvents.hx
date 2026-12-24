@@ -13,8 +13,7 @@ class GameResizedScriptEvent extends ScriptEvent
 		this.height = height;
 	}
 
-	override function toString():String
-		return 'GameResizedScriptEvent(width: $width, height: $height)';
+	override function toString():String return 'GameResizedScriptEvent(width: $width, height: $height)';
 }
 
 class GamePreStateCreateScriptEvent extends ScriptEvent
@@ -28,6 +27,5 @@ class GamePreStateCreateScriptEvent extends ScriptEvent
 		this.state = state;
 	}
 
-	override function toString():String
-		return 'GamePreStateCreateScriptEvent(state: $state)';
+	override function toString():String return 'GamePreStateCreateScriptEvent(state: $state)';
 }

@@ -4,6 +4,5 @@ class ScriptEvent
 {
 	public function new() {}
 
-	public function toString()
-		return 'ScriptEvent';
+	public function toString() return 'ScriptEvent';
 }

@@ -1,0 +1,5 @@
+"..."
+"That's a new noise..."
+
+> "Sorry! Just really excited!" (day0/layer1_answer/call/hired/squeal/excited)
+> "Uhm..." (day0/layer1_answer/call/hired/squeal/embarassed)

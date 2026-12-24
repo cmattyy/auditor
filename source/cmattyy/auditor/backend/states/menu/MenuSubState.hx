@@ -46,21 +46,17 @@ class MenuSubState extends SubState implements IMenuState
 		handler.setup(true);
 	}
 
-	public function refreshOptions()
-		handler.refreshOptions();
+	public function refreshOptions() handler.refreshOptions();
 
-	public function changeSelection(amount:NInt)
-		handler.changeSelection(amount);
+	public function changeSelection(amount:NInt) handler.changeSelection(amount);
 
 	public function updateUI()
 	{
 		handler.updateUI();
 
-		if (optionsTextGroup != null)
-			add(optionsTextGroup);
+		if (optionsTextGroup != null) add(optionsTextGroup);
 
-		if (selectionPiece != null)
-			add(selectionPiece);
+		if (selectionPiece != null) add(selectionPiece);
 	}
 
 	override function update(elapsed:Float)
@@ -81,6 +77,5 @@ class MenuSubState extends SubState implements IMenuState
 		super.destroy();
 	}
 
-	public function queryAssets(type:TransitionAssetType):NStringArray
-		return [];
+	public function queryAssets(type:TransitionAssetType):NStringArray return [];
 }

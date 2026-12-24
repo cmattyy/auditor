@@ -1,18 +1,25 @@
 {
-    "statement": "Hello There!\nCharles right?\nGlad to talk to you again!",
+    "statement": "\"Hello There!\"\n\"Charles right?\"\n\"Glad to talk to you again!\"",
     "options": [
         {
-            "option": "Glad to talk to you aswell",
+            "option": "\"Glad to talk to you!\"",
             "event": {
                 "event": "ending",
                 "data": "debug"
             }
         },
         {
-            "option": "Glad to talk to you aswell",
+            "option": "\"Is this a good call or a bad call?\"",
             "event": {
                 "event": "ending",
                 "data": "debug"
+            }
+        },
+        {
+            "option": "Hang up",
+            "event": {
+                "event": "ending",
+                "data": "2"
             }
         }
     ],

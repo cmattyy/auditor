@@ -28,8 +28,8 @@ class ErrorState extends State
 	{
 		super.update(elapsed);
 
-		if (controls.justReleased.LEAVE)
-			TransitionState.switchState({
+		if (controls.justReleased.LEAVE) TransitionState.switchState(
+			{
 				nextState: new MainMenuState(),
 			});
 	}

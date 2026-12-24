@@ -16,8 +16,7 @@ class LogTools
 		var str = formatOutput(message, infos);
 
 		#if js
-		if (js.Syntax.typeof(untyped console) != "undefined" && (untyped console).log != null)
-			(untyped console).log(str);
+		if (js.Syntax.typeof(untyped console) != "undefined" && (untyped console).log != null) (untyped console).log(str);
 		#elseif lua
 		untyped __define_feature__("use._hx_print", _hx_print(str));
 		#elseif sys

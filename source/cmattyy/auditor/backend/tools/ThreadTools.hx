@@ -7,14 +7,12 @@ class ThreadTools
 		#if sys
 		Thread.create(() ->
 		{
-			try
-				process();
+			try process();
 		});
 		#elseif web
 		LimeAsyncHandler.runProcess(process);
 		#else
-		try
-			process();
+		try process();
 		#end
 	}
 }

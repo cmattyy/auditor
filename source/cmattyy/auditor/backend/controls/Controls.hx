@@ -49,8 +49,7 @@ class Controls extends FlxControls<Inputs>
 		{
 			var newKeys:NArray<FlxControlInputType> = [];
 
-			for (ks in key)
-				newKeys.push(convertKeyToFCIT(ks));
+			for (ks in key) newKeys.push(convertKeyToFCIT(ks));
 
 			k.set(input, newKeys);
 		}
@@ -58,8 +57,7 @@ class Controls extends FlxControls<Inputs>
 		return k;
 	}
 
-	public function convertKeyToFCIT(ks:NKey)
-		return FlxControlInputType.fromKey(ks);
+	public function convertKeyToFCIT(ks:NKey) return FlxControlInputType.fromKey(ks);
 
 	public function getKeyStringList(input:Inputs):NStringArray
 	{

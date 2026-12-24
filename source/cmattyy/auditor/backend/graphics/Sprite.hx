@@ -18,16 +18,14 @@ class Sprite extends FlxSprite
 		setGraphicSize(width, height);
 		updateHitbox();
 
-		if (colour != null)
-			this.color = colour;
+		if (colour != null) this.color = colour;
 
 		return this;
 	}
 
 	public function applyParams(params:SpriteParams):Sprite
 	{
-		if (params == null || params.graphic == null)
-			return this;
+		if (params == null || params.graphic == null) return this;
 
 		loadGraphic(params.graphic);
 
@@ -39,10 +37,8 @@ class Sprite extends FlxSprite
 
 		if (params.center.valid())
 		{
-			if (params?.center[0] ?? false)
-				screenCenter(X);
-			if (params?.center[1] ?? false)
-				screenCenter(Y);
+			if (params?.center[0] ?? false) screenCenter(X);
+			if (params?.center[1] ?? false) screenCenter(Y);
 		}
 
 		if (params.position.valid())
@@ -66,9 +62,8 @@ class Sprite extends FlxSprite
 	}
 
 	override function loadGraphic(graphic:FlxGraphicAsset, animated:Bool = false, frameWidth:Int = 0, frameHeight:Int = 0, unique:Bool = false,
-			?key:String):Sprite
-		return cast super.loadGraphic(graphic, animated, frameWidth, frameHeight, unique, key);
+			?key:String):Sprite return cast super.loadGraphic(graphic, animated, frameWidth, frameHeight, unique, key);
 
-	override function makeGraphic(width:Int, height:Int, color:FlxColor = FlxColor.WHITE, unique:Bool = false, ?key:String):Sprite
-		return cast super.makeGraphic(width, height, color, unique, key);
+	override function makeGraphic(width:Int, height:Int, color:FlxColor = FlxColor.WHITE, unique:Bool = false,
+			?key:String):Sprite return cast super.makeGraphic(width, height, color, unique, key);
 }

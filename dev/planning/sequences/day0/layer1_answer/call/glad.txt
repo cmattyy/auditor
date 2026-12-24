@@ -1,0 +1,7 @@
+"Well don't be too glad!"
+"Save some for the news...'"
+"You've been hired!"
+
+> "Holy shit!" (day0/layer1_answer/call/hired/holymoly)
+> Fidget (day0/layer1_answer/call/hired/fidget)
+> Squeal (day0/layer1_answer/call/hired/squeal)

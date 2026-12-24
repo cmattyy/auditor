@@ -49,20 +49,17 @@ class ScriptBox
 	{
 		for (file in ''.path().readDirectory())
 		{
-			if (!file.endsWith('.hx'))
-				continue;
+			if (!file.endsWith('.hx')) continue;
 
 			loadScript(file);
 		}
 	}
 
-	public function loadScript(file:String)
-		add(setupScript(new Script(file)));
+	public function loadScript(file:String) add(setupScript(new Script(file)));
 
 	public function setupScript(script:Script)
 	{
-		if (script == null)
-			return null;
+		if (script == null) return null;
 
 		// setup shits will go here
 
@@ -74,8 +71,7 @@ class ScriptBox
 
 			var v = x.shift();
 
-			if (x.length > 0)
-				pos.customParams = x;
+			if (x.length > 0) pos.customParams = x;
 
 			final vtype = Type.typeof(v);
 
@@ -108,17 +104,14 @@ class ScriptBox
 		traceRegular(toString() ?? Type.getClassName(Type.getClass(v)) ?? '$v', pos);
 	}
 
-	function traceEnum(v:NDynamic, pos:PosInfos)
-		traceRegular(Type.getEnumName(Type.getEnum(v)), pos);
+	function traceEnum(v:NDynamic, pos:PosInfos) traceRegular(Type.getEnumName(Type.getEnum(v)), pos);
 
-	function traceRegular(v:NDynamic, pos:PosInfos)
-		Iris.print('$v', pos);
+	function traceRegular(v:NDynamic, pos:PosInfos) Iris.print('$v', pos);
 
 	public function set(vari:String, val:NDynamic, canOverride:NBool)
 	{
 		prioritySort();
-		for (script in members)
-			script.set(vari, val, canOverride);
+		for (script in members) script.set(vari, val, canOverride);
 	}
 
 	public function call(func:String, ?args:NArray<Dynamic>, ?defaultReturn:NDynamic):NDynamic
@@ -129,8 +122,7 @@ class ScriptBox
 		{
 			var ret:NDynamic = script.callAndGet(func, args);
 
-			if (ret != null)
-				return ret;
+			if (ret != null) return ret;
 		}
 
 		return defaultReturn;
@@ -138,8 +130,7 @@ class ScriptBox
 
 	function prioritySort()
 	{
-		if (!dirty)
-			return;
+		if (!dirty) return;
 
 		members.sort((a, b) -> FlxSort.byValues(FlxSort.ASCENDING, a?.priority, b?.priority));
 		dirty = false;
@@ -147,8 +138,7 @@ class ScriptBox
 
 	public function add(script:Script)
 	{
-		if (script == null || members.indexOf(script) > -1)
-			return;
+		if (script == null || members.indexOf(script) > -1) return;
 
 		script.callAndGet('onAdded');
 
@@ -158,8 +148,7 @@ class ScriptBox
 
 	public function remove(script:Script)
 	{
-		if (members.indexOf(script) == -1)
-			return;
+		if (members.indexOf(script) == -1) return;
 
 		script.callAndGet('onRemoved');
 

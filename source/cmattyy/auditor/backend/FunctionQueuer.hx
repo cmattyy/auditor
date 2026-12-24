@@ -11,8 +11,7 @@ class FunctionQueuer extends FlxBasic
 
 	function reinitMembers()
 	{
-		if (members == null)
-			members = [];
+		if (members == null) members = [];
 	}
 
 	override function update(elapsed:Float)
@@ -21,15 +20,13 @@ class FunctionQueuer extends FlxBasic
 
 		reinitMembers();
 
-		if (members.length < 1)
-			return;
+		if (members.length < 1) return;
 
 		for (func in members)
 		{
 			members.remove(func);
 
-			if (func != null)
-				func();
+			if (func != null) func();
 		}
 	}
 
@@ -37,8 +34,7 @@ class FunctionQueuer extends FlxBasic
 	{
 		reinitMembers();
 
-		if (func == null || members.indexOf(func) > -1)
-			return;
+		if (func == null || members.indexOf(func) > -1) return;
 
 		members.push(func);
 	}
@@ -47,8 +43,7 @@ class FunctionQueuer extends FlxBasic
 	{
 		reinitMembers();
 
-		if (func == null || members.indexOf(func) < 0)
-			return;
+		if (func == null || members.indexOf(func) < 0) return;
 
 		members.remove(func);
 	}

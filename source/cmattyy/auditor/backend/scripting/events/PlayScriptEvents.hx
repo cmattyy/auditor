@@ -13,8 +13,7 @@ class PlayParseEntryEventScriptEvent extends ScriptEvent
 		this.event = event;
 	}
 
-	override function toString():String
-		return 'PlayParseEntryEventScriptEvent(sequenceID: $sequenceID, event: $event)';
+	override function toString():String return 'PlayParseEntryEventScriptEvent(sequenceID: $sequenceID, event: $event)';
 }
 
 class PlayPickOptionScriptEvent extends ScriptEvent
@@ -30,8 +29,7 @@ class PlayPickOptionScriptEvent extends ScriptEvent
 		this.option = option;
 	}
 
-	override function toString():String
-		return 'PlayPickOptionScriptEvent(sequenceID: $sequenceID, option: $option)';
+	override function toString():String return 'PlayPickOptionScriptEvent(sequenceID: $sequenceID, option: $option)';
 }
 
 class PlaySetSequenceScriptEvent extends ScriptEvent
@@ -47,8 +45,7 @@ class PlaySetSequenceScriptEvent extends ScriptEvent
 		this.sequence = sequence;
 	}
 
-	override function toString():String
-		return 'PlaySetSequenceScriptEvent(sequenceID: $sequenceID, sequence: $sequence)';
+	override function toString():String return 'PlaySetSequenceScriptEvent(sequenceID: $sequenceID, sequence: $sequence)';
 }
 
 class PlayParseSequenceTagsScriptEvent extends ScriptEvent
@@ -64,6 +61,5 @@ class PlayParseSequenceTagsScriptEvent extends ScriptEvent
 		this.tags = tags;
 	}
 
-	override function toString():String
-		return 'PlayParseSequenceTagsScriptEvent(sequenceID: $sequenceID, tags: $tags)';
+	override function toString():String return 'PlayParseSequenceTagsScriptEvent(sequenceID: $sequenceID, tags: $tags)';
 }

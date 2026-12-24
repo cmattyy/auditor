@@ -15,30 +15,35 @@ class PlayState extends MenuState
 
 	override public function new()
 	{
-		super({
-			optionText: {
-				yOffset: Game.dimensionMultiplication(Height, 0.7),
-			},
-			sounds: {
-				selectSoundData: {
-					filename: 'UI_select'.uiGameplaySoundPath().audioExt()
-				},
-				confirmSoundData: {
-					filename: 'UI_confirm'.uiGameplaySoundPath().audioExt()
-				}
-			},
-			menuCam: {
-				enabled: true,
-			}
-		});
+		super(
+			{
+				optionText:
+					{
+						yOffset: Game.dimensionMultiplication(Height, 0.7),
+					},
+				sounds:
+					{
+						selectSoundData:
+							{
+								filename: 'UI_select'.uiGameplaySoundPath().audioExt()
+							},
+						confirmSoundData:
+							{
+								filename: 'UI_confirm'.uiGameplaySoundPath().audioExt()
+							}
+					},
+				menuCam:
+					{
+						enabled: true,
+					}
+			});
 
 		sequenceHandler = new PlaySequenceHandler(this);
 		soundscapeHandler = new PlaySoundscapeHandler(this);
 
 		sequenceHandler.setSequence(Save.instance.data.sequencePath ?? Game.STARTING_SEQUENCE, false);
 
-		if (instance != null)
-			instance = null;
+		if (instance != null) instance = null;
 
 		instance = this;
 	}
@@ -48,8 +53,7 @@ class PlayState extends MenuState
 		switch (type)
 		{
 			case AUDIO:
-				if (sequenceHandler == null || soundscapeHandler == null)
-					return [];
+				if (sequenceHandler == null || soundscapeHandler == null) return [];
 
 				return soundscapeHandler.audioToCache;
 
@@ -76,8 +80,7 @@ class PlayState extends MenuState
 	{
 		super.update(elapsed);
 
-		if (controls.justReleased.LEAVE)
-			pause();
+		if (controls.justReleased.LEAVE) pause();
 	}
 
 	function pause()
@@ -118,15 +121,17 @@ class PlayState extends MenuState
 		{
 			case 'err', 'error':
 				'Error: ${event.data}'.log();
-				TransitionState.switchState({
-					nextState: new ErrorState(event.data),
-				});
+				TransitionState.switchState(
+					{
+						nextState: new ErrorState(event.data),
+					});
 
 			case 'ending', 'end':
 				'Ending: ${event.data}'.log();
-				TransitionState.switchState({
-					nextState: new EndingState(event.data),
-				});
+				TransitionState.switchState(
+					{
+						nextState: new EndingState(event.data),
+					});
 
 			default:
 				'Unimplemented entry event: ${event.event}'.log();

@@ -6,59 +6,41 @@ import lime.utils.Assets;
 
 class PathTools
 {
-	public static function file(str:String):String
-		return new Path(str).file;
+	public static function file(str:String):String return new Path(str).file;
 
-	public static function path(str:String):String
-		return 'assets/$str';
+	public static function path(str:String):String return 'assets/$str';
 
-	public static function ext(str:String, ext:String):String
-		return '$str.$ext';
+	public static function ext(str:String, ext:String):String return '$str.$ext';
 
-	public static function gameplayPath(str:String):String
-		return 'gameplay/$str'.path();
+	public static function gameplayPath(str:String):String return 'gameplay/$str'.path();
 
-	public static function gameplayEndingsPath(str:String):String
-		return 'endings/$str'.gameplayPath();
+	public static function gameplayEndingsPath(str:String):String return 'endings/$str'.gameplayPath();
 
-	public static function gameplaySequencesPath(str:String):String
-		return 'sequences/$str'.gameplayPath();
+	public static function gameplaySequencesPath(str:String):String return 'sequences/$str'.gameplayPath();
 
-	public static function gameplaySoundscapesPath(str:String):String
-		return 'soundscapes/$str'.gameplayPath();
+	public static function gameplaySoundscapesPath(str:String):String return 'soundscapes/$str'.gameplayPath();
 
-	public static function gameplaySoundscapesDataPath(str:String):String
-		return 'data/$str'.gameplaySoundscapesPath();
+	public static function gameplaySoundscapesDataPath(str:String):String return 'data/$str'.gameplaySoundscapesPath();
 
-	public static function gameplaySoundscapesSoundPath(str:String):String
-		return 'sound/$str'.gameplaySoundscapesPath();
+	public static function gameplaySoundscapesSoundPath(str:String):String return 'sound/$str'.gameplaySoundscapesPath();
 
-	public static function uiPath(str:String):String
-		return 'ui/$str'.path();
+	public static function uiPath(str:String):String return 'ui/$str'.path();
 
-	public static function uiSoundPath(str:String):String
-		return 'sound/$str'.uiPath();
+	public static function uiSoundPath(str:String):String return 'sound/$str'.uiPath();
 
-	public static function uiGameplaySoundPath(str:String):String
-		return 'gameplay/$str'.uiSoundPath();
+	public static function uiGameplaySoundPath(str:String):String return 'gameplay/$str'.uiSoundPath();
 
-	public static function uiMainmenuPath(str:String):String
-		return 'mainmenu/$str'.uiPath();
+	public static function uiMainmenuPath(str:String):String return 'mainmenu/$str'.uiPath();
 
-	public static function txtExt(str:String):String
-		return '$str'.ext('txt');
+	public static function txtExt(str:String):String return '$str'.ext('txt');
 
-	public static function audioExt(str:String):String
-		return '$str'.ext(#if web 'mp3' #else 'ogg' #end);
+	public static function audioExt(str:String):String return '$str'.ext(#if web 'mp3' #else 'ogg' #end);
 
-	public static function jsonExt(str:String):String
-		return '$str'.ext('json');
+	public static function jsonExt(str:String):String return '$str'.ext('json');
 
-	public static function pngExt(str:String):String
-		return '$str'.ext('png');
+	public static function pngExt(str:String):String return '$str'.ext('png');
 
-	public static function exists(path:String):NBool
-		return Assets.exists(path);
+	public static function exists(path:String):NBool return Assets.exists(path);
 
 	public static function getText(path:String):String
 	{
@@ -90,14 +72,12 @@ class PathTools
 		}
 	}
 
-	public static function getJson(path:String):NDynamic
-		return path.getText().jsonParse();
+	public static function getJson(path:String):NDynamic return path.getText().jsonParse();
 
 	public static function readDirectory(directory:String, ?recursive:NBool = true)
 	{
 		#if sys
-		if (!FileSystem.exists(directory))
-			return [];
+		if (!FileSystem.exists(directory)) return [];
 
 		var files:NStringArray = [];
 
@@ -107,12 +87,9 @@ class PathTools
 
 			if (FileSystem.isDirectory(path))
 			{
-				if (recursive)
-					for (subpath in path.readDirectory())
-						files.push(subpath);
+				if (recursive) for (subpath in path.readDirectory()) files.push(subpath);
 			}
-			else
-				files.push(path);
+			else files.push(path);
 		}
 
 		return files;

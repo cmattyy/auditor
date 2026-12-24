@@ -72,12 +72,11 @@ class Auditor extends FlxGame
 
 		TIME += FlxG.elapsed;
 
-		if (inTouch && FlxG.mouse.justReleased)
-			endTouch();
+		if (inTouch && FlxG.mouse.justReleased) endTouch();
 	}
 
-	function endTouch()
-		TransitionState.switchState({
+	function endTouch() TransitionState.switchState(
+		{
 			nextState: new MainMenuState(),
 		});
 }

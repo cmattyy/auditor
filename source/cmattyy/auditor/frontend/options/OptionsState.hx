@@ -28,9 +28,10 @@ class OptionsState extends MenuState
 	{
 		super.leave();
 
-		TransitionState.switchState({
-			nextState: (ingame) ? new PlayState() : new MainMenuState(),
-			clearCache: false,
-		});
+		TransitionState.switchState(
+			{
+				nextState: (ingame) ? new PlayState() : new MainMenuState(),
+				clearCache: false,
+			});
 	}
 }

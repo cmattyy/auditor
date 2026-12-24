@@ -1,0 +1,5 @@
+"Wow! Quite the language!"
+"You must be very excited!"
+
+> "You have no idea!" (day0/layer1_answer/call/hired/holymoly/no_idea)
+> "The only word that immediately came to mind to describe it!" (day0/layer1_answer/call/hired/holymoly/vulgar_expression)

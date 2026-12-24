@@ -8,15 +8,13 @@ class Sound extends FlxSound
 {
 	public var filename:String;
 
-	override function load(asset:FlxSoundAsset, allowCache:Bool = true):Sound
-		return cast super.load(asset, allowCache);
+	override function load(asset:FlxSoundAsset, allowCache:Bool = true):Sound return cast super.load(asset, allowCache);
 
 	override function loadHelper(asset:FlxSoundAsset, destroy:Bool = false, allowCache:Bool = true, addExt:Bool = false):FlxSound
 	{
 		filename = null;
 
-		if (asset is String)
-			filename = '$asset';
+		if (asset is String) filename = '$asset';
 
 		return super.loadHelper(asset, destroy, allowCache, addExt);
 	}
@@ -34,8 +32,7 @@ class Sound extends FlxSound
 
 	public function applyParams(params:SoundParams):Sound
 	{
-		if (params == null || params.filename == null)
-			return this;
+		if (params == null || params.filename == null) return this;
 
 		load(params.filename);
 

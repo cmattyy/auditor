@@ -6,36 +6,29 @@ class Game
 {
 	public static var VERSION(get, never):String;
 
-	static function get_VERSION():String
-		return Auditor.VERSION;
+	static function get_VERSION():String return Auditor.VERSION;
 
 	public static var TIME(get, never):NFloat;
 
-	static function get_TIME():NFloat
-		return Auditor.TIME;
+	static function get_TIME():NFloat return Auditor.TIME;
 
 	public static var WIDTH(get, never):NFloat;
 
-	static function get_WIDTH():NFloat
-		return FlxG.width;
+	static function get_WIDTH():NFloat return FlxG.width;
 
 	public static var HEIGHT(get, never):NFloat;
 
-	static function get_HEIGHT():NFloat
-		return FlxG.height;
+	static function get_HEIGHT():NFloat return FlxG.height;
 
 	public static var MOUSE(get, never):FlxMouse;
 
-	static function get_MOUSE():FlxMouse
-		return FlxG.mouse;
+	static function get_MOUSE():FlxMouse return FlxG.mouse;
 
 	public static var MOUSE_ENABLED(get, set):NBool;
 
-	static function get_MOUSE_ENABLED():NBool
-		return MOUSE.enabled;
+	static function get_MOUSE_ENABLED():NBool return MOUSE.enabled;
 
-	static function set_MOUSE_ENABLED(enabled:NBool):NBool
-		return MOUSE.enabled = MOUSE.visible = enabled;
+	static function set_MOUSE_ENABLED(enabled:NBool):NBool return MOUSE.enabled = MOUSE.visible = enabled;
 
 	public static var GIT_COMMIT(get, never):String;
 
@@ -51,18 +44,16 @@ class Game
 
 	public static function dimensionMultiplication(dimension:GameDimension, multiplication:NFloat = 1):NFloat
 	{
-		if (dimensionMultiplicationCache == null)
-			dimensionMultiplicationCache = [];
+		if (dimensionMultiplicationCache == null) dimensionMultiplicationCache = [];
 
-		for (entry in dimensionMultiplicationCache)
-			if (entry.dimension == dimension && entry.multiplication == multiplication)
-				return entry.value;
+		for (entry in dimensionMultiplicationCache) if (entry.dimension == dimension && entry.multiplication == multiplication) return entry.value;
 
-		var entry:GameDimensionMultCacheEntry = {
-			dimension: dimension,
-			value: null,
-			multiplication: multiplication
-		};
+		var entry:GameDimensionMultCacheEntry =
+			{
+				dimension: dimension,
+				value: null,
+				multiplication: multiplication
+			};
 
 		switch (dimension)
 		{

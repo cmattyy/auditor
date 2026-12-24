@@ -8,8 +8,7 @@ class IMenuStateHandler
 
 	public var controls(get, never):Controls;
 
-	function get_controls():Controls
-		return Controls.instance;
+	function get_controls():Controls return Controls.instance;
 
 	public function new(menu:IMenuState)
 	{
@@ -18,8 +17,7 @@ class IMenuStateHandler
 
 	public function setup(sub:NBool = false)
 	{
-		if (menu == null)
-			return;
+		if (menu == null) return;
 
 		menu.params ??= {orientation: null};
 
@@ -49,56 +47,48 @@ class IMenuStateHandler
 		menu.params.sounds.confirmSoundEnabled ??= true;
 		menu.params.sounds.selectSoundEnabled ??= true;
 
-		if (menu.params.sounds.confirmSoundEnabled)
-			menu.params.sounds.confirmSoundData ??= {
+		if (menu.params.sounds.confirmSoundEnabled) menu.params.sounds.confirmSoundData ??=
+			{
 				filename: 'UI_confirm'.uiSoundPath().audioExt(),
 			};
 
-		if (menu.params.sounds.selectSoundEnabled)
-			menu.params.sounds.selectSoundData ??= {
+		if (menu.params.sounds.selectSoundEnabled) menu.params.sounds.selectSoundData ??=
+			{
 				filename: 'UI_select'.uiSoundPath().audioExt(),
 			};
 
 		if (menu.params?.menuCam?.enabled)
 		{
-			if (menu.menuCam == null)
-				FlxG.cameras.add(menu.menuCam = new FlxCamera(), false);
-			if (menu.menuCamFollow == null)
-				menu.menuCamFollow = new FlxObject();
+			if (menu.menuCam == null) FlxG.cameras.add(menu.menuCam = new FlxCamera(), false);
+			if (menu.menuCamFollow == null) menu.menuCamFollow = new FlxObject();
 
 			menu.menuCam.follow(menu.menuCamFollow, LOCKON, 0.1);
 			menu.menuCam.bgColor.alpha = 0;
 
 			final dimensions = Game.dimensionMultiplications(0.5);
-			if (menu.params?.orientation == VERTICAL)
-				menu.menuCamFollow.x = dimensions[0];
-			if (menu.params?.orientation == HORIZONTAL)
-				menu.menuCamFollow.y = dimensions[1];
+			if (menu.params?.orientation == VERTICAL) menu.menuCamFollow.x = dimensions[0];
+			if (menu.params?.orientation == HORIZONTAL) menu.menuCamFollow.y = dimensions[1];
 		}
 
-		if (menu.optionsTextGroup == null || !menu.optionsTextGroup?.exists)
-			menu.optionsTextGroup = new FlxTypedSpriteGroup<MenuText>();
+		if (menu.optionsTextGroup == null || !menu.optionsTextGroup?.exists) menu.optionsTextGroup = new FlxTypedSpriteGroup<MenuText>();
 
 		menu.refreshOptions();
 
 		menu.updateUI();
 
-		if (menu.menuCam != null && menu.params?.menuCam?.enabled)
-			menu.menuCam.snapToTarget();
+		if (menu.menuCam != null && menu.params?.menuCam?.enabled) menu.menuCam.snapToTarget();
 	}
 
 	public function refreshOptions()
 	{
-		if (menu == null)
-			return;
+		if (menu == null) return;
 
-		if (menu.optionsTextGroup != null)
-			for (text in menu.optionsTextGroup)
-			{
-				menu.optionsTextGroup.remove(text);
-				text.destroy();
-				text = null;
-			}
+		if (menu.optionsTextGroup != null) for (text in menu.optionsTextGroup)
+		{
+			menu.optionsTextGroup.remove(text);
+			text.destroy();
+			text = null;
+		}
 
 		menu.optionsTextGroup.clear();
 
@@ -140,66 +130,53 @@ class IMenuStateHandler
 
 			menu.updateUI();
 
-			if (menu.params?.orientation == HORIZONTAL)
-				menu.selectionPiece.snapTo(X);
+			if (menu.params?.orientation == HORIZONTAL) menu.selectionPiece.snapTo(X);
 
-			if (menu.params?.orientation == VERTICAL)
-				menu.selectionPiece.snapTo(Y);
+			if (menu.params?.orientation == VERTICAL) menu.selectionPiece.snapTo(Y);
 		}
 		else
 		{
 			if (menu.selectionPiece != null && menu.selectionPiece?.exists)
 			{
-				if (menu.params?.orientation == HORIZONTAL)
-					menu.selectionPiece.xOffset = -menu.selectionPiece.width * 2;
+				if (menu.params?.orientation == HORIZONTAL) menu.selectionPiece.xOffset = -menu.selectionPiece.width * 2;
 
-				if (menu.params?.orientation == VERTICAL)
-					menu.selectionPiece.yOffset = -menu.selectionPiece.height * 2;
+				if (menu.params?.orientation == VERTICAL) menu.selectionPiece.yOffset = -menu.selectionPiece.height * 2;
 			}
 		}
 	}
 
 	public function changeSelection(amount:NInt)
 	{
-		if (menu == null)
-			return;
+		if (menu == null) return;
 
 		menu.selection += amount;
 
 		final max = (menu.optionsTextGroup?.members?.length ?? 1) - 1;
 
-		if (menu.selection < 0)
-			menu.selection = max;
-		if (menu.selection > max)
-			menu.selection = 0;
+		if (menu.selection < 0) menu.selection = max;
+		if (menu.selection > max) menu.selection = 0;
 
 		menu.updateUI();
 
-		if (menu.params?.sounds?.enabled && menu.params?.sounds?.selectSoundEnabled)
-			SoundManager.playSound(menu.params?.sounds?.selectSoundData);
+		if (menu.params?.sounds?.enabled && menu.params?.sounds?.selectSoundEnabled) SoundManager.playSound(menu.params?.sounds?.selectSoundData);
 	}
 
 	public function updateUI()
 	{
-		if (menu == null)
-			return;
+		if (menu == null) return;
 
 		if (menu.optionsTextGroup != null)
 		{
-			for (optionText in menu.optionsTextGroup)
-				if (optionText != null)
-					optionText.updateText(); // camera updated in here
+			for (optionText in menu.optionsTextGroup) if (optionText != null) optionText.updateText(); // camera updated in here
 
-			if (menu.params?.menuCam?.enabled && menu.menuCam != null)
-				menu.optionsTextGroup.cameras = [menu.menuCam];
+			if (menu.params?.menuCam?.enabled && menu.menuCam != null) menu.optionsTextGroup.cameras = [menu.menuCam];
 		}
 
 		if (menu.selectionPiece != null)
 		{
 			menu.selectionPiece.updatePiece();
 
-			if (menu.params?.menuCam?.enabled && menu.menuCam != null)
-				menu.selectionPiece.cameras = [menu.menuCam];
+			if (menu.params?.menuCam?.enabled && menu.menuCam != null) menu.selectionPiece.cameras = [menu.menuCam];
 		}
 	}
 
@@ -207,37 +184,31 @@ class IMenuStateHandler
 	{
 		if (menu.params?.orientation == VERTICAL)
 		{
-			if (controls.justReleased.UP)
-				menu.changeSelection(-1);
+			if (controls.justReleased.UP) menu.changeSelection(-1);
 
-			if (controls.justReleased.DOWN)
-				menu.changeSelection(1);
+			if (controls.justReleased.DOWN) menu.changeSelection(1);
 		}
 
 		if (menu.params?.orientation == HORIZONTAL)
 		{
-			if (controls.justReleased.LEFT)
-				menu.changeSelection(-1);
+			if (controls.justReleased.LEFT) menu.changeSelection(-1);
 
-			if (controls.justReleased.RIGHT)
-				menu.changeSelection(1);
+			if (controls.justReleased.RIGHT) menu.changeSelection(1);
 		}
 
 		if (controls.justReleased.ACCEPT)
 		{
-			if (menu.params?.sounds?.enabled && menu.params?.sounds?.confirmSoundEnabled)
-				SoundManager.playPersistingSound(menu.params?.sounds?.confirmSoundData);
+			if (menu.params?.sounds?.enabled
+				&& menu.params?.sounds?.confirmSoundEnabled) SoundManager.playPersistingSound(menu.params?.sounds?.confirmSoundData);
 
 			menu.acceptSelection();
 		}
 
-		if (controls.justReleased.LEAVE)
-			menu.leave();
+		if (controls.justReleased.LEAVE) menu.leave();
 	}
 
 	public function destroy()
 	{
-		if (menu.menuCam != null && menu.menuCam.exists && FlxG.cameras.list.indexOf(menu.menuCam) > -1)
-			FlxG.cameras.remove(menu.menuCam);
+		if (menu.menuCam != null && menu.menuCam.exists && FlxG.cameras.list.indexOf(menu.menuCam) > -1) FlxG.cameras.remove(menu.menuCam);
 	}
 }

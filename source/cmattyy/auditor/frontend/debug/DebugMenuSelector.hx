@@ -16,19 +16,21 @@ class DebugMenuSelector extends MenuState
 		switch (options[selection])
 		{
 			case DebugMenuMenuOptions.SEQVIEWER:
-				TransitionState.switchState({
-					nextState: new SequenceViewerState(),
-					clearCache: false,
-				});
+				TransitionState.switchState(
+					{
+						nextState: new SequenceViewerState(),
+						clearCache: false,
+					});
 		}
 	}
 
 	override function leave()
 	{
 		super.leave();
-		TransitionState.switchState({
-			nextState: new MainMenuState(),
-			clearCache: false,
-		});
+		TransitionState.switchState(
+			{
+				nextState: new MainMenuState(),
+				clearCache: false,
+			});
 	}
 }

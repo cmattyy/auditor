@@ -18,8 +18,7 @@ class LimeAsyncHandler
 
 	static function initThreadPool()
 	{
-		if (localThreadPool != null)
-			return;
+		if (localThreadPool != null) return;
 
 		localThreadPool = new ThreadPool(0, 2);
 
@@ -35,11 +34,12 @@ class LimeAsyncHandler
 
 		var promise = new Promise<NBool>();
 
-		localThreadPool.queue({
-			task: 'runProcess',
-			promise: promise,
-			process: process,
-		});
+		localThreadPool.queue(
+			{
+				task: 'runProcess',
+				promise: promise,
+				process: process,
+			});
 
 		return promise.future;
 	}
@@ -82,16 +82,18 @@ class LimeAsyncHandler
 					}
 				}
 
-				localThreadPool.sendProgress({
-					bytesLoaded: 100,
-					bytesTotal: 100,
-					promise: promise
-				});
+				localThreadPool.sendProgress(
+					{
+						bytesLoaded: 100,
+						bytesTotal: 100,
+						promise: promise
+					});
 
-				localThreadPool.sendComplete({
-					result: true,
-					promise: promise
-				});
+				localThreadPool.sendComplete(
+					{
+						result: true,
+						promise: promise
+					});
 
 				promise.complete(true);
 
@@ -106,8 +108,7 @@ class LimeAsyncHandler
 		var bytesLoaded = state.bytesLoaded;
 		var bytesTotal = state.bytesTotal;
 
-		if (promise.isComplete || promise.isError)
-			return;
+		if (promise.isComplete || promise.isError) return;
 
 		promise.progress(bytesLoaded, bytesTotal);
 	}
@@ -125,8 +126,7 @@ class LimeAsyncHandler
 		var promise = state.promise;
 		var result = state.result;
 
-		if (promise.isError || result == null)
-			return;
+		if (promise.isError || result == null) return;
 
 		promise.complete(result);
 	}

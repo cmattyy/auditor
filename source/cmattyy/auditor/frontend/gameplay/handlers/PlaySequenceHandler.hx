@@ -14,12 +14,10 @@ class PlaySequenceHandler implements IPlayHandler
 
 	public function setSequence(newSequence:String, ?fullyInit:NBool = true)
 	{
-		if (newSequence != sequenceID)
-			sequence = PlaySequenceManager.getSequence(newSequence);
+		if (newSequence != sequenceID) sequence = PlaySequenceManager.getSequence(newSequence);
 		sequenceID = newSequence;
 
-		if (sequence?.statement != null)
-			Save.instance.data.sequencePath = newSequence;
+		if (sequence?.statement != null) Save.instance.data.sequencePath = newSequence;
 
 		if (!fullyInit)
 		{
@@ -32,8 +30,7 @@ class PlaySequenceHandler implements IPlayHandler
 
 		play.selection = 0;
 		play.options = [];
-		for (entry in sequence?.options ?? [])
-			play.options.push(entry.option);
+		for (entry in sequence?.options ?? []) play.options.push(entry.option);
 
 		@:privateAccess {
 			play.handler.setup();
@@ -44,20 +41,16 @@ class PlaySequenceHandler implements IPlayHandler
 		ScriptBox.instance.call('onSequenceSet', [new PlaySetSequenceScriptEvent(sequenceID, sequence)]);
 	}
 
-	public function refreshSequence()
-		setSequence(sequenceID);
+	public function refreshSequence() setSequence(sequenceID);
 
 	public function accept(selection:String)
 	{
-		for (entry in sequence?.options ?? [])
-			if (play.options[play.selection] == entry.option)
-			{
-				if (entry.event != null)
-					play.parseEntryEvent(entry.event);
+		for (entry in sequence?.options ?? []) if (play.options[play.selection] == entry.option)
+		{
+			if (entry.event != null) play.parseEntryEvent(entry.event);
 
-				if (entry.target != null)
-					setSequence(entry.target, true);
-			}
+			if (entry.target != null) setSequence(entry.target, true);
+		}
 	}
 
 	public function parseSequenceTags(tags:NArray<PlaySequenceTagData>)

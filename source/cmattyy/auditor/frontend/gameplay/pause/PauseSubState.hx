@@ -9,18 +9,22 @@ class PauseSubState extends MenuSubState
 {
 	override public function new()
 	{
-		super({
-			orientation: HORIZONTAL,
-			menuCam: {enabled: true},
-			sounds: {
-				selectSoundData: {
-					filename: 'gameplay/UI_select'.uiSoundPath().audioExt()
-				},
-				confirmSoundData: {
-					filename: 'gameplay/UI_confirm'.uiSoundPath().audioExt()
-				}
-			},
-		});
+		super(
+			{
+				orientation: HORIZONTAL,
+				menuCam: {enabled: true},
+				sounds:
+					{
+						selectSoundData:
+							{
+								filename: 'gameplay/UI_select'.uiSoundPath().audioExt()
+							},
+						confirmSoundData:
+							{
+								filename: 'gameplay/UI_confirm'.uiSoundPath().audioExt()
+							}
+					},
+			});
 
 		options = [
 			PauseMenuOptions.RESUME,
@@ -57,27 +61,31 @@ class PauseSubState extends MenuSubState
 				close();
 			case PauseMenuOptions.RESTART:
 				Save.instance.data.sequencePath = Save.instance.data.startingSequencePath;
-				TransitionState.switchState({
-					nextState: new PlayState(),
-					clearCache: false,
-				});
+				TransitionState.switchState(
+					{
+						nextState: new PlayState(),
+						clearCache: false,
+					});
 
 			case MainMenuOptions.ACHIEVEMENTS:
-				TransitionState.switchState({
-					nextState: new AchievementsState(true),
-					clearCache: false,
-				});
+				TransitionState.switchState(
+					{
+						nextState: new AchievementsState(true),
+						clearCache: false,
+					});
 
 			case MainMenuOptions.OPTIONS:
-				TransitionState.switchState({
-					nextState: new OptionsState(true),
-					clearCache: false,
-				});
+				TransitionState.switchState(
+					{
+						nextState: new OptionsState(true),
+						clearCache: false,
+					});
 
 			case PauseMenuOptions.LEAVE:
-				TransitionState.switchState({
-					nextState: new MainMenuState(),
-				});
+				TransitionState.switchState(
+					{
+						nextState: new MainMenuState(),
+					});
 		}
 	}
 }

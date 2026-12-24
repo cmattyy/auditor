@@ -9,28 +9,35 @@ class SequenceViewerState extends MenuState
 
 	override public function new()
 	{
-		super({
-			orientation: HORIZONTAL,
-			menuCam: {
-				enabled: true
-			},
-			optionText: {
-				yOffset: Game.dimensionMultiplication(Height, 0.7),
-				size: 16,
-			},
-			selectionPiece: {
-				height: 24,
-				yOffset: 12,
-			},
-			sounds: {
-				selectSoundData: {
-					filename: 'UI_select'.uiGameplaySoundPath().audioExt(),
-				},
-				confirmSoundData: {
-					filename: 'UI_confirm'.uiGameplaySoundPath().audioExt(),
-				}
-			},
-		});
+		super(
+			{
+				orientation: HORIZONTAL,
+				menuCam:
+					{
+						enabled: true
+					},
+				optionText:
+					{
+						yOffset: Game.dimensionMultiplication(Height, 0.7),
+						size: 16,
+					},
+				selectionPiece:
+					{
+						height: 24,
+						yOffset: 12,
+					},
+				sounds:
+					{
+						selectSoundData:
+							{
+								filename: 'UI_select'.uiGameplaySoundPath().audioExt(),
+							},
+						confirmSoundData:
+							{
+								filename: 'UI_confirm'.uiGameplaySoundPath().audioExt(),
+							}
+					},
+			});
 
 		options = PlaySequenceManager.getAllSequences();
 	}
@@ -43,8 +50,7 @@ class SequenceViewerState extends MenuState
 
 			case DATA:
 				return [
-					for (sequence in PlaySequenceManager.getAllSequences())
-						sequence.gameplaySequencesPath().jsonExt()
+					for (sequence in PlaySequenceManager.getAllSequences()) sequence.gameplaySequencesPath().jsonExt()
 				];
 
 			case IMAGE:
@@ -85,9 +91,10 @@ class SequenceViewerState extends MenuState
 	override function leave()
 	{
 		super.leave();
-		TransitionState.switchState({
-			nextState: new DebugMenuSelector(),
-			clearCache: false,
-		});
+		TransitionState.switchState(
+			{
+				nextState: new DebugMenuSelector(),
+				clearCache: false,
+			});
 	}
 }

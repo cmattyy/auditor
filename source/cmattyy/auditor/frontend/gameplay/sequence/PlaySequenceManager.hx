@@ -4,10 +4,12 @@ class PlaySequenceManager
 {
 	public static function getSequence(id:String):PlaySequenceData
 	{
-		final dummy:PlaySequenceData = {
-			statement: null,
-			options: [{option: 'Okay.', event: {event: 'error'}}],
-		};
+		final dummy:PlaySequenceData =
+			{
+				statement: null,
+				options: [
+					{option: 'Okay.', event: {event: 'error'}}],
+			};
 
 		var report = (err:String) ->
 		{
@@ -19,13 +21,11 @@ class PlaySequenceManager
 			return dummy;
 		}
 
-		if (id == null)
-			return report('Null id');
+		if (id == null) return report('Null id');
 
 		final path = id.gameplaySequencesPath().jsonExt();
 
-		if (!path.exists())
-			return report('Missing sequence file : $path');
+		if (!path.exists()) return report('Missing sequence file : $path');
 
 		try
 		{

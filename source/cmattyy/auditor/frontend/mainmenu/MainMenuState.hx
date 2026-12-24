@@ -16,8 +16,7 @@ class MainMenuState extends MenuState
 			MainMenuOptions.QUIT,
 		];
 
-		if (Save.instance.data?.sequencePath != null)
-			options.insert(1, MainMenuOptions.CONTINUE);
+		if (Save.instance.data?.sequencePath != null) options.insert(1, MainMenuOptions.CONTINUE);
 
 		super({optionText: {yOffset: Game.dimensionMultiplication(Height, ((options.length > 5) ? 0.35 : 0.457))}});
 
@@ -45,17 +44,19 @@ class MainMenuState extends MenuState
 		add(titleText);
 		titleText.setPosition(titleText.size * 0.5, titleText.size);
 
-		add(new Sprite().applyParams({
-			graphic: 'icon'.uiMainmenuPath().pngExt(),
-			position: [titleText.x + (titleText.width * 0.666), titleText.y + (titleText.height * 0.25)],
-		}));
+		add(new Sprite().applyParams(
+			{
+				graphic: 'icon'.uiMainmenuPath().pngExt(),
+				position: [titleText.x + (titleText.width * 0.666), titleText.y + (titleText.height * 0.25)],
+			}));
 
-		add(exaudi = new Sprite().applyParams({
-			graphic: 'exaudi'.uiMainmenuPath().pngExt(),
-			center: [false, true],
-			rescale: true,
-			newWidth: 180
-		}));
+		add(exaudi = new Sprite().applyParams(
+			{
+				graphic: 'exaudi'.uiMainmenuPath().pngExt(),
+				center: [false, true],
+				rescale: true,
+				newWidth: 180
+			}));
 		exaudi.x = FlxG.width - (exaudi.width * 0.8);
 
 		var labelText = new FlxText(0, 0, 0, 'PROTOTYPE', 16);
@@ -84,33 +85,38 @@ class MainMenuState extends MenuState
 		{
 			case MainMenuOptions.NEW:
 				Save.instance.data.sequencePath = Save.instance.data.startingSequencePath = null;
-				TransitionState.switchState({
-					nextState: new PlayState(),
-				});
+				TransitionState.switchState(
+					{
+						nextState: new PlayState(),
+					});
 
 			case MainMenuOptions.CONTINUE:
 				Save.instance.data.startingSequencePath = Save.instance.data.sequencePath;
-				TransitionState.switchState({
-					nextState: new PlayState(),
-				});
+				TransitionState.switchState(
+					{
+						nextState: new PlayState(),
+					});
 
 			case MainMenuOptions.ACHIEVEMENTS:
-				TransitionState.switchState({
-					nextState: new AchievementsState(false),
-					clearCache: false,
-				});
+				TransitionState.switchState(
+					{
+						nextState: new AchievementsState(false),
+						clearCache: false,
+					});
 
 			case MainMenuOptions.CREDITS:
-				TransitionState.switchState({
-					nextState: new CreditsState(),
-					clearCache: false,
-				});
+				TransitionState.switchState(
+					{
+						nextState: new CreditsState(),
+						clearCache: false,
+					});
 
 			case MainMenuOptions.OPTIONS:
-				TransitionState.switchState({
-					nextState: new OptionsState(false),
-					clearCache: false,
-				});
+				TransitionState.switchState(
+					{
+						nextState: new OptionsState(false),
+						clearCache: false,
+					});
 
 			case MainMenuOptions.QUIT:
 				Game.close();
@@ -123,8 +129,8 @@ class MainMenuState extends MenuState
 
 		exaudi.alpha = Math.sin(Game.TIME) * 0.025;
 
-		if (controls.justReleased.DEBUG_MENU)
-			TransitionState.switchState({
+		if (controls.justReleased.DEBUG_MENU) TransitionState.switchState(
+			{
 				nextState: new DebugMenuSelector(),
 				clearCache: false
 			});
