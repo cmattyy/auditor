@@ -2,6 +2,6 @@
 "Charles right?"
 "Glad to talk to you again!"
 
-> "Glad to talk to you!" (day0/layer1_answer/call/glad)
-> "Is this a good call or a bad call?" (day0/layer1_answer/call/good_or_bad)
-> Hang up (day0/layer1_answer/call/hangup)
+> "Glad to talk to you!" (day0/layer_1/call/glad)
+> "Is this a good call or a bad call?" (day0/layer_1/call/good_or_bad)
+> Hang up (day0/layer_1/call/hangup)

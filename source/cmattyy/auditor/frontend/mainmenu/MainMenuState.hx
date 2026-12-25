@@ -18,7 +18,13 @@ class MainMenuState extends MenuState
 
 		if (Save.instance.data?.sequencePath != null) options.insert(1, MainMenuOptions.CONTINUE);
 
-		super({optionText: {yOffset: Game.dimensionMultiplication(Height, ((options.length > 5) ? 0.35 : 0.457))}});
+		super(
+			{
+				optionText:
+					{
+						yOffset: Game.dimensionMultiplication(Height, ((options.length > 5) ? 0.35 : 0.457))
+					},
+			});
 
 		this.options = options;
 	}

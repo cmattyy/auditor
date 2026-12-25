@@ -3,11 +3,11 @@
 	"options": [
 		{
 			"option": "\"Glad to talk to you!\"",
-			"target": "day0/layer1_answer/call/glad"
+			"target": "day0/layer_1/call/glad"
 		},
 		{
 			"option": "Hang up",
-			"target": "day0/layer1_answer/call/hangup"
+			"target": "day0/layer_1/call/hangup"
 		}
 	]
 }

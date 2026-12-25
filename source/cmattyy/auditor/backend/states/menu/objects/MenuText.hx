@@ -42,12 +42,13 @@ class MenuText extends FlxText
 			if (lastMember != null) x += lastMember.x + lastMember.width + (lastMember.width * 0.25);
 		}
 
+		if (menu.params?.optionText?.selectionDependentAlpha) alpha = 1 - Math.abs((menu?.selection - ID) / menu?.options?.length);
+
 		if (!selected()) return;
 
 		if (menu.menuCamFollow != null && menu.params?.menuCam?.enabled)
 		{
 			if (menu.params?.orientation == VERTICAL) menu.menuCamFollow.y = y - size;
-
 			if (menu.params?.orientation == HORIZONTAL) menu.menuCamFollow.x = x - size;
 		}
 	}

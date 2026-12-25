@@ -20,6 +20,7 @@ class PlayState extends MenuState
 				optionText:
 					{
 						yOffset: Game.dimensionMultiplication(Height, 0.7),
+						selectionDependentAlpha: true
 					},
 				sounds:
 					{
@@ -32,10 +33,6 @@ class PlayState extends MenuState
 								filename: 'UI_confirm'.uiGameplaySoundPath().audioExt()
 							}
 					},
-				menuCam:
-					{
-						enabled: true,
-					}
 			});
 
 		sequenceHandler = new PlaySequenceHandler(this);

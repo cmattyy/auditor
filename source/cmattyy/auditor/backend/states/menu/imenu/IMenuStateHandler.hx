@@ -30,6 +30,7 @@ class IMenuStateHandler
 		menu.params.optionText.size ??= 24;
 		menu.params.optionText.xOffset ??= 32;
 		menu.params.optionText.yOffset ??= Game.dimensionMultiplication(Height, 0.5);
+		menu.params.optionText.selectionDependentAlpha ??= false;
 
 		menu.params.selection ??= {};
 		menu.params.selection.shift ??= {};
@@ -71,8 +72,7 @@ class IMenuStateHandler
 			menu.menuCam.bgColor.alpha = 0;
 
 			final dimensions = Game.dimensionMultiplications(0.5);
-			if (menu.params?.orientation == VERTICAL) menu.menuCamFollow.x = dimensions[0];
-			if (menu.params?.orientation == HORIZONTAL) menu.menuCamFollow.y = dimensions[1];
+			menu.menuCamFollow.setPosition(dimensions[0], dimensions[1]);
 		}
 
 		if (menu.optionsTextGroup == null || !menu.optionsTextGroup?.exists) menu.optionsTextGroup = new FlxTypedSpriteGroup<MenuText>();

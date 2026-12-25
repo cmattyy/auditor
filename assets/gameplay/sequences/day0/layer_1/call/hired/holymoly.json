@@ -3,7 +3,7 @@
 	"options": [
 		{
 			"option": "\"You have no idea!\"",
-			"target": "day0/layer1_answer/call/hired/holymoly/no_idea"
+			"target": "day0/layer_1/call/hired/holymoly/no_idea"
 		}
 	]
 }

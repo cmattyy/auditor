@@ -3,7 +3,7 @@
 	"options": [
 		{
 			"option": "\"Sorry! Just really excited!\"",
-			"target": "day0/layer1_answer/call/hired/squeal/excited"
+			"target": "day0/layer_1/call/hired/squeal/excited"
 		}
 	]
 }

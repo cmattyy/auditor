@@ -25,6 +25,9 @@ class Auditor extends FlxGame
 	override function create(_:Event)
 	{
 		super.create(_);
+
+		postCreateInit();
+
 		createTouchState();
 
 		FlxG.sound.applySoundCurve = (volume) ->
@@ -49,6 +52,11 @@ class Auditor extends FlxGame
 
 		ScriptBox.instance = new ScriptBox();
 		ScriptBox.instance.addSignals();
+	}
+
+	function postCreateInit()
+	{
+		FlxG.console.registerClass(Game);
 	}
 
 	var inTouch:NBool = #if web true #else false #end;

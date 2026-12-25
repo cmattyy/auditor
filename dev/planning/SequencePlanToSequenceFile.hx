@@ -104,7 +104,11 @@ class SequencePlanToSequenceFile
 				read.remove(line);
 			}
 
-			if (sequence.statement.trim().length < 1 || sequence.options.length < 1) continue;
+			if (sequence.statement.trim().length < 1 || sequence.options.length < 1)
+			{
+				Sys.println('$file has a blank statement or no options');
+				continue;
+			}
 
 			var writer = new JsonWriter<SequenceFile>(true);
 

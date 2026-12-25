@@ -3,11 +3,11 @@
 	"options": [
 		{
 			"option": "\"Apologies...\"",
-			"target": "day0/layer1_answer/call/sorry"
+			"target": "day0/layer_3/call/sorry"
 		},
 		{
 			"option": "\"...\"",
-			"target": "day0/layer1_answer/call/silent"
+			"target": "day0/layer_3/call/silent"
 		}
 	]
 }

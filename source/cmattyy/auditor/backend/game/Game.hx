@@ -46,7 +46,14 @@ class Game
 	{
 		if (dimensionMultiplicationCache == null) dimensionMultiplicationCache = [];
 
-		for (entry in dimensionMultiplicationCache) if (entry.dimension == dimension && entry.multiplication == multiplication) return entry.value;
+		var negative = 1;
+		if (multiplication < 0)
+		{
+			multiplication = Math.abs(multiplication);
+			negative = -1;
+		}
+
+		for (entry in dimensionMultiplicationCache) if (entry.dimension == dimension && entry.multiplication == multiplication) return entry.value * negative;
 
 		var entry:GameDimensionMultCacheEntry =
 			{
@@ -60,12 +67,12 @@ class Game
 			case Width:
 				entry.value = WIDTH * multiplication;
 				dimensionMultiplicationCache.push(entry);
-				return entry.value;
+				return entry.value * negative;
 
 			case Height:
 				entry.value = HEIGHT * multiplication;
 				dimensionMultiplicationCache.push(entry);
-				return entry.value;
+				return entry.value * negative;
 		}
 
 		return null;

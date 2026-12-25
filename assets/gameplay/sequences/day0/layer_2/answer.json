@@ -1,4 +1,13 @@
 {
-	"options": [],
-	"statement": "\"Hello there Charles!\"\r\n>\r\n>"
+	"statement": "\"Hello there Charles!\"\r",
+	"options": [
+		{
+			"option": "a",
+			"target": "day0/layer_2/call/a"
+		},
+		{
+			"option": "c",
+			"target": "day0/layer_2/call/"
+		}
+	]
 }

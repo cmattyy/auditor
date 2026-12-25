@@ -3,11 +3,11 @@
 	"options": [
 		{
 			"option": "\"Holy shit!\"",
-			"target": "day0/layer1_answer/call/hired/holymoly"
+			"target": "day0/layer_1/call/hired/holymoly"
 		},
 		{
 			"option": "Squeal",
-			"target": "day0/layer1_answer/call/hired/squea"
+			"target": "day0/layer_1/call/hired/squea"
 		}
 	]
 }
