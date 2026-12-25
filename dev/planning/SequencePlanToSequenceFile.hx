@@ -88,9 +88,6 @@ class SequencePlanToSequenceFile
 					}
 				}
 				
-				trace(file);
-				trace(msg, target);
-
 				var option:SequenceOption = new SequenceOption(msg, null, null);
 
 				// target = target.trim();
