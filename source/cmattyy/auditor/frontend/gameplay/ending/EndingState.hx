@@ -28,6 +28,8 @@ class EndingState extends MenuState
 	{
 		super.create();
 
+		WindowTools.setTitleSuffix('Ending : $ending');
+
 		var endingText = new FlxText(16, 16, Game.WIDTH - 32, 'Lorem', 32);
 		add(endingText);
 

@@ -57,4 +57,21 @@ class GitMacro
 		return macro '';
 		#end
 	}
+
+	public static macro function getHasLocalChanges()
+	{
+		if (Context.defined('display')) return macro '';
+
+		#if sys
+		var process = new Process('git diff --quiet');
+
+		final hasLocalChanges = process.exitCode(true) == 1;
+
+		process.close();
+
+		return macro $v{hasLocalChanges};
+		#else
+		return macro '';
+		#end
+	}
 }

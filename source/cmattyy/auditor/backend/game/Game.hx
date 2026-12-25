@@ -12,6 +12,10 @@ class Game
 
 	static function get_TIME():NFloat return Auditor.TIME;
 
+	public static var MAIN_THREAD(get, never):FunctionQueuer;
+
+	static function get_MAIN_THREAD():FunctionQueuer return Auditor.mainThread;
+
 	public static var WIDTH(get, never):NFloat;
 
 	static function get_WIDTH():NFloat return FlxG.width;
@@ -30,6 +34,10 @@ class Game
 
 	static function set_MOUSE_ENABLED(enabled:NBool):NBool return MOUSE.enabled = MOUSE.visible = enabled;
 
+	public static var GIT_STRING(get, never):String;
+
+	static function get_GIT_STRING():String return #if GIT_INFO '${Game.GIT_BRANCH} : ${Game.GIT_COMMIT}'; #else ''; #end
+
 	public static var GIT_COMMIT(get, never):String;
 
 	static function get_GIT_COMMIT():String #if GIT_INFO return GitMacro.getCommit(); #else return ''; #end
@@ -37,6 +45,10 @@ class Game
 	public static var GIT_BRANCH(get, never):String;
 
 	static function get_GIT_BRANCH():String #if GIT_INFO return GitMacro.getBranch(); #else return ''; #end
+
+	public static var GIT_HAS_LOCAL_CHANGES(get, never):Bool;
+
+	static function get_GIT_HAS_LOCAL_CHANGES():NBool #if GIT_INFO return GitMacro.getHasLocalChanges(); #else return false; #end
 
 	public static var STARTING_SEQUENCE:String = null;
 

@@ -56,9 +56,7 @@ class PlayState extends MenuState
 		switch (type)
 		{
 			case AUDIO:
-				if (sequenceHandler == null || soundscapeHandler == null) return [];
-
-				return soundscapeHandler.audioToCache;
+				if (soundscapeHandler != null) return soundscapeHandler.audioToCache;
 
 			case DATA:
 

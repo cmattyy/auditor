@@ -1,4 +1,4 @@
-package cmattyy.auditor.backend;
+package cmattyy.auditor.backend.thread;
 
 import lime.app.Future;
 import lime.app.Promise;

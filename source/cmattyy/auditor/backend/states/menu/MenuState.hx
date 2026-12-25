@@ -16,6 +16,8 @@ class MenuState extends QueryAssetsState implements IMenuState
 	public var menuCam:FlxCamera;
 	public var menuCamFollow:FlxObject;
 
+	var handler:IMenuStateHandler;
+
 	override public function new(?params:MenuParams)
 	{
 		super();
@@ -24,8 +26,6 @@ class MenuState extends QueryAssetsState implements IMenuState
 
 		this.handler = new IMenuStateHandler(this);
 	}
-
-	var handler:IMenuStateHandler;
 
 	override public function create()
 	{

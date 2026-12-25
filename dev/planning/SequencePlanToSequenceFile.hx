@@ -56,14 +56,15 @@ class SequencePlanToSequenceFile
 
 			var statement:String = '';
 
+			var done = false;
+
 			for (i => line in read)
 			{
-				if (line.startsWith('> ')) continue;
+				if (line.startsWith('> ')) done = true;
+				if (done) continue;
 
 				if (i != 0) statement += '\n';
 				statement += '$line';
-
-				read.remove(line);
 			}
 
 			sequence.statement = statement;

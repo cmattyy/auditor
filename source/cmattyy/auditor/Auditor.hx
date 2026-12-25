@@ -15,8 +15,12 @@ class Auditor extends FlxGame
 
 	public static var TIME(default, null):NFloat = 0.0;
 
+	public static var mainThread:FunctionQueuer;
+
 	public function new()
 	{
+		mainThread = new FunctionQueuer();
+		
 		super(0, 0, null, 60, 60, true, false);
 
 		init();
@@ -45,6 +49,8 @@ class Auditor extends FlxGame
 
 	function init()
 	{
+		WindowTools.resetTitle();
+
 		Log.trace = LogTools.log;
 
 		Controls.instance = new Controls('Primary');
@@ -77,6 +83,8 @@ class Auditor extends FlxGame
 	override function update()
 	{
 		super.update();
+
+		mainThread.update(FlxG.elapsed);
 
 		TIME += FlxG.elapsed;
 

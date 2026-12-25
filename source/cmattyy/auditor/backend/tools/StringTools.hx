@@ -7,7 +7,14 @@ class StringTools
 		if (str == null) return [];
 
 		return [
-			for (line in str?.split('\n') ?? []) if (line != null && line.trim() != null && line.trim().length > 0) line else if (includeEmptySpace) line
+			for (line in str?.split('\n') ?? [])
+			{
+				if (line.validTrim()) line; else if (includeEmptySpace) line;
+			}
 		];
 	}
+
+	public static function valid(str:String):Bool return str != null && str.length > 0;
+
+	public static function validTrim(str:String):Bool return str != null && str.length > 0 && str.trim().length > 0;
 }

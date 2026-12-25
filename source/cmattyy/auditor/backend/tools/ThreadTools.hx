@@ -10,7 +10,10 @@ class ThreadTools
 			try process();
 		});
 		#elseif web
-		LimeAsyncHandler.runProcess(process);
+		LimeAsyncHandler.runProcess(() ->
+		{
+			try process();
+		});
 		#else
 		try process();
 		#end

@@ -11,4 +11,6 @@ typedef TransitionData =
 
 	var ?queryAssets:NABFunc<TransitionAssetType, NStringArray>;
 	var ?clearCache:NBool;
+
+	var ?resetTitle:NBool;
 }

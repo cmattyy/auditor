@@ -16,7 +16,7 @@ class MainMenuState extends MenuState
 			MainMenuOptions.QUIT,
 		];
 
-		if (Save.instance.data?.sequencePath != null) options.insert(1, MainMenuOptions.CONTINUE);
+		if (Save.instance.data?.sequencePath?.valid()) options.insert(1, MainMenuOptions.CONTINUE);
 
 		super(
 			{
@@ -73,7 +73,7 @@ class MainMenuState extends MenuState
 		add(versionText);
 		versionText.alpha = 0.25;
 		#if GIT_INFO
-		versionText.text += ' (${Game.GIT_BRANCH} : ${Game.GIT_COMMIT})';
+		versionText.text += ' (${Game.GIT_STRING})';
 		#end
 
 		var creditText = new FlxText(0, 0, 0, 'Made by CMattyy');

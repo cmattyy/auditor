@@ -37,6 +37,9 @@ class PauseSubState extends MenuSubState
 
 	override function create()
 	{
+		FlxG.cameras.add(this.camera = new FlxCamera(), false);
+		this.camera.bgColor.alpha = 0;
+
 		super.create();
 
 		var pausedText:FlxText = new FlxText(0, 0, 0, 'PAUSED', 64);
@@ -87,5 +90,8 @@ class PauseSubState extends MenuSubState
 						nextState: new MainMenuState(),
 					});
 		}
+
+		FlxG.cameras.remove(this.camera);
+		this.camera.destroy();
 	}
 }

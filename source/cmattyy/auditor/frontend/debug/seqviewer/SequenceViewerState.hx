@@ -42,14 +42,13 @@ class SequenceViewerState extends QueryAssetsState
 		bottomText.y = Game.HEIGHT - bottomText.height - bottomText.size;
 	}
 
-	override function update(elapsed:Float) {
+	override function update(elapsed:Float)
+	{
 		super.update(elapsed);
 
-		if (controls.justReleased.ACCEPT)
-			moveToSelector();
+		if (controls.justReleased.ACCEPT) moveToSelector();
 
-		if (controls.justReleased.LEAVE)
-			leave();
+		if (controls.justReleased.LEAVE) leave();
 	}
 
 	public function acceptSelection(newSequence:String)
@@ -60,6 +59,8 @@ class SequenceViewerState extends QueryAssetsState
 		novelText.screenCenter(X);
 
 		bottomText.text = 'Sequence : ${newSequence}';
+
+		WindowTools.setTitleSuffix('Sequence : $newSequence');
 	}
 
 	public function moveToSelector()

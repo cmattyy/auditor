@@ -5,6 +5,7 @@ import sys.thread.Thread;
 #end
 #if !macro
 import flixel.*;
+import openfl.utils.Assets as OpenFLAssets;
 import cmattyy.auditor.backend.*;
 import cmattyy.auditor.backend.Aliases;
 import cmattyy.auditor.backend.audio.*;
@@ -26,6 +27,8 @@ import cmattyy.auditor.backend.states.menu.objects.*;
 import cmattyy.auditor.backend.states.menu.params.*;
 import cmattyy.auditor.backend.states.menu.params.selection.*;
 import cmattyy.auditor.backend.states.queryassets.*;
+import cmattyy.auditor.backend.thread.*;
+import cmattyy.auditor.backend.thread.funcqueue.*;
 import cmattyy.auditor.backend.tools.*;
 import cmattyy.auditor.backend.tools.float.*;
 import cmattyy.auditor.frontend.*;

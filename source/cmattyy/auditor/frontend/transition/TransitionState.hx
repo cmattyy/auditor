@@ -80,7 +80,7 @@ class TransitionState extends State
 			FlxG.bitmap.keepLoaded = [];
 
 			FlxG.bitmap.clearCache();
-			Assets.cache.audio.clear();
+			OpenFLAssets.cache.clear(null, ''.audioExt());
 		}
 
 		if (assetCount == 0)
@@ -101,19 +101,24 @@ class TransitionState extends State
 		cacheText.screenCenter(Y);
 
 		'Beginning caching process'.log();
+		windowSuffix();
 
 		for (type => assetList in assets) for (asset in assetList)
 		{
+			trace(asset);
+
 			var func = () -> cacheAsset(type, asset);
 			ThreadTools.thread(func);
 		}
 	}
 
-	function cacheAsset(type:TransitionAssetType, assetPath:String)
+	function windowSuffix() WindowTools.setTitleSuffix('Transitioning... (${cachedAssets} / ${assetCount})');
+
+	function cacheAsset(type:TransitionAssetType, assetPath:String) @:privateAccess
 	{
 		var finished = (iserr:NBool, err:String) ->
 		{
-			statusQueuer.add(() -> onAssetFinishedCache(assetPath, !iserr, err));
+			statusQueuer.add(() -> onAssetFinishedCache(assetPath, !iserr, '$type cache error : $err'));
 		}
 
 		var convertBytes = (bytes:NFloat) ->
@@ -144,75 +149,47 @@ class TransitionState extends State
 			return;
 		}
 
-		statusQueuer.add(() ->
+		if (OpenFLAssets.cache.hasSound(assetPath)
+			|| DataCacheStorage.FILES.exists(assetPath)
+			|| FlxG.bitmap.keepLoaded.contains(assetPath))
+		{
+			finished(false, 'Non-existant(?)');
+			return;
+		}
+
+		try
 		{
 			switch (type)
 			{
 				case AUDIO:
-					if (Assets.cache.audio.exists(assetPath))
-					{
-						finished(false, 'Non-existant(?)');
-						return;
-					}
+					var file = FlxG.assets.getSound(assetPath);
 
-					try
-					{
-						var promise = AudioBuffer.loadFromFile(assetPath);
-
-						promise.onComplete(file ->
-						{
-							Assets.cache.audio.set(assetPath, file);
-							finished(file == null, 'Non-existant(?)');
-
-							if (file != null) 'Cached AUDIO : $assetPath (${convertBytes(file.data.length)})'.log();
-						});
-
-						promise.onError(perr ->
-						{
-							finished(true, '$perr');
-						});
-					}
-					catch (e)
-					{
-						finished(true, e.message);
-					}
+					OpenFLAssets.cache.setSound(assetPath, file);
+					finished(file == null, 'Non-existant(?)');
+					@:privateAccess
+					if (file != null) 'Cached AUDIO : $assetPath (${convertBytes(file.__buffer.data.length)})'.log();
 
 				case DATA:
-					try
-					{
-						final file = assetPath.getText();
+					final file = assetPath.getText();
 
-						// Assets.cache.set(assetPath, TEXT, file);
-						finished(file == null, 'Non-existant(?)');
+					DataCacheStorage.FILES.set(assetPath, file);
+					finished(file == null, 'Non-existant(?)');
 
-						if (file != null) 'Loaded DATA : $assetPath (${convertBytes(Bytes.ofString(file).length)})'.log();
-					}
-					catch (e)
-					{
-						finished(true, e.message);
-					}
+					if (file != null) 'Loaded DATA : $assetPath (${convertBytes(Bytes.ofString(file).length)})'.log();
 
 				case IMAGE:
-					if (FlxG.bitmap.keepLoaded.contains(assetPath))
-					{
-						finished(false, 'Non-existant(?)');
-						return;
-					}
+					var graphic = FlxG.bitmap.add(assetPath);
 
-					try
-					{
-						var graphic = FlxG.bitmap.add(assetPath);
-						FlxG.bitmap.keepLoaded.push(assetPath);
+					FlxG.bitmap.keepLoaded.push(assetPath);
+					finished(graphic == null, 'Non-existant(?)');
 
-						finished(graphic == null, 'Non-existant(?)');
-						if (graphic != null) 'Cached IMAGE : $assetPath (${convertBytes(graphic.bitmap.image.data.length)})'.log();
-					}
-					catch (e)
-					{
-						finished(true, e.message);
-					}
+					if (graphic != null) 'Cached IMAGE : $assetPath (${convertBytes(graphic.bitmap.image.data.length)})'.log();
 			}
-		});
+		}
+		catch (e)
+		{
+			finished(true, e.message);
+		}
 	}
 
 	function onAssetFinishedCache(assetPath:String, success:NBool, err:String)
@@ -228,6 +205,7 @@ class TransitionState extends State
 			setStatus('\n$err', false);
 		}
 
+		windowSuffix();
 		if (cachedAssets >= assetCount) endTransition();
 	}
 
@@ -240,6 +218,8 @@ class TransitionState extends State
 
 			'Cache Took : ${timeConverted}s'.log();
 		}
+
+		if (params?.resetTitle ?? true) WindowTools.resetTitle();
 
 		if (params.nextState != null)
 		{
