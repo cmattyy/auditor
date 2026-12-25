@@ -25,6 +25,8 @@
 
 	<define name="lime_disable_assets_version" />
 
+	<define name="openfl_pixel_font" />
+
 	<!-- _______________________________ Libraries ______________________________ -->
 
 	<haxelib name="flixel" />
