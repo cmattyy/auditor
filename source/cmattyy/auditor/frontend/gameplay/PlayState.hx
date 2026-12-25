@@ -15,6 +15,13 @@ class PlayState extends MenuState
 
 	public var paused(default, null):NBool = false;
 
+	public var scene:String = null;
+	public var sceneSprite:Sprite;
+
+	public var startSequence(get, never):String;
+
+	function get_startSequence():String return Save.instance.data.sequencePath ?? Game.STARTING_SEQUENCE;
+
 	override public function new()
 	{
 		super(
@@ -44,7 +51,7 @@ class PlayState extends MenuState
 		sequenceHandler = new PlaySequenceHandler(this);
 		soundscapeHandler = new PlaySoundscapeHandler(this);
 
-		sequenceHandler.setSequence(Save.instance.data.sequencePath ?? Game.STARTING_SEQUENCE, false);
+		sequenceHandler.setSequence(startSequence, false);
 
 		if (instance != null) instance = null;
 
@@ -148,5 +155,33 @@ class PlayState extends MenuState
 		soundscapeHandler.clearSounds();
 
 		super.destroy();
+	}
+
+	public function setScene(newscene:String)
+	{
+		this.scene = newscene;
+
+		if (newscene == null)
+		{
+			if (sceneSprite != null)
+			{
+				remove(sceneSprite);
+				sceneSprite?.destroy();
+			}
+
+			sceneSprite = null;
+
+			return;
+		}
+
+		if (sceneSprite == null) sceneSprite = new Sprite();
+
+		sceneSprite.applyParams(
+			{
+				graphic: newscene.gameplayScenesPath().pngExt(),
+				center: [true, true],
+			});
+
+		if (!members.contains(sceneSprite)) insert(0, sceneSprite);
 	}
 }

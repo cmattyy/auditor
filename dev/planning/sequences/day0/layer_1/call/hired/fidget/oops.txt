@@ -2,4 +2,4 @@
 "Are you okay Charles?"
 
 > "Yeah yeah! Sorry... Just exited!" (day0/layer_1/call/hired/fidget/oops/excited)
-> "More then okay!" (day0/layer_1/call/hired/fidget/oops/over_8000)
+> "More than okay!" (day0/layer_1/call/hired/fidget/oops/over_8000)

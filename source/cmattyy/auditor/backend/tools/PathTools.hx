@@ -16,6 +16,8 @@ class PathTools
 
 	public static function gameplayEndingsPath(str:String):String return 'endings/$str'.gameplayPath();
 
+	public static function gameplayScenesPath(str:String):String return 'scenes/$str'.gameplayPath();
+
 	public static function gameplaySequencesPath(str:String):String return 'sequences/$str'.gameplayPath();
 
 	public static function gameplaySoundscapesPath(str:String):String return 'soundscapes/$str'.gameplayPath();

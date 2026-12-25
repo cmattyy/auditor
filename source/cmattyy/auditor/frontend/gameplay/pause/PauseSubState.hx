@@ -29,7 +29,7 @@ class PauseSubState extends MenuSubState
 		options = [
 			PauseMenuOptions.RESUME,
 			PauseMenuOptions.RESTART,
-			// MainMenuOptions.ACHIEVEMENTS,
+			// MainMenuOptions.MEDALS,
 			MainMenuOptions.OPTIONS,
 			PauseMenuOptions.LEAVE,
 		];
@@ -70,10 +70,10 @@ class PauseSubState extends MenuSubState
 						clearCache: false,
 					});
 
-			case MainMenuOptions.ACHIEVEMENTS:
+			case MainMenuOptions.MEDALS:
 				TransitionState.switchState(
 					{
-						nextState: new AchievementsState(true),
+						nextState: new MedalsState(true),
 						clearCache: false,
 					});
 

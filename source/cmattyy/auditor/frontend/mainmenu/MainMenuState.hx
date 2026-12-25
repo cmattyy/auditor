@@ -10,7 +10,7 @@ class MainMenuState extends MenuState
 	{
 		var options = [
 			MainMenuOptions.NEW,
-			// MainMenuOptions.ACHIEVEMENTS,
+			// MainMenuOptions.MEDALS,
 			MainMenuOptions.CREDITS,
 			MainMenuOptions.OPTIONS,
 			MainMenuOptions.QUIT,
@@ -103,10 +103,10 @@ class MainMenuState extends MenuState
 						nextState: new PlayState(),
 					});
 
-			case MainMenuOptions.ACHIEVEMENTS:
+			case MainMenuOptions.MEDALS:
 				TransitionState.switchState(
 					{
-						nextState: new AchievementsState(false),
+						nextState: new MedalsState(false),
 						clearCache: false,
 					});
 

@@ -1,6 +1,6 @@
-package cmattyy.auditor.frontend.achievements;
+package cmattyy.auditor.frontend.medals;
 
-class AchievementsState extends MenuState
+class MedalsState extends MenuState
 {
 	public var ingame:NBool = false;
 

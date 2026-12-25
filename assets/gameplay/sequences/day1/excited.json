@@ -1,0 +1,9 @@
+{
+	"statement": "You sit waiting for your boss\nQuite excited still for the job",
+	"options": [
+		{
+			"option": "a",
+			"target": "day1/excited/a"
+		}
+	]
+}

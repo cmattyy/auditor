@@ -32,7 +32,7 @@ import cmattyy.auditor.backend.thread.funcqueue.*;
 import cmattyy.auditor.backend.tools.*;
 import cmattyy.auditor.backend.tools.float.*;
 import cmattyy.auditor.frontend.*;
-import cmattyy.auditor.frontend.achievements.*;
+import cmattyy.auditor.frontend.medals.*;
 import cmattyy.auditor.frontend.debug.*;
 import cmattyy.auditor.frontend.debug.seqviewer.*;
 import cmattyy.auditor.frontend.gameplay.*;
