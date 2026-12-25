@@ -4,7 +4,17 @@ class DebugMenuSelector extends MenuState
 {
 	override public function new()
 	{
-		super({menuCam: {enabled: true}});
+		super(
+			{
+				menuCam:
+					{
+						enabled: true
+					},
+				optionText:
+					{
+						yOffset: 0,
+					}
+			});
 
 		options = [DebugMenuMenuOptions.SEQVIEWER,];
 	}

@@ -48,8 +48,8 @@ class MenuText extends FlxText
 
 		if (menu.menuCamFollow != null && menu.params?.menuCam?.enabled)
 		{
-			if (menu.params?.orientation == VERTICAL) menu.menuCamFollow.y = y - size;
-			if (menu.params?.orientation == HORIZONTAL) menu.menuCamFollow.x = x - size;
+			if (menu.params?.orientation == VERTICAL) menu.menuCamFollow.y = yOffset + y - size;
+			if (menu.params?.orientation == HORIZONTAL) menu.menuCamFollow.x = xOffset + x - size;
 		}
 	}
 }

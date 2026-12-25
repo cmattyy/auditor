@@ -3,7 +3,7 @@ package cmattyy.auditor.backend.states.menu;
 import flixel.text.FlxText;
 import flixel.group.FlxSpriteGroup.FlxTypedSpriteGroup;
 
-class MenuState extends State implements IMenuState
+class MenuState extends QueryAssetsState implements IMenuState
 {
 	public var params:MenuParams;
 
@@ -66,6 +66,4 @@ class MenuState extends State implements IMenuState
 
 		super.destroy();
 	}
-
-	public function queryAssets(type:TransitionAssetType):NStringArray return [];
 }

@@ -22,10 +22,10 @@ class LimeAsyncHandler
 
 		localThreadPool = new ThreadPool(0, 2);
 
-		localThreadPool.doWork.add(localThreadPool_doWork);
-		localThreadPool.onProgress.add(localThreadPool_onProgress);
-		localThreadPool.onComplete.add(localThreadPool_onComplete);
-		localThreadPool.onError.add(localThreadPool_onError);
+		localThreadPool.doWork.add(doWork);
+		localThreadPool.onProgress.add(onProgress);
+		localThreadPool.onComplete.add(onComplete);
+		localThreadPool.onError.add(onError);
 	}
 
 	public static function runProcess(process:NDynamic):Future<NBool>
@@ -44,7 +44,7 @@ class LimeAsyncHandler
 		return promise.future;
 	}
 
-	static function localThreadPool_doWork(state:NDynamic):Void
+	static function doWork(state:NDynamic):Void
 	{
 		var task:String = state.task;
 
@@ -102,7 +102,7 @@ class LimeAsyncHandler
 		}
 	}
 
-	static function localThreadPool_onProgress(state:NDynamic):Void
+	static function onProgress(state:NDynamic):Void
 	{
 		var promise = state.promise;
 		var bytesLoaded = state.bytesLoaded;
@@ -113,7 +113,7 @@ class LimeAsyncHandler
 		promise.progress(bytesLoaded, bytesTotal);
 	}
 
-	static function localThreadPool_onError(state:NDynamic):Void
+	static function onError(state:NDynamic):Void
 	{
 		var promise = state.promise;
 		var error = state.error;
@@ -121,7 +121,7 @@ class LimeAsyncHandler
 		promise.error(error);
 	}
 
-	static function localThreadPool_onComplete(state:NDynamic):Void
+	static function onComplete(state:NDynamic):Void
 	{
 		var promise = state.promise;
 		var result = state.result;

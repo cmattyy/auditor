@@ -1,4 +1,4 @@
-package cmattyy.auditor.backend.states;
+package cmattyy.auditor.backend.states.queryassets;
 
 interface IQueryAssetsState
 {

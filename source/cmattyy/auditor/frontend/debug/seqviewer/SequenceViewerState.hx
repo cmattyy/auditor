@@ -2,52 +2,13 @@ package cmattyy.auditor.frontend.debug.seqviewer;
 
 import flixel.text.FlxText;
 
-class SequenceViewerState extends MenuState
+class SequenceViewerState extends QueryAssetsState
 {
-	var sequence:PlaySequenceData;
-	var bottomText:FlxText;
+	public var sequence:PlaySequenceData;
+	public var sequenceList:Array<String> = [];
 
-	override public function new()
-	{
-		super(
-			{
-				orientation: HORIZONTAL,
-				menuCam:
-					{
-						enabled: true
-					},
-				optionText:
-					{
-						yOffset: Game.dimensionMultiplication(Height, 0.7),
-						size: 16,
-					},
-				selection:
-					{
-						shift:
-							{
-								enabled: true,
-							}
-					},
-				selectionPiece:
-					{
-						height: 24,
-						yOffset: 12,
-					},
-				sounds:
-					{
-						selectSoundData:
-							{
-								filename: 'UI_select'.uiGameplaySoundPath().audioExt(),
-							},
-						confirmSoundData:
-							{
-								filename: 'UI_confirm'.uiGameplaySoundPath().audioExt(),
-							}
-					},
-			});
-
-		options = PlaySequenceManager.getAllSequences();
-	}
+	public var novelText:FlxText;
+	public var bottomText:FlxText;
 
 	override function queryAssets(type:TransitionAssetType):NStringArray
 	{
@@ -66,13 +27,11 @@ class SequenceViewerState extends MenuState
 		return super.queryAssets(type);
 	}
 
-	public var novelText:FlxText;
-
 	override function create()
 	{
 		super.create();
 
-		novelText = new FlxText(0, 0, Game.WIDTH - 32, '${options.length} sequence(s) loaded', 32);
+		novelText = new FlxText(0, 0, Game.WIDTH - 32, '${sequenceList.length} sequence(s) loaded', 32);
 		add(novelText);
 		novelText.setPosition(novelText.size * 0.5, novelText.size * 0.5);
 
@@ -83,21 +42,33 @@ class SequenceViewerState extends MenuState
 		bottomText.y = Game.HEIGHT - bottomText.height - bottomText.size;
 	}
 
-	override function acceptSelection()
-	{
-		super.acceptSelection();
+	override function update(elapsed:Float) {
+		super.update(elapsed);
 
-		sequence = PlaySequenceManager.getSequence(options[selection]);
+		if (controls.justReleased.ACCEPT)
+			moveToSelector();
 
-		novelText.text = sequence?.statement ?? 'Null Statement from ${options[selection]}';
-		novelText.screenCenter(X);
-
-		bottomText.text = 'Sequence (${selection + 1} / ${options.length}) : ${options[selection]}';
+		if (controls.justReleased.LEAVE)
+			leave();
 	}
 
-	override function leave()
+	public function acceptSelection(newSequence:String)
 	{
-		super.leave();
+		sequence = PlaySequenceManager.getSequence(newSequence);
+
+		novelText.text = sequence?.statement ?? 'Null Statement from ${newSequence}';
+		novelText.screenCenter(X);
+
+		bottomText.text = 'Sequence : ${newSequence}';
+	}
+
+	public function moveToSelector()
+	{
+		openSubState(new SeqViewerSelectorSubState(this));
+	}
+
+	public function leave()
+	{
 		TransitionState.switchState(
 			{
 				nextState: new DebugMenuSelector(),

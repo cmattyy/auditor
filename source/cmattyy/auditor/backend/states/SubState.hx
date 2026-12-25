@@ -6,7 +6,9 @@ class SubState extends FlxSubState
 
 	function get_controls():Controls return Controls.instance;
 
-	public var mouse_enabled:NBool = false;
+	public var mouseEnabled:NBool = false;
+
+	public var drawCount:NInt = 0;
 
 	override function create()
 	{
@@ -19,6 +21,13 @@ class SubState extends FlxSubState
 	{
 		super.update(elapsed);
 
-		Game.MOUSE_ENABLED = mouse_enabled;
+		Game.MOUSE_ENABLED = mouseEnabled;
+	}
+
+	override function draw()
+	{
+		super.draw();
+
+		drawCount++;
 	}
 }

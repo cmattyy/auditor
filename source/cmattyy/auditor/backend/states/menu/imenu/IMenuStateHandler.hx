@@ -189,13 +189,15 @@ class IMenuStateHandler
 
 	function get_selectionAmount():Int
 	{
-		if (menu != null && FlxG.keys.pressed.SHIFT) return menu.params?.selection?.shift?.amount ?? 1;
+		if (menu != null && menu.params?.selection?.shift?.enabled && FlxG.keys.pressed.SHIFT) return menu.params?.selection?.shift?.amount ?? 1;
 
 		return 1;
 	}
 
 	public function handleControls()
 	{
+		if (menu.drawCount < 1) return;
+
 		if (menu.params?.orientation == VERTICAL)
 		{
 			if (controls.justReleased.UP) menu.changeSelection(-selectionAmount);

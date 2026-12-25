@@ -1,5 +1,7 @@
 package cmattyy.auditor.frontend.gameplay.handlers;
 
+import flixel.util.FlxColor;
+
 class PlaySequenceHandler implements IPlayHandler
 {
 	public var play:PlayState;
@@ -27,6 +29,9 @@ class PlaySequenceHandler implements IPlayHandler
 		}
 
 		play.novelText.text = sequence?.statement ?? 'ERR : Null Statement';
+
+		play.novelBackdrop.makeGraphicOptimized(play.novelText.width, play.novelText.height, FlxColor.BLACK);
+		play.novelBackdrop.setPosition(play.novelText.x, play.novelText.y);
 
 		play.selection = 0;
 		play.options = [];

@@ -1,5 +1,6 @@
 package cmattyy.auditor.frontend.gameplay;
 
+import flixel.util.FlxColor;
 import flixel.text.FlxText;
 
 class PlayState extends MenuState
@@ -10,6 +11,7 @@ class PlayState extends MenuState
 	var soundscapeHandler:PlaySoundscapeHandler;
 
 	public var novelText:FlxText;
+	public var novelBackdrop:Sprite;
 
 	public var paused(default, null):NBool = false;
 
@@ -19,7 +21,7 @@ class PlayState extends MenuState
 			{
 				optionText:
 					{
-						yOffset: Game.dimensionMultiplication(Height, 0.7),
+						yOffset: Game.dimensionMultiplication(Height, -0.175),
 						selectionDependentAlpha: true
 					},
 				sounds:
@@ -33,6 +35,10 @@ class PlayState extends MenuState
 								filename: 'UI_confirm'.uiGameplaySoundPath().audioExt()
 							}
 					},
+				menuCam:
+					{
+						enabled: true,
+					}
 			});
 
 		sequenceHandler = new PlaySequenceHandler(this);
@@ -66,9 +72,15 @@ class PlayState extends MenuState
 	{
 		super.create();
 
+		add(novelBackdrop = new Sprite());
+		novelBackdrop.scrollFactor.set();
+
 		novelText = new FlxText(0, 0, Game.WIDTH - 32, 'N / A', 32);
 		add(novelText);
 		novelText.setPosition(novelText.size * 0.5, novelText.size * 0.5);
+		novelText.scrollFactor.set();
+
+		novelBackdrop.cameras = novelText.cameras = [menuCam];
 
 		sequenceHandler.refreshSequence();
 	}
