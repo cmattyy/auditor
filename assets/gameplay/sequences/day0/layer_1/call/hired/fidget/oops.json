@@ -1,9 +1,13 @@
 {
-	"statement": "\"Uhm...\"\r\n\"Are you okay Charles?\"\r",
+	"statement": "\"Uhm...\"\n\"Are you okay Charles?\"",
 	"options": [
 		{
 			"option": "\"Yeah yeah! Sorry... Just exited!\"",
 			"target": "day0/layer_1/call/hired/fidget/oops/excited"
+		},
+		{
+			"option": "\"More then okay!\"",
+			"target": "day0/layer_1/call/hired/fidget/oops/over_8000"
 		}
 	]
 }

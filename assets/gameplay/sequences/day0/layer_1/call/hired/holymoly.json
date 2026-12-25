@@ -1,9 +1,13 @@
 {
-	"statement": "\"Wow! Quite the language!\"\r\n\"You must be very excited!\"\r",
+	"statement": "\"Wow! Quite the language!\"\n\"You must be very excited!\"",
 	"options": [
 		{
 			"option": "\"You have no idea!\"",
 			"target": "day0/layer_1/call/hired/holymoly/no_idea"
+		},
+		{
+			"option": "\"The only word that immediately came to mind to describe it!\"",
+			"target": "day0/layer_1/call/hired/holymoly/vulgar_expression"
 		}
 	]
 }

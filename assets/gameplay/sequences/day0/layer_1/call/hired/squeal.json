@@ -1,9 +1,13 @@
 {
-	"statement": "\"...\"\r\n\"That's a new noise...\"\r",
+	"statement": "\"...\"\n\"That's a new noise...\"",
 	"options": [
 		{
 			"option": "\"Sorry! Just really excited!\"",
 			"target": "day0/layer_1/call/hired/squeal/excited"
+		},
+		{
+			"option": "\"Uhm...\"",
+			"target": "day0/layer_1/call/hired/squeal/embarassed"
 		}
 	]
 }

@@ -1,9 +1,9 @@
 {
-	"statement": "Your hands shoot into the air and your phone falls on your face.\r",
+	"statement": "Your hands shoot into the air and your phone falls on your face.",
 	"options": [
 		{
 			"option": "",
-			"target": "day0/layer_1/call/hired/fidget/oop"
+			"target": "day0/layer_1/call/hired/fidget/oops"
 		}
 	]
 }

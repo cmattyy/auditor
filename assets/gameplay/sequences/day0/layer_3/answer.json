@@ -1,9 +1,13 @@
 {
-	"statement": "\"Hello there Charles...\"\r\n\"Was the ring of the phone pleasuring?\"\r",
+	"statement": "\"Hello there Charles...\"\n\"Was the ring of the phone pleasuring?\"",
 	"options": [
 		{
 			"option": "\"Apologies...\"",
 			"target": "day0/layer_3/call/sorry"
+		},
+		{
+			"option": "\"The call had slipped my mind\"",
+			"target": "day0/layer_3/call/forgetter"
 		},
 		{
 			"option": "\"...\"",

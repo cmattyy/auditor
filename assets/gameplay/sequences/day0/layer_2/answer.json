@@ -1,13 +1,17 @@
 {
-	"statement": "\"Hello there Charles!\"\r\n\"Great to be speaking with you!\"\r",
+	"statement": "\"Hello there Charles!\"\n\"Great to be speaking with you!\"",
 	"options": [
 		{
 			"option": "a",
 			"target": "day0/layer_2/call/a"
 		},
 		{
+			"option": "b",
+			"target": "day0/layer_2/call/b"
+		},
+		{
 			"option": "c",
-			"target": "day0/layer_2/call/"
+			"target": "day0/layer_2/call/c"
 		}
 	]
 }

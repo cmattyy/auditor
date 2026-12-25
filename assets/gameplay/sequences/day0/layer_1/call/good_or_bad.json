@@ -1,13 +1,17 @@
 {
-	"statement": "\"I would consider it quite a good call!\"\r\n\"You've got the job!\"\r",
+	"statement": "\"I would consider it quite a good call!\"\n\"You've got the job!\"",
 	"options": [
 		{
 			"option": "\"Holy shit!\"",
 			"target": "day0/layer_1/call/hired/holymoly"
 		},
 		{
+			"option": "Fidget",
+			"target": "day0/layer_1/call/hired/fidget"
+		},
+		{
 			"option": "Squeal",
-			"target": "day0/layer_1/call/hired/squea"
+			"target": "day0/layer_1/call/hired/squeal"
 		}
 	]
 }

@@ -1,6 +1,6 @@
 package dev.planning;
 
-import json2object.JsonWriter;
+import json2object.*;
 import sys.io.File;
 import haxe.io.Path;
 import sys.FileSystem;
@@ -71,9 +71,9 @@ class SequencePlanToSequenceFile
 
 			for (i => line in read)
 			{
-				if (!line.startsWith('> ')) continue;
+				if (!line.startsWith('>')) continue;
 
-				var split = line.substr(2).split(' ');
+				var split = line.substr('> '.length).split(' ');
 
 				var msg:String = '';
 				var target:String = '';
@@ -87,22 +87,28 @@ class SequencePlanToSequenceFile
 						msg += '$bit';
 					}
 				}
+				
+				trace(file);
+				trace(msg, target);
 
 				var option:SequenceOption = new SequenceOption(msg, null, null);
 
-				if (target.startsWith('['))
+				// target = target.trim();
+				var event = target.startsWith('[');
+
+				target = target.replace('(', '').replace(')', '').replace('[', '').replace(']', '');
+
+				if (event)
 				{
-					var etarget = target.substr(1, target.length - 3);
+					var etarget = target.trim();
 
 					option.event = {};
 					option.event.event = etarget.split('-')[0];
 					option.event.data = etarget.split('-')[1];
 				}
-				else option.target = target.substr(1, target.length - 3);
+				else option.target = target.trim();
 
 				sequence.options.push(option);
-
-				read.remove(line);
 			}
 
 			if (sequence.statement.trim().length < 1 || sequence.options.length < 1)
@@ -113,9 +119,8 @@ class SequencePlanToSequenceFile
 
 			var writer = new JsonWriter<SequenceFile>(true);
 
-			Sys.println('saved $newfile');
 			FileSystem.createDirectory(new Path(newfile).dir);
-			File.saveContent(newfile, writer.write(sequence, '\t'));
+			File.saveContent(newfile, writer.write(sequence, '\t').replace('\\r', ''));
 		}
 	}
 
