@@ -1,6 +1,6 @@
 ---- AUDITOR TEAM ----
 
-CMattyy - Director, Programmer, Sound Designer, Writing
+CMattyy - Director, Programmer, Sound Designer, Writing, Composing
 
 Requazar - Writing Assistance
 
@@ -37,6 +37,8 @@ CoreCat - catcher (Some UI Inspiration)
 
 Requazar - Reminding me of script files 😭
 
+DigiEggz - OpenFL Blurry Text fix
+
 -------- MISC --------
 
 flixel-controls - Controls Manager
@@ -50,8 +52,8 @@ hscript-iris - Scripting
 
 polymod - LimeAsyncHandler code
     By larsiusprime (github username)
-    Currently maintained by EliteMasterEric and the Funkin Crew Inc
-    + Github contributors
+    Currently maintained by EliteMasterEric
+    and the Funkin Crew Inc (+ Github contributors)
 
 Haxe - Programming Language
     By the Haxe Foundation

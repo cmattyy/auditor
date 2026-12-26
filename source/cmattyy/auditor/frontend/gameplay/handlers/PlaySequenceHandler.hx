@@ -23,7 +23,7 @@ class PlaySequenceHandler implements IPlayHandler
 
 		if (!fullyInit)
 		{
-			@:privateAccess
+			parseSequenceTags(sequence?.tags, fullyInit);
 			play.soundscapeHandler.parseSequenceTags(sequence?.tags, fullyInit);
 			return;
 		}
@@ -37,11 +37,11 @@ class PlaySequenceHandler implements IPlayHandler
 		play.options = [];
 		for (entry in sequence?.options ?? []) play.options.push(entry.option);
 
-		@:privateAccess {
-			play.handler.setup();
-			parseSequenceTags(sequence?.tags);
-			play.soundscapeHandler.parseSequenceTags(sequence?.tags, fullyInit);
-		}
+		@:privateAccess
+		play.handler.setup();
+
+		parseSequenceTags(sequence?.tags, fullyInit);
+		play.soundscapeHandler.parseSequenceTags(sequence?.tags, fullyInit);
 
 		ScriptBox.instance.call('onSequenceSet', [new PlaySetSequenceScriptEvent(sequenceID, sequence)]);
 	}
@@ -58,8 +58,19 @@ class PlaySequenceHandler implements IPlayHandler
 		}
 	}
 
-	public function parseSequenceTags(tags:NArray<PlaySequenceTagData>)
+	public function parseSequenceTags(tags:NArray<PlaySequenceTagData>, ?fullyInit:NBool = true)
 	{
-		ScriptBox.instance.call('onParseSequenceTags', [new PlayParseSequenceTagsScriptEvent(sequenceID, tags)]);
+		ScriptBox.instance.call('onParseSequenceTags', [new PlayParseSequenceTagsScriptEvent(sequenceID, tags, fullyInit)]);
+
+		for (tag in tags)
+		{
+			if (tag == null) continue;
+
+			switch (tag.tag?.toLowerCase())
+			{
+				case 'set_scene':
+					if (tag.data?.scene != null) play.setScene(tag.data?.scene, fullyInit);
+			}
+		}
 	}
 }

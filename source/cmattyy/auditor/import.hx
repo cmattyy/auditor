@@ -54,6 +54,6 @@ using cmattyy.auditor.backend.tools.KeyTools;
 using cmattyy.auditor.backend.tools.LogTools;
 using cmattyy.auditor.backend.tools.MapTools;
 using cmattyy.auditor.backend.tools.PathTools;
-using cmattyy.auditor.backend.tools.StringTools;
+using cmattyy.auditor.backend.tools.StringToolsB;
 #end
 using StringTools;

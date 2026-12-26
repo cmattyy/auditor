@@ -1,7 +1,7 @@
 {
     "soundscape": [
         {
-            "file": "myinstants_mobile_phone_vibration",
+            "file": "myinstants/mobile_phone_vibration",
             "volume": 0.8,
             "looping": true,
             "effects": [

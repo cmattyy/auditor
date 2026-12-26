@@ -66,6 +66,8 @@ class CrashHandler
 		FileSystem.createDirectory('crash');
 		File.saveContent(file, errorMessage);
 
+		Sys.println(shortErrorMsg);
+
 		shortErrorMsg += '\n\nA file containing this log was saved at $file';
 		#end
 

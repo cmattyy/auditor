@@ -1,7 +1,7 @@
 {
     "soundscape": [
         {
-            "file": "pixabay_soft_rain_ambient",
+            "file": "pixabay/soft_rain_ambient",
             "volume": 0.6,
             "looping": true
         }

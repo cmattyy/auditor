@@ -1,6 +1,6 @@
 package cmattyy.auditor.backend.tools;
 
-class StringTools
+class StringToolsB
 {
 	public static function linebreakSplit(str:String, includeEmptySpace:NBool = true):NStringArray
 	{

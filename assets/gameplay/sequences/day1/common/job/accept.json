@@ -14,7 +14,7 @@
 		{
 			"tag": "set_soundscape",
 			"data": {
-				"soundscape": "day1/job/ambience_acceptance"
+				"soundscape": "day1/mission/ambience_acceptance"
 			}
 		}
 	]

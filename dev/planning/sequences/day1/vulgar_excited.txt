@@ -5,3 +5,4 @@ While feeling a little bit embarrased after your last last conversation
 > Wait (day1/vulgar_excited/wait)
 
 # set_soundscape {"soundscape":"day1/ambience/vulgar_excited"}
+# set_scene {"scene":"meeting"}

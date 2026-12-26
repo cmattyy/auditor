@@ -74,7 +74,7 @@ class PathTools
 		}
 		catch (e)
 		{
-			'Json parsing error: $e'.log();
+			'$data parsing error: $e'.log();
 			return null;
 		}
 	}

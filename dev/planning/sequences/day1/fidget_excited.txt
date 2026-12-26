@@ -5,3 +5,4 @@ While feeling a bit embarrased after your last last conversation
 > Wait (day1/fidget_excited/wait)
 
 # set_soundscape {"soundscape":"day1/ambience/fidget_excited"}
+# set_scene {"scene":"meeting"}

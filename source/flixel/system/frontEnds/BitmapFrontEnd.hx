@@ -12,7 +12,7 @@ import openfl.display.BitmapData;
 import lime.graphics.opengl.GL;
 #end
 
-using cmattyy.auditor.backend.tools.StringTools;
+using cmattyy.auditor.backend.tools.StringToolsB;
 
 /**
  * Internal storage system to prevent graphics from being used repeatedly in memory.

@@ -130,7 +130,7 @@ class MainMenuState extends MenuState
 	{
 		super.update(elapsed);
 
-		exaudi.alpha = Math.sin(Game.TIME) * 0.025;
+		exaudi.alpha = Math.sin(Game.TIME) * 0.05;
 
 		if (controls.justReleased.DEBUG_MENU) TransitionState.switchState(
 			{

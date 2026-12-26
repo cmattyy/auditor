@@ -61,18 +61,18 @@ class ScriptBox
 	{
 		if (script == null) return null;
 
-		// setup shits will go here
+		script.set('this', script, false);
+		script.set('Std', Std, false);
+		script.set('StringTools', StringTools, false);
+		script.set('Math', Math, false);
 
-		script.set('trace', Reflect.makeVarArgs(function(x:NArray<Dynamic>)
+		script.set('trace', function(x:NDynamic)
 		{
 			@:privateAccess
 			var pos = #if hscriptPos script.interp != null ? script.interp.posInfos() : #end
 			Iris.getDefaultPos(script.name);
 
-			var v = x.shift();
-
-			if (x.length > 0) pos.customParams = x;
-
+			var v = x;
 			final vtype = Type.typeof(v);
 
 			switch (vtype)
@@ -93,7 +93,7 @@ class ScriptBox
 				default:
 					traceRegular(v, pos);
 			}
-		}));
+		}, false);
 
 		return script;
 	}

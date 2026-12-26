@@ -94,13 +94,10 @@ class SequencePlanToSequenceFile
 
 	static function main()
 	{
-		#if CLEAR_DIRECTORY
-		clearDir();
-
 		#if FORCE_SPTSF
 		SPTSF();
-		#end
-
+		#elseif CLEAR_DIRECTORY
+		clearDir();
 		#else
 		SPTSF();
 		#end

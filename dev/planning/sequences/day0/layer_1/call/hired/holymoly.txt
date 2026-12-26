@@ -2,6 +2,6 @@
 "You must be very excited!"
 
 > "You have no idea!" (day0/layer_1/call/hired/holymoly/no_idea)
-> "The only word that immediately came to mind to describe it!" (day0/layer_1/call/hired/holymoly/vulgar_expression)
+> "First phrase that came to mind!" (day0/layer_1/call/hired/holymoly/vulgar_expression)
 
 # set_soundscape {"soundscape":"common/vulgar_noise"}

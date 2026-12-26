@@ -18,6 +18,9 @@ class PlaySoundscapeHandler implements IPlayHandler
 
 	public var audioToCache:NStringArray = [];
 
+	public var unknownAudio:NStringArray = [];
+	public var unknownSoundscape:NStringArray = [];
+
 	public function new(play:PlayState)
 	{
 		this.play = play;
@@ -34,7 +37,7 @@ class PlaySoundscapeHandler implements IPlayHandler
 			switch (entry.tag.toLowerCase())
 			{
 				case 'set_soundscape':
-					setSoundscape(entry.data.soundscape ?? null, fullyInit);
+					setSoundscape(entry.data, fullyInit);
 
 				case 'pause_soundscape':
 					pauseSounds();
@@ -48,14 +51,32 @@ class PlaySoundscapeHandler implements IPlayHandler
 		}
 	}
 
-	public function setSoundscape(soundscape:String, ?fullyInit:NBool = true)
+	public function setSoundscape(param:NDynamic, ?fullyInit:NBool = true)
 	{
 		audioToCache = [];
 
+		if (param == null) return;
+
+		var soundscape:String = param?.soundscape ?? null;
+		var syncWithPrevious:NBool = param?.syncWithPrevious ?? true;
+
 		final soundscapeDataPath = soundscape.gameplaySoundscapesDataPath().jsonExt();
 
-		if (soundscape == null || !soundscapeDataPath.exists()) 'Unknown soundscape: $soundscape'.log();
-		else data = soundscapeDataPath.getJson();
+		if (soundscape == null || !soundscapeDataPath.exists())
+		{
+			if (unknownSoundscape.contains(soundscape)) return;
+
+			unknownSoundscape.push(soundscape);
+			'Unknown soundscape: $soundscape'.log();
+
+			return;
+		}
+		else
+		{
+			data = soundscapeDataPath.getJson();
+
+			if (unknownSoundscape.contains(soundscape)) unknownSoundscape.remove(soundscape);
+		}
 
 		if (data == null || !data.soundscape.valid()) return;
 
@@ -65,17 +86,42 @@ class PlaySoundscapeHandler implements IPlayHandler
 			{
 				final path = entry.file.gameplaySoundscapesSoundPath().audioExt();
 
-				if (!audioToCache.contains(path) && path.exists()) audioToCache.push(path);
+				if (!audioToCache.contains(path))
+				{
+					if (path.exists()) audioToCache.push(path);
+					else if (!unknownAudio.contains(path))
+					{
+						'Missing Audio Entry: ${entry.file}'.log();
+						unknownAudio.push(path);
+					}
+				}
 			}
 
 			return;
 		}
 
+		var highestTime:NFloat = 0;
+
+		if (data.sync || syncWithPrevious) for (audioFile in audio) if (audioFile != null) if (audioFile.time > highestTime) highestTime = audioFile.time;
+
 		for (entry in data.soundscape)
 		{
 			final path = entry.file.gameplaySoundscapesSoundPath().audioExt();
 
-			if (files.contains(path) || !path.exists()) continue;
+			if (files.contains(path)) continue;
+
+			if (!path.exists())
+			{
+				if (!unknownAudio.contains(path))
+				{
+					'Missing Audio Entry: ${entry.file}'.log();
+					unknownAudio.push(path);
+				}
+
+				continue;
+			}
+
+			if (unknownAudio.contains(path)) unknownAudio.remove(path);
 
 			var audioFile = new Sound().load(path);
 			audio.push(audioFile);
@@ -99,11 +145,8 @@ class PlaySoundscapeHandler implements IPlayHandler
 		refreshComplete = false;
 		refreshSoundscape();
 
-		if (!data.sync) return;
+		if (!data.sync || !syncWithPrevious) return;
 
-		var highestTime:NFloat = 0;
-
-		for (audioFile in audio) if (audioFile.time > highestTime) highestTime = audioFile.time;
 		for (audioFile in audio) audioFile.time = highestTime;
 	}
 
@@ -113,7 +156,11 @@ class PlaySoundscapeHandler implements IPlayHandler
 
 		for (i => audioFile in audio)
 		{
-			if (audioFile == null) continue;
+			if (audioFile == null)
+			{
+				removeAudio(audioFile);
+				continue;
+			}
 
 			final filteredSoundScape = data?.soundscape?.filter(d -> return d.file.gameplaySoundscapesSoundPath().audioExt() == audioFile.filename);
 

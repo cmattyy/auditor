@@ -4,4 +4,4 @@
 
 > (day1/common/job2)
 
-# set_soundscape {"soundscape":"day1/job/ambience"}
+# set_soundscape {"soundscape":"day1/mission/ambience","syncWithPrevious":false}

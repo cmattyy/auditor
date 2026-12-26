@@ -5,4 +5,4 @@
 > "It shall be done" (day2/accepter)
 > "..." (day1/common/job/accept/hesitate)
 
-# set_soundscape {"soundscape":"day1/job/ambience_acceptance"}
+# set_soundscape {"soundscape":"day1/mission/ambience_acceptance"}

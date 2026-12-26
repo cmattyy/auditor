@@ -4,4 +4,4 @@
 
 > "Understood..." (day2/hesitater)
 
-# set_soundscape {"soundscape":"day1/job/ambience_hesitant_acceptance"}
+# set_soundscape {"soundscape":"day1/mission/ambience_hesitant_acceptance"}

@@ -77,7 +77,7 @@ class TouchState extends QueryAssetsState
 
 		var avg = (a + u + d) / 3;
 
-		return avg < 0.2;
+		return avg < 0.3;
 	}
 
 	function end()

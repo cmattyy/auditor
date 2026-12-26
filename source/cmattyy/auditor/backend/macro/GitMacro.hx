@@ -60,18 +60,36 @@ class GitMacro
 
 	public static macro function getHasLocalChanges()
 	{
-		if (Context.defined('display')) return macro '';
+		if (Context.defined('display')) return macro $v{false};
 
 		#if sys
-		var process = new Process('git diff --quiet');
+		var process = new Process('git status --porcelain');
 
-		final hasLocalChanges = process.exitCode(true) == 1;
+		try
+		{
+			final hasLocalChanges = process.stdout.readLine().length > 0;
 
-		process.close();
+			process.close();
 
-		return macro $v{hasLocalChanges};
+			return macro $v{hasLocalChanges};
+		}
+		catch (e)
+		{
+			if (e.message == 'Eof')
+			{
+				// Do nothing.
+				// Eof = No output.
+			}
+			else
+			{
+				// Rethrow other exceptions.
+				throw e;
+			}
+
+			return macro $v{false};
+		}
 		#else
-		return macro '';
+		return macro $v{false};
 		#end
 	}
 }

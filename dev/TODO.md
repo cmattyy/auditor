@@ -2,7 +2,7 @@
 
 - Day 2
 
-- Audio
+- Audio (Almost done)
 
 # Less important
 
@@ -18,3 +18,4 @@
 # Wayy out of scope
 
 - Steam version
+- Kickstarter

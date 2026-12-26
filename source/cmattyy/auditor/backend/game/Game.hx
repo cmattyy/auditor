@@ -1,12 +1,13 @@
 package cmattyy.auditor.backend.game;
 
+import lime.app.Application;
 import flixel.input.mouse.FlxMouse;
 
 class Game
 {
 	public static var VERSION(get, never):String;
 
-	static function get_VERSION():String return Auditor.VERSION;
+	static function get_VERSION():String return Application.current.meta.get('version');
 
 	public static var VERSION_STRING(get, never):String;
 

@@ -4,3 +4,4 @@ Quite embarassed after your last last conversation
 > Wait (day1/embarassed/wait)
 
 # set_soundscape {"soundscape":"day1/ambience/embarassed"}
+# set_scene {"scene":"meeting"}

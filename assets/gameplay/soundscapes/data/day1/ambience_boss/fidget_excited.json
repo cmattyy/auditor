@@ -1,0 +1,15 @@
+{
+    "sync": true,
+    "soundscape": [
+        {
+            "file": "cmattyy/day1/ambience_boss/base",
+            "volume": 0.6,
+            "looping": true
+        },
+        {
+            "file": "cmattyy/day1/ambience_boss/fidget_excited",
+            "volume": 0.6,
+            "looping": true
+        }
+    ]
+}

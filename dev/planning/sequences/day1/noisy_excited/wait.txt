@@ -4,3 +4,4 @@ You blink and your boss appears
 > "HEYA!" (day1/noisy_excited/wait/informal)
 
 # set_soundscape {"soundscape":"day1/ambience_boss/noisy_excited"}
+# set_scene {"scene":"meeting_boss"}

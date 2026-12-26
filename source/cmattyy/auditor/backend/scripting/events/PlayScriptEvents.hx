@@ -52,14 +52,16 @@ class PlayParseSequenceTagsScriptEvent extends ScriptEvent
 {
 	public var sequenceID(default, null):String = null;
 	public var tags(default, null):NArray<PlaySequenceTagData> = null;
+	public var fullyInit(default, null):NBool = null;
 
-	override public function new(sequenceID:String, tags:NArray<PlaySequenceTagData>)
+	override public function new(sequenceID:String, tags:NArray<PlaySequenceTagData>, ?fullyInit:NBool = true)
 	{
 		super();
 
 		this.sequenceID = sequenceID;
 		this.tags = tags;
+		this.fullyInit = fullyInit;
 	}
 
-	override function toString():String return 'PlayParseSequenceTagsScriptEvent(sequenceID: $sequenceID, tags: $tags)';
+	override function toString():String return 'PlayParseSequenceTagsScriptEvent(sequenceID: $sequenceID, tags: $tags, fullyInit: $fullyInit)';
 }

@@ -2,7 +2,7 @@
 	"statement": "\"We've gotten reports\"\n\"In Falug Stalk at the bar MadsunZ.\"\n\"We've gotten reports of a rebel mutant in the area\"",
 	"options": [
 		{
-			"option": "",
+			"option": "Continue",
 			"target": "day1/common/job2"
 		}
 	],
@@ -10,7 +10,7 @@
 		{
 			"tag": "set_soundscape",
 			"data": {
-				"soundscape": "day1/job/ambience"
+				"soundscape": "day1/mission/ambience"
 			}
 		}
 	]

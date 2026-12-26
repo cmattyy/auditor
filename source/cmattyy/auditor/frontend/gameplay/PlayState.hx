@@ -7,8 +7,8 @@ class PlayState extends MenuState
 {
 	public static var instance:PlayState;
 
-	var sequenceHandler:PlaySequenceHandler;
-	var soundscapeHandler:PlaySoundscapeHandler;
+	public var sequenceHandler:PlaySequenceHandler;
+	public var soundscapeHandler:PlaySoundscapeHandler;
 
 	public var novelText:FlxText;
 	public var novelBackdrop:Sprite;
@@ -21,6 +21,8 @@ class PlayState extends MenuState
 	public var startSequence(get, never):String;
 
 	function get_startSequence():String return Save.instance.data.sequencePath ?? Game.STARTING_SEQUENCE;
+
+	public var imagesToCache:Array<String> = [];
 
 	override public function new()
 	{
@@ -51,6 +53,7 @@ class PlayState extends MenuState
 		sequenceHandler = new PlaySequenceHandler(this);
 		soundscapeHandler = new PlaySoundscapeHandler(this);
 
+		'Start sequence : $startSequence'.log();
 		sequenceHandler.setSequence(startSequence, false);
 
 		if (instance != null) instance = null;
@@ -68,6 +71,7 @@ class PlayState extends MenuState
 			case DATA:
 
 			case IMAGE:
+				return imagesToCache;
 		}
 
 		return super.queryAssets(type);
@@ -75,6 +79,8 @@ class PlayState extends MenuState
 
 	override function create()
 	{
+		imagesToCache = [];
+
 		super.create();
 
 		add(novelBackdrop = new Sprite());
@@ -157,7 +163,7 @@ class PlayState extends MenuState
 		super.destroy();
 	}
 
-	public function setScene(newscene:String)
+	public function setScene(newscene:String, ?fullyInit:NBool = false)
 	{
 		if (this.scene == newscene) return;
 
@@ -176,11 +182,19 @@ class PlayState extends MenuState
 			return;
 		}
 
+		final graphic = newscene.gameplayScenesPath().pngExt();
+
+		if (!fullyInit)
+		{
+			imagesToCache.push(graphic);
+			return;
+		}
+
 		if (sceneSprite == null) sceneSprite = new Sprite();
 
 		sceneSprite.applyParams(
 			{
-				graphic: newscene.gameplayScenesPath().pngExt(),
+				graphic: graphic,
 				center: [true, true],
 			});
 

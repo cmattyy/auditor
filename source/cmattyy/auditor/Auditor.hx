@@ -13,8 +13,6 @@ import openfl.events.Event;
 
 class Auditor extends FlxGame
 {
-	public static final VERSION = VersionMacro.getVersion();
-
 	@:allow(cmattyy.auditor.Main)
 	public static var MAIN_THREAD(default, null):FunctionQueuer;
 
@@ -48,8 +46,6 @@ class Auditor extends FlxGame
 		super.create(_);
 
 		FlxG.console.registerClass(Game);
-
-		throw 'Crash Handler Testing';
 	}
 
 	override function update()

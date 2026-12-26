@@ -1,5 +1,7 @@
 # Auditor
 
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
+
 Auditor is a visual novel with more focus on the novel part rather then the visuals, taking place within a world of mutation where you must decide to ally with the mutants or to handle them in whatever way you're told to.
 
 ## Links
