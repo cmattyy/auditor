@@ -5,28 +5,35 @@
 
 	<!-- _________________________________ Custom _______________________________ -->
 
-	<!-- <icon path="dev/icon/8.png" size="8" /> -->
+	<define name="GIT_INFO" if="debug" />
+
 	<icon path="dev/icon/16.png" size="16" />
 	<icon path="dev/icon/24.png" size="24" />
 	<icon path="dev/icon/32.png" size="32" />
 	<icon path="dev/icon/48.png" size="40" />
 	<icon path="dev/icon/48.png" size="48" />
 	<icon path="dev/icon/64.png" size="64" />
-	<!-- <icon path="dev/icon/128.png" size="96" /> -->
-	<!-- <icon path="dev/icon/128.png" size="128" /> -->
-	<!-- <icon path="dev/icon/256.png" size="256" /> -->
-	<!-- <icon path="dev/icon/256.png" size="512" /> -->
-	<!-- <icon path="dev/icon/256.png" size="768" /> -->
-
 	<icon path="dev/icon/128.png" />
 
-	<define name="hscriptPos" />
+	<haxedef name="FLX_NO_HEALTH" />
+	<haxedef name="FLX_NO_MOUSE" if="mobile" />
+	<haxedef name="FLX_NO_KEYBOARD" if="mobile" />
+	<haxedef name="FLX_NO_TOUCH" if="desktop" />
+	<haxedef name="FLX_NO_DEBUG" unless="debug" />
+	<haxedef name="NAPE_RELEASE_BUILD" unless="debug" />
+	<haxedef name="message.reporting" value="pretty" />
 
-	<define name="GIT_INFO" unless="DISABLE_GIT_INFO" />
+
+	<define name="hscriptPos" />
 
 	<define name="lime_disable_assets_version" />
 
 	<define name="openfl_pixel_font" />
+	<define name="openfl_enable_handle_error" />
+
+	<haxedef name="HXCPP_CHECK_POINTER" />
+	<haxedef name="HXCPP_STACK_LINE" />
+	<haxedef name="HXCPP_STACK_TRACE" />
 
 	<!-- _______________________________ Libraries ______________________________ -->
 
@@ -37,7 +44,7 @@
 
 	<!-- _________________________ Application Settings _________________________ -->
 
-	<app title="Auditor" file="Auditor" main="cmattyy.auditor.Auditor" version="16.1"
+	<app title="Auditor" file="Auditor" main="cmattyy.auditor.Main" version="16.2"
 		company="CMattyy" />
 
 	<app preloader="flixel.system.FlxPreloader" />
@@ -69,15 +76,5 @@
 
 	<assets path="assets" exclude="*.ogg" if="web" />
 	<assets path="assets" exclude="*.mp3" unless="web" />
-
-	<!-- ______________________________ Haxedefines _____________________________ -->
-
-	<haxedef name="FLX_NO_HEALTH" />
-	<haxedef name="FLX_NO_MOUSE" if="mobile" />
-	<haxedef name="FLX_NO_KEYBOARD" if="mobile" />
-	<haxedef name="FLX_NO_TOUCH" if="desktop" />
-	<haxedef name="FLX_NO_DEBUG" unless="debug" />
-	<haxedef name="NAPE_RELEASE_BUILD" unless="debug" />
-	<haxedef name="message.reporting" value="pretty" />
 
 </project>

@@ -1,5 +1,7 @@
 package cmattyy.auditor;
 
+import openfl.events.UncaughtErrorEvent;
+import openfl.Lib;
 import haxe.Log;
 import lime.utils.AssetType;
 import haxe.io.Path;
@@ -13,6 +15,7 @@ class Auditor extends FlxGame
 {
 	public static final VERSION = VersionMacro.getVersion();
 
+	@:allow(cmattyy.auditor.Main)
 	public static var MAIN_THREAD(default, null):FunctionQueuer;
 
 	public static var TIME(default, null):NFloat = 0.0;
@@ -21,18 +24,11 @@ class Auditor extends FlxGame
 
 	public function new()
 	{
-		MAIN_THREAD = new FunctionQueuer();
-
 		super(0, 0, TouchState, 60, 60, false, false);
 
-		init();
-	}
+		Controls.instance = new Controls('Primary');
 
-	override function create(_:Event)
-	{
-		super.create(_);
-
-		postCreateInit();
+		Save.instance = new Save();
 
 		FlxG.sound.applySoundCurve = (volume) ->
 		{
@@ -47,24 +43,13 @@ class Auditor extends FlxGame
 		};
 	}
 
-	function init()
+	override function create(_:Event)
 	{
-		WindowTools.resetTitle();
+		super.create(_);
 
-		Log.trace = LogTools.log;
-
-		Controls.instance = new Controls('Primary');
-		Save.instance = new Save();
-
-		ScriptBox.instance = new ScriptBox();
-		ScriptBox.instance.addSignals();
-
-		PlaySequenceManager.preloadSequences();
-	}
-
-	function postCreateInit()
-	{
 		FlxG.console.registerClass(Game);
+
+		throw 'Crash Handler Testing';
 	}
 
 	override function update()

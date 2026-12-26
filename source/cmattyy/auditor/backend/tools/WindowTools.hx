@@ -27,5 +27,14 @@ class WindowTools
 		if (suffix.validTrim()) window.title += ' | ${suffix.trim()}';
 	}
 
-	public static function close() Game.close(true);
+	public static function close() window.close();
+
+	public static function alert(message:String) window.alert(message);
+
+	public static function setTimeout(seconds:Float, ?func:NFunc)
+	{
+		#if web
+		Browser.window.setTimeout(func, seconds * 1000);
+		#end
+	}
 }

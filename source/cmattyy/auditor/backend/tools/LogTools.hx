@@ -8,6 +8,8 @@ class LogTools
 {
 	public static function formatOutput(message:NDynamic, ?infos:PosInfos)
 	{
+		if (infos == null) return '$message';
+
 		if (infos.fileName == null) return '[$infos] $message';
 
 		return '[${new Path(infos.fileName).file}.hx:' + '${infos.lineNumber}'.rpad(' ', 3) + '] $message';
@@ -20,7 +22,7 @@ class LogTools
 		function perform()
 		{
 			#if js
-			if (js.Syntax.typeof(untyped console) != "undefined" && (untyped console).log != null) (untyped console).log(str);
+			Browser.console.log(str);
 			#elseif lua
 			untyped __define_feature__("use._hx_print", _hx_print(str));
 			#elseif sys
@@ -30,6 +32,7 @@ class LogTools
 			#end
 		}
 
-		Game.MAIN_THREAD.add(perform);
+		if (Game.MAIN_THREAD == null) perform();
+		else Game.MAIN_THREAD.add(perform);
 	}
 }

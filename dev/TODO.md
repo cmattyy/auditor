@@ -4,8 +4,6 @@
 
 - Audio
 
-- Crash Handler
-
 # Less important
 
 - Day 3
