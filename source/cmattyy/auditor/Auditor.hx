@@ -43,6 +43,10 @@ class Auditor extends FlxGame
 
 	override function create(_:Event)
 	{
+		#if sys
+		FlxG.plugins.addIfUniqueType(new ScreenshotPlugin());
+		#end
+
 		super.create(_);
 
 		FlxG.console.registerClass(Game);

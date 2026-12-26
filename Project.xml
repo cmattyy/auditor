@@ -43,7 +43,7 @@
 
 	<!-- _________________________ Application Settings _________________________ -->
 
-	<app title="Auditor" file="Auditor" main="cmattyy.auditor.Main" version="17.0"
+	<app title="Auditor" file="Auditor" main="cmattyy.auditor.Main" version="17.1"
 		company="CMattyy" />
 
 	<app preloader="flixel.system.FlxPreloader" />
