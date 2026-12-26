@@ -1,0 +1,5 @@
+"8am tommorow at Falug Stalk at MadsunZ"
+"Within the grass to the left of the door."
+"Hide in the bushes and wait for the blue one"
+
+> "Understood" (day1/dock/answer/understood)

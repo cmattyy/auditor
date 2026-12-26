@@ -1,0 +1,7 @@
+"Silent one eh?"
+"That is perfect for the job..."
+"But we don't really do late people..."
+
+> Beg (day0/layer_3/call/silent/beg)
+> Silence (day0/layer_3/call/silent/silence)
+> Hang up (day0/layer_3/call/silent/hangup)

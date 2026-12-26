@@ -52,6 +52,9 @@ class SeqViewerSelectorSubState extends MenuSubState
 
 	override function create()
 	{
+		selection = seqViewer?.sequenceList?.indexOf(seqViewer?.sequenceID ?? null);
+		if (selection < 0) selection = 0;
+
 		super.create();
 	}
 

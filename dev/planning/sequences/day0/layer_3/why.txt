@@ -1,0 +1,7 @@
+You think to last week, You were being interviewed for a job that pays $350 - $700 per day of work.
+You don't remember the specifics though...
+
+> ANSWER! (day0/layer_3/answer)
+> Do I REALLY need to? (day0/layer_4/do_i_gotta_gotta)
+
+# set_soundscape {"soundscape":"day0/phone_alone"}

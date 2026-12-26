@@ -1,0 +1,10 @@
+{
+	"statement": "\"HELLO CHARLES!!\"\n\"...\"\n\"It's quite pleasant to see you in person!\"",
+	"options": [
+		{
+			"option": "\"SAME TO YOU SIR!\"",
+			"target": "day1/noisy_excited/wait/formal/same"
+		}
+	],
+	"tags": []
+}

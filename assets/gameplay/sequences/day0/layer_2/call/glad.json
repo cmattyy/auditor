@@ -1,0 +1,18 @@
+{
+	"statement": "\"May your joy be rewarded\"\n\"You've been hired!\"",
+	"options": [
+		{
+			"option": "\"Holy shit!\"",
+			"target": "day0/layer_1/call/hired/holymoly"
+		},
+		{
+			"option": "Fidget",
+			"target": "day0/layer_1/call/hired/fidget"
+		},
+		{
+			"option": "Squeal",
+			"target": "day0/layer_1/call/hired/squeal"
+		}
+	],
+	"tags": []
+}

@@ -1,0 +1,14 @@
+{
+	"statement": "\"Is that going to be a problem?\"",
+	"options": [
+		{
+			"option": "Yes",
+			"target": "day1/common/job/hesitate/resist/yes"
+		},
+		{
+			"option": "No",
+			"target": "day1/common/job/hesitate/resist/accept"
+		}
+	],
+	"tags": []
+}

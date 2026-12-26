@@ -1,0 +1,5 @@
+"Well then that settles it."
+"Goodbye Charles."
+
+> "Goodbye..." [ending-4]
+> "..." [ending-4]

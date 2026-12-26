@@ -1,0 +1,10 @@
+{
+	"statement": "\"Good.\"\n\"Don't fuck this up.\"",
+	"options": [
+		{
+			"option": "\"Yes sir\"",
+			"target": "day2/studder_hesitant"
+		}
+	],
+	"tags": []
+}

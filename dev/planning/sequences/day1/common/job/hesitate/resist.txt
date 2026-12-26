@@ -1,0 +1,4 @@
+"Is that going to be a problem?"
+
+> Yes (day1/common/job/hesitate/resist/yes)
+> No (day1/common/job/hesitate/resist/accept)

@@ -1,0 +1,18 @@
+{
+	"statement": "\"I could forgive you...\"\n\"But this...\"\n\"This cannot go unpunished.\"",
+	"options": [
+		{
+			"option": "\"Dock my pay!\"",
+			"target": "day0/layer_3/call/sorry/dock"
+		},
+		{
+			"option": "\"#^%@!\"",
+			"target": "day0/layer_3/call/sorry/studder"
+		},
+		{
+			"option": "Hang up",
+			"target": "day0/layer_3/call/sorry/hangup"
+		}
+	],
+	"tags": []
+}

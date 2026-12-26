@@ -1,0 +1,13 @@
+{
+	"statement": "It's 10:56am\nYou've been impatiently waiting for almost 2 hours",
+	"options": [
+		{
+			"option": "Wait",
+			"event": {
+				"data": "debug",
+				"event": "ending"
+			}
+		}
+	],
+	"tags": []
+}

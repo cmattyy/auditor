@@ -1,0 +1,20 @@
+{
+	"statement": "\"Begging will do you no good Charles\"\n\"In this mutated world we need rapid action\"\n\"You thus cannot be hired.\"\n\"Good day sir.\"",
+	"options": [
+		{
+			"option": "\"Good day...\"",
+			"event": {
+				"data": "5",
+				"event": "ending"
+			}
+		},
+		{
+			"option": "\"...\"",
+			"event": {
+				"data": "5",
+				"event": "ending"
+			}
+		}
+	],
+	"tags": []
+}

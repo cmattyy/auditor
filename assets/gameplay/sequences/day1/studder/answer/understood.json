@@ -1,0 +1,14 @@
+{
+	"statement": "\"Your materials will already be there for you\"\n\"Don't fuck this up.\"",
+	"options": [
+		{
+			"option": "\"Yes sir\"",
+			"target": "day2/studder"
+		},
+		{
+			"option": "\"No\"",
+			"target": "day1/studder/answer/understood/no"
+		}
+	],
+	"tags": []
+}

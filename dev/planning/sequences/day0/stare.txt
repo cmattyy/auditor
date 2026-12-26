@@ -1,0 +1,9 @@
+
+Your phone starts vibrating.
+The call is from a "JOB 'AM I HIRED?' PERSON"
+
+> Answer (day0/layer_1/answer)
+> Do I really need to? (day0/layer_2/do_i_gotta)
+> Who's that again? (day0/layer_2/whodis)
+
+# set_soundscape {"soundscape":"day0/phone"}

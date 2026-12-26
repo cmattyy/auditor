@@ -1,0 +1,14 @@
+{
+	"statement": "\"Dear god you're pathetic.\"\n\"Studdering over your own words.\"\n\"You're hired but only out of pity.\"\n\"Your first assignment will be assigned through a text\"\n\"Goodbye Charles\"",
+	"options": [
+		{
+			"option": "\"...\"",
+			"target": "day1/studder"
+		},
+		{
+			"option": "\"Goodbye...\"",
+			"target": "day1/studder"
+		}
+	],
+	"tags": []
+}

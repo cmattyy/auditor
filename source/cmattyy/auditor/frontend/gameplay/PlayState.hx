@@ -159,6 +159,8 @@ class PlayState extends MenuState
 
 	public function setScene(newscene:String)
 	{
+		if (this.scene == newscene) return;
+
 		this.scene = newscene;
 
 		if (newscene == null)

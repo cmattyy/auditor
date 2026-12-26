@@ -1,0 +1,6 @@
+"May your joy be rewarded"
+"You've been hired!"
+
+> "Holy shit!" (day0/layer_1/call/hired/holymoly)
+> Fidget (day0/layer_1/call/hired/fidget)
+> Squeal (day0/layer_1/call/hired/squeal)

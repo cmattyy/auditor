@@ -1,0 +1,5 @@
+"That's none of your concern."
+"You're just here to handle them."
+
+> "Yes sir" (day1/dock/answer/understood/no/lie/questions/yes)
+> "No sir" (day1/studder/answer/understood/no/questions)

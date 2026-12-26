@@ -2,16 +2,21 @@
 	"statement": "\"Hello there Charles!\"\n\"Great to be speaking with you!\"",
 	"options": [
 		{
-			"option": "a",
-			"target": "day0/layer_2/call/a"
+			"option": "\"Glad to talk to you!\"",
+			"target": "day0/layer_2/call/glad"
 		},
 		{
-			"option": "b",
-			"target": "day0/layer_2/call/b"
+			"option": "\"Is this a good call or a bad call?\"",
+			"target": "day0/layer_2/call/good_or_bad"
 		},
 		{
-			"option": "c",
-			"target": "day0/layer_2/call/c"
+			"option": "Hang up",
+			"target": "day0/layer_2/call/hangup"
+		}
+	],
+	"tags": [
+		{
+			"tag": "stop_soundscape"
 		}
 	]
 }

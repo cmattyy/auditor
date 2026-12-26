@@ -13,5 +13,10 @@
 			"option": "Hang up",
 			"target": "day0/layer_1/call/hangup"
 		}
+	],
+	"tags": [
+		{
+			"tag": "stop_soundscape"
+		}
 	]
 }

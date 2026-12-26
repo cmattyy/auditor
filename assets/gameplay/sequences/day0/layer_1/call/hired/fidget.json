@@ -5,5 +5,13 @@
 			"option": "",
 			"target": "day0/layer_1/call/hired/fidget/oops"
 		}
+	],
+	"tags": [
+		{
+			"tag": "set_soundscape",
+			"data": {
+				"soundscape": "common/bonk"
+			}
+		}
 	]
 }

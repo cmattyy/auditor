@@ -1,0 +1,5 @@
+You hang up.
+
+> [ending-6]
+
+# set_soundscape {"soundscape":"common/hangup"}

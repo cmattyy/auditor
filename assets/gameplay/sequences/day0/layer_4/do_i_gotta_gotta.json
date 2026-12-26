@@ -1,17 +1,17 @@
 {
-    "statement": "The phone stops vibrating...\n\nI guess it doesn't matter now...",
-    "options": [
-        {
-            "option": "Shit.",
-            "event": {
-                "event": "ending",
-                "data": "0"
-            }
-        }
-    ],
-    "tags": [
-        {
-            "tag": "stop_soundscape"
-        }
-    ]
+	"statement": "The phone stops vibrating...\nI guess it doesn't matter now...,",
+	"options": [
+		{
+			"option": "Shit.",
+			"event": {
+				"data": "0",
+				"event": "ending"
+			}
+		}
+	],
+	"tags": [
+		{
+			"tag": "stop_soundscape"
+		}
+	]
 }

@@ -16,6 +16,12 @@ bfxr.net - Sounds
         | UI_confirm
         | UI_select
 
+Minecraft - Minecraft Assets
+    by Mojang Studios
+
+Mineimator - 3D Minecraft BGs
+    by stuffbydavid (Github username)
+
 --- SPECIAL THANKS ---
 
 Welcome to the Dark Place - Gameplay Inspiration

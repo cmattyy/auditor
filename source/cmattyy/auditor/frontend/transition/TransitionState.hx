@@ -105,8 +105,6 @@ class TransitionState extends State
 
 		for (type => assetList in assets) for (asset in assetList)
 		{
-			trace(asset);
-
 			var func = () -> cacheAsset(type, asset);
 			ThreadTools.thread(func);
 		}

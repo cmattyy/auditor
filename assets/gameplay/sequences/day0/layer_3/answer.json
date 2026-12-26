@@ -13,5 +13,10 @@
 			"option": "\"...\"",
 			"target": "day0/layer_3/call/silent"
 		}
+	],
+	"tags": [
+		{
+			"tag": "stop_soundscape"
+		}
 	]
 }

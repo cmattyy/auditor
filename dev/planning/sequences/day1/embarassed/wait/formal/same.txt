@@ -1,0 +1,6 @@
+"Please Charles."
+"Calm down with the formalities."
+"It's just me and you here."
+
+> "Sorry..." (day1/embarassed/wait/formal/same/sorry)
+> "Apologies..." (day1/embarassed/wait/formal/same/apologies)

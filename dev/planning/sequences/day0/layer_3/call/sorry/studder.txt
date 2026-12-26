@@ -1,0 +1,8 @@
+"Dear god you're pathetic."
+"Studdering over your own words."
+"You're hired but only out of pity."
+"Your first assignment will be assigned through a text"
+"Goodbye Charles"
+
+> "..." (day1/studder)
+> "Goodbye..." (day1/studder)

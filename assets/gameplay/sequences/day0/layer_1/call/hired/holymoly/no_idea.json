@@ -3,7 +3,8 @@
 	"options": [
 		{
 			"option": "\"See you!\"",
-			"target": "day1/excited"
+			"target": "day1/vulgar_excited"
 		}
-	]
+	],
+	"tags": []
 }

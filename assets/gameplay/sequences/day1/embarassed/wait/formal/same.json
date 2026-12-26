@@ -1,0 +1,14 @@
+{
+	"statement": "\"Please Charles.\"\n\"Calm down with the formalities.\"\n\"It's just me and you here.\"",
+	"options": [
+		{
+			"option": "\"Sorry...\"",
+			"target": "day1/embarassed/wait/formal/same/sorry"
+		},
+		{
+			"option": "\"Apologies...\"",
+			"target": "day1/embarassed/wait/formal/same/apologies"
+		}
+	],
+	"tags": []
+}

@@ -5,7 +5,8 @@ import flixel.text.FlxText;
 class SequenceViewerState extends QueryAssetsState
 {
 	public var sequence:PlaySequenceData;
-	public var sequenceList:Array<String> = [];
+	public var sequenceID:String;
+	public var sequenceList:Array<String> = null;
 
 	public var novelText:FlxText;
 	public var bottomText:FlxText;
@@ -29,6 +30,8 @@ class SequenceViewerState extends QueryAssetsState
 
 	override function create()
 	{
+		sequenceList ??= PlaySequenceManager.getAllSequences();
+
 		super.create();
 
 		novelText = new FlxText(0, 0, Game.WIDTH - 32, '${sequenceList.length} sequence(s) loaded', 32);
@@ -54,13 +57,14 @@ class SequenceViewerState extends QueryAssetsState
 	public function acceptSelection(newSequence:String)
 	{
 		sequence = PlaySequenceManager.getSequence(newSequence);
+		sequenceID = newSequence;
 
 		novelText.text = sequence?.statement ?? 'Null Statement from ${newSequence}';
 		novelText.screenCenter(X);
 
 		bottomText.text = 'Sequence : ${newSequence}';
 
-		WindowTools.setTitleSuffix('Sequence : $newSequence');
+		WindowTools.setTitleSuffix('Sequence #${sequenceList.indexOf(sequenceID) + 1}');
 	}
 
 	public function moveToSelector()

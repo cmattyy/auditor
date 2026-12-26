@@ -1,0 +1,13 @@
+{
+	"statement": "You hang up,\nIt feels right for some reason, but at the same time wrong.",
+	"options": [
+		{
+			"option": "",
+			"event": {
+				"data": "3",
+				"event": "ending"
+			}
+		}
+	],
+	"tags": []
+}

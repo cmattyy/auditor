@@ -56,4 +56,19 @@ class PlaySequenceManager
 
 		return list;
 	}
+
+	public static function preloadSequences()
+	{
+		var soundscapeHandler = new PlaySoundscapeHandler(null);
+		var nonexistantAudio:NStringArray = [];
+
+		for (id in getAllSequences())
+		{
+			soundscapeHandler.parseSequenceTags(getSequence(id)?.tags ?? [], false);
+
+			if (soundscapeHandler.audioToCache.length > 0) for (f in soundscapeHandler.audioToCache) if (!f.exists()) nonexistantAudio.push(f);
+		}
+
+		for (f in nonexistantAudio) 'Missing Audio : $f'.log();
+	}
 }

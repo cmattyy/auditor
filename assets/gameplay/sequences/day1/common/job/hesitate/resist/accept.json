@@ -1,0 +1,17 @@
+{
+	"statement": "\"Good.\"\n\"8AM.\"\n\"Tommorow.\"",
+	"options": [
+		{
+			"option": "\"Understood...\"",
+			"target": "day2/hesitater"
+		}
+	],
+	"tags": [
+		{
+			"tag": "set_soundscape",
+			"data": {
+				"soundscape": "day1/job/ambience_hesitant_acceptance"
+			}
+		}
+	]
+}

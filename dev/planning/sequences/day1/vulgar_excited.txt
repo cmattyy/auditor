@@ -1,5 +1,7 @@
 You sit waiting for your boss
 Quite excited still for the job
-While feeling a bit embarrased after your last last conversation
+While feeling a little bit embarrased after your last last conversation
 
-> a (day1/excited/a)
+> Wait (day1/vulgar_excited/wait)
+
+# set_soundscape {"soundscape":"day1/ambience/vulgar_excited"}

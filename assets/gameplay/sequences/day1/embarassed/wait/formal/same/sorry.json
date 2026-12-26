@@ -1,0 +1,10 @@
+{
+	"statement": "\"It's all good.\"\n\"Now let us get to business.\"",
+	"options": [
+		{
+			"option": "\"?\"",
+			"target": "day1/common/job1"
+		}
+	],
+	"tags": []
+}

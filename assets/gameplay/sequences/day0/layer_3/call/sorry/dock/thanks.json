@@ -1,0 +1,10 @@
+{
+	"statement": "\"Shut up.\"",
+	"options": [
+		{
+			"option": "\"...\"",
+			"target": "day1/dock"
+		}
+	],
+	"tags": []
+}

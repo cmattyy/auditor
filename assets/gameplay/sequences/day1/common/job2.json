@@ -1,0 +1,14 @@
+{
+	"statement": "\"We need you to look out for it.\"\n\"And to handle it.\"",
+	"options": [
+		{
+			"option": "\"When do I start?\"",
+			"target": "day1/common/job/accept"
+		},
+		{
+			"option": "\"You want me to kill them?\"",
+			"target": "day1/common/job/hesitate"
+		}
+	],
+	"tags": []
+}

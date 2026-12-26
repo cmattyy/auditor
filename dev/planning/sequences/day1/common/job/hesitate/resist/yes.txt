@@ -1,0 +1,4 @@
+"Then I'm going to have to deny you the job"
+
+> "So be it" [ending-13]
+> "...Fine" (day1/common/job/hesitate/resist/accept)

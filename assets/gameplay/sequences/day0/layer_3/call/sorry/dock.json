@@ -1,0 +1,14 @@
+{
+	"statement": "\"I suppose that would be a sufficient punishment.\"\n\"A 50% dock in your pay.\"\n\"Effective immediately\"",
+	"options": [
+		{
+			"option": "\"Thank you...\"",
+			"target": "day0/layer_3/call/sorry/dock/thanks"
+		},
+		{
+			"option": "\"...\"",
+			"target": "day1/dock"
+		}
+	],
+	"tags": []
+}

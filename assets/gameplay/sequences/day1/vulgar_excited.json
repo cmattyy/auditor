@@ -1,9 +1,17 @@
 {
-	"statement": "You sit waiting for your boss\nQuite excited still for the job\nWhile feeling a bit embarrased after your last last conversation",
+	"statement": "You sit waiting for your boss\nQuite excited still for the job\nWhile feeling a little bit embarrased after your last last conversation",
 	"options": [
 		{
-			"option": "a",
-			"target": "day1/excited/a"
+			"option": "Wait",
+			"target": "day1/vulgar_excited/wait"
+		}
+	],
+	"tags": [
+		{
+			"tag": "set_soundscape",
+			"data": {
+				"soundscape": "day1/ambience/vulgar_excited"
+			}
 		}
 	]
 }

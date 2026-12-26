@@ -1,0 +1,5 @@
+"That's none of your business."
+"Do you want this job or not?"
+
+> "Yes sir" (day1/studder/answer/understood/no/questions/yes)
+> "No sir" (day1/studder/answer/understood/no/questions/no)

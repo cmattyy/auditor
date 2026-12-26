@@ -1,0 +1,7 @@
+"I could forgive you..."
+"But this..."
+"This cannot go unpunished."
+
+> "Dock my pay!" (day0/layer_3/call/sorry/dock)
+> "#^%@!" (day0/layer_3/call/sorry/studder)
+> Hang up (day0/layer_3/call/sorry/hangup)

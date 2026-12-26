@@ -2,8 +2,16 @@
 	"statement": "You sit waiting for your boss\nQuite embarassed after your last last conversation",
 	"options": [
 		{
-			"option": "a",
-			"target": "day1/embarassed/a"
+			"option": "Wait",
+			"target": "day1/embarassed/wait"
+		}
+	],
+	"tags": [
+		{
+			"tag": "set_soundscape",
+			"data": {
+				"soundscape": "day1/ambience/embarassed"
+			}
 		}
 	]
 }

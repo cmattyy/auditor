@@ -1,0 +1,21 @@
+{
+	"statement": "\"We want it handled\"",
+	"options": [
+		{
+			"option": "\"You want them dead?\"",
+			"target": "day1/common/job/hesitate/resist"
+		},
+		{
+			"option": "\"When do I start?\"",
+			"target": "day1/common/job/accept"
+		}
+	],
+	"tags": [
+		{
+			"tag": "set_soundscape",
+			"data": {
+				"soundscape": "day1/job/ambience_hesitant"
+			}
+		}
+	]
+}

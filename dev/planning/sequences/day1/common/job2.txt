@@ -1,0 +1,5 @@
+"We need you to look out for it."
+"And to handle it."
+
+> "When do I start?" (day1/common/job/accept)
+> "You want me to kill them?" (day1/common/job/hesitate)

@@ -1,0 +1,21 @@
+{
+	"statement": "\"8am tommorow\"\n\"It normally is there from 6am - 12pm\"\n\"8 is the sweet spot\"",
+	"options": [
+		{
+			"option": "\"It shall be done\"",
+			"target": "day2/accepter"
+		},
+		{
+			"option": "\"...\"",
+			"target": "day1/common/job/accept/hesitate"
+		}
+	],
+	"tags": [
+		{
+			"tag": "set_soundscape",
+			"data": {
+				"soundscape": "day1/job/ambience_acceptance"
+			}
+		}
+	]
+}

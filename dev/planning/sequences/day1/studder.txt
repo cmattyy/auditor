@@ -1,0 +1,6 @@
+You're at home in your bed
+You're just waking up
+Your phone's ringing
+
+> Answer (day1/studder/answer)
+> Don't answer (day1/studder/dont_answer)

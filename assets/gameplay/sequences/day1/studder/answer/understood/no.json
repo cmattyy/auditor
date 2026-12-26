@@ -1,0 +1,14 @@
+{
+	"statement": "\"Excuse me?\"",
+	"options": [
+		{
+			"option": "\"Who am I after?\"",
+			"target": "day1/studder/answer/understood/no/questions"
+		},
+		{
+			"option": "\"Sorry sir, that wasn't for you\"",
+			"target": "day1/studder/answer/understood/no/lie"
+		}
+	],
+	"tags": []
+}

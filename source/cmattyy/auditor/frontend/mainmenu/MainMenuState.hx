@@ -12,7 +12,7 @@ class MainMenuState extends MenuState
 			MainMenuOptions.NEW,
 			// MainMenuOptions.MEDALS,
 			MainMenuOptions.CREDITS,
-			MainMenuOptions.OPTIONS,
+			// MainMenuOptions.OPTIONS,
 			MainMenuOptions.QUIT,
 		];
 

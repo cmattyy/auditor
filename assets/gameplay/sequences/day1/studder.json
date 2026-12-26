@@ -1,0 +1,14 @@
+{
+	"statement": "You're at home in your bed\nYou're just waking up\nYour phone's ringing",
+	"options": [
+		{
+			"option": "Answer",
+			"target": "day1/studder/answer"
+		},
+		{
+			"option": "Don't answer",
+			"target": "day1/studder/dont_answer"
+		}
+	],
+	"tags": []
+}

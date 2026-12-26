@@ -1,0 +1,10 @@
+{
+	"statement": "\"8am tommorow at Falug Stalk at MadsunZ\"\n\"Within the grass to the left of the door.\"\n\"Hide in the bushes and wait for the blue one\"",
+	"options": [
+		{
+			"option": "\"Understood\"",
+			"target": "day1/studder/answer/understood"
+		}
+	],
+	"tags": []
+}

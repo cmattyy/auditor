@@ -1,0 +1,13 @@
+{
+	"statement": "\"If it's such a problem then you're not a good fit for the job\"",
+	"options": [
+		{
+			"option": "\"Fine\"",
+			"event": {
+				"data": "13",
+				"event": "ending"
+			}
+		}
+	],
+	"tags": []
+}

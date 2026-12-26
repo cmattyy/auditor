@@ -1,0 +1,10 @@
+{
+	"statement": "\"Hello Charles,\"\n\"It's quite nice to see you in person!\"",
+	"options": [
+		{
+			"option": "\"Same to you sir!\"",
+			"target": "day1/embarassed/wait/formal/same"
+		}
+	],
+	"tags": []
+}

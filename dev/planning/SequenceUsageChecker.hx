@@ -1,5 +1,6 @@
 package dev.planning;
 
+import sys.FileSystem;
 import sys.io.File;
 import dev.planning.SequencePlanToSequenceFile;
 import json2object.*;
@@ -27,6 +28,9 @@ class SequenceUsageChecker
 		for (fileID in files)
 		{
 			var fullpath = 'assets/gameplay/sequences/$fileID.json';
+
+			if (!FileSystem.exists(fullpath)) continue;
+
 			var parsed:SequenceFile = new JsonParser<SequenceFile>().fromJson(File.getContent(fullpath));
 
 			for (option in parsed?.options ?? [])
@@ -34,14 +38,17 @@ class SequenceUsageChecker
 				if (option.target == null) continue;
 
 				if (filesUseCount.exists(option.target)) filesUseCount.set(option.target, (filesUseCount.get(option.target) + 1));
+				#if !IGNORE_NONEXISTANT
+				else filesUseCount.set('${option.target} ($fileID)', -1);
+				#end
 			}
 		}
 
 		for (key => value in filesUseCount)
 		{
 			if (value > 0) continue;
-			
-			Sys.println('$key : $value');
+
+			Sys.println('${key} : $value');
 		}
 	}
 }

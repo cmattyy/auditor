@@ -2,4 +2,4 @@
 "Just tone it down for once you're on duty"
 "Cya"
 
-> "See you!" (day1/excited)
+> "See you!" (day1/vulgar_excited)

@@ -1,0 +1,18 @@
+{
+	"statement": "\"Silent one eh?\"\n\"That is perfect for the job...\"\n\"But we don't really do late people...\"",
+	"options": [
+		{
+			"option": "Beg",
+			"target": "day0/layer_3/call/silent/beg"
+		},
+		{
+			"option": "Silence",
+			"target": "day0/layer_3/call/silent/silence"
+		},
+		{
+			"option": "Hang up",
+			"target": "day0/layer_3/call/silent/hangup"
+		}
+	],
+	"tags": []
+}

@@ -28,14 +28,6 @@ class LogTools
 			#end
 		}
 
-		try
-		{
-			perform();
-		}
-		catch (e)
-		{
-			throw e;
-			// Game.MAIN_THREAD.add(perform);
-		}
+		Game.MAIN_THREAD.add(perform);
 	}
 }

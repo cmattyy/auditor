@@ -1,0 +1,20 @@
+{
+	"statement": "\"Well then that settles it.\"\n\"Goodbye Charles.\"",
+	"options": [
+		{
+			"option": "\"Goodbye...\"",
+			"event": {
+				"data": "4",
+				"event": "ending"
+			}
+		},
+		{
+			"option": "\"...\"",
+			"event": {
+				"data": "4",
+				"event": "ending"
+			}
+		}
+	],
+	"tags": []
+}

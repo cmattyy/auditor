@@ -1,0 +1,14 @@
+{
+	"statement": "\"Uh-huh...\"\n\"8am. Falug Stalk\"\n\"MadsunZ\"",
+	"options": [
+		{
+			"option": "\"Yes sir\"",
+			"target": "day2/dock_hesitant"
+		},
+		{
+			"option": "\"Who am I after?\"",
+			"target": "day1/dock/answer/understood/no/lie/questions"
+		}
+	],
+	"tags": []
+}

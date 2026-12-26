@@ -1,0 +1,13 @@
+--library json2object
+
+--each
+
+-D FORCE_SPTSF
+
+-m dev.planning.SequencePlanToSequenceFile
+--interp
+
+--next
+
+-m dev.planning.SequenceUsageChecker
+--interp

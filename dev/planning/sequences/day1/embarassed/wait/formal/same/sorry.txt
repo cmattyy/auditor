@@ -1,0 +1,5 @@
+"It's all good."
+
+"Now let us get to business."
+
+> "?" (day1/common/job1)

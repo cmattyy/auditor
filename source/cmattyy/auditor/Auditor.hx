@@ -20,7 +20,7 @@ class Auditor extends FlxGame
 	public function new()
 	{
 		mainThread = new FunctionQueuer();
-		
+
 		super(0, 0, null, 60, 60, true, false);
 
 		init();
@@ -58,6 +58,8 @@ class Auditor extends FlxGame
 
 		ScriptBox.instance = new ScriptBox();
 		ScriptBox.instance.addSignals();
+
+		PlaySequenceManager.preloadSequences();
 	}
 
 	function postCreateInit()
@@ -65,7 +67,7 @@ class Auditor extends FlxGame
 		FlxG.console.registerClass(Game);
 	}
 
-	var inTouch:NBool = #if web true #else false #end;
+	var inTouch:NBool = true;
 	var touch:Sprite;
 
 	function createTouchState()

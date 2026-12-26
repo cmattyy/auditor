@@ -1,0 +1,13 @@
+{
+	"statement": "Your phone rings rings and rings.\nAnd eventually stops.",
+	"options": [
+		{
+			"option": "",
+			"event": {
+				"data": "12",
+				"event": "ending"
+			}
+		}
+	],
+	"tags": []
+}

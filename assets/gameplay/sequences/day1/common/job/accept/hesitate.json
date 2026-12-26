@@ -1,0 +1,21 @@
+{
+	"statement": "\"What?\"",
+	"options": [
+		{
+			"option": "\"Nothing.\"",
+			"target": "day2/hesitater"
+		},
+		{
+			"option": "\"You want me to kill them?\"",
+			"target": "day1/common/job/accept/hesitate/resist"
+		}
+	],
+	"tags": [
+		{
+			"tag": "set_soundscape",
+			"data": {
+				"soundscape": "day1/job/ambience_acceptance_hesitant"
+			}
+		}
+	]
+}

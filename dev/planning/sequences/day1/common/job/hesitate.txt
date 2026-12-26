@@ -1,0 +1,6 @@
+"We want it handled"
+
+> "You want them dead?" (day1/common/job/hesitate/resist)
+> "When do I start?" (day1/common/job/accept)
+
+# set_soundscape {"soundscape":"day1/job/ambience_hesitant"}

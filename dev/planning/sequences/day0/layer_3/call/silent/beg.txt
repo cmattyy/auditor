@@ -1,0 +1,7 @@
+"Begging will do you no good Charles"
+"In this mutated world we need rapid action"
+"You thus cannot be hired."
+"Good day sir."
+
+> "Good day..." [ending-5]
+> "..." [ending-5]

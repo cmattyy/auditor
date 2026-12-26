@@ -1,0 +1,17 @@
+{
+	"statement": "\"Then I'm going to have to deny you the job\"",
+	"options": [
+		{
+			"option": "\"So be it\"",
+			"event": {
+				"data": "13",
+				"event": "ending"
+			}
+		},
+		{
+			"option": "\"...Fine\"",
+			"target": "day1/common/job/hesitate/resist/accept"
+		}
+	],
+	"tags": []
+}

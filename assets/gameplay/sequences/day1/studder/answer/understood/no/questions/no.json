@@ -1,0 +1,13 @@
+{
+	"statement": "\"So be it.\"",
+	"options": [
+		{
+			"option": "\"...\"",
+			"event": {
+				"data": "9",
+				"event": "ending"
+			}
+		}
+	],
+	"tags": []
+}

@@ -1,0 +1,5 @@
+"Your materials will already be there for you"
+"Don't fuck this up."
+
+> "Yes sir" (day2/dock)
+> "No" (day1/dock/answer/understood/no)

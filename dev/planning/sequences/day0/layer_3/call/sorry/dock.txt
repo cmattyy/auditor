@@ -1,0 +1,6 @@
+"I suppose that would be a sufficient punishment."
+"A 50% dock in your pay."
+"Effective immediately"
+
+> "Thank you..." (day0/layer_3/call/sorry/dock/thanks)
+> "..." (day1/dock)

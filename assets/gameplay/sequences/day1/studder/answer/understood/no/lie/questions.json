@@ -1,0 +1,14 @@
+{
+	"statement": "\"That's none of your concern.\"\n\"You're just here to handle them.\"",
+	"options": [
+		{
+			"option": "\"Yes sir\"",
+			"target": "day1/studder/answer/understood/no/lie/questions/yes"
+		},
+		{
+			"option": "\"No sir\"",
+			"target": "day1/studder/answer/understood/no/questions"
+		}
+	],
+	"tags": []
+}

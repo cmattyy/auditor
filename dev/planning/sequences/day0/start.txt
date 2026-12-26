@@ -1,0 +1,5 @@
+It's 6:56 PM, You're laying in bed, staring at the ceiling.
+
+> Stare (day0/stare)
+
+# set_soundscape {"soundscape":"day0/intro"}

@@ -1,0 +1,21 @@
+{
+	"statement": "You blink and your boss appears",
+	"options": [
+		{
+			"option": "\"Hello sir!!\"",
+			"target": "day1/embarassed/wait/formal"
+		},
+		{
+			"option": "\"Heya!!\"",
+			"target": "day1/embarassed/wait/informal"
+		}
+	],
+	"tags": [
+		{
+			"tag": "set_soundscape",
+			"data": {
+				"soundscape": "day1/ambience_boss/fidget_excited"
+			}
+		}
+	]
+}

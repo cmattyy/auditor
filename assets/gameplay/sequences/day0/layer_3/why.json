@@ -1,21 +1,21 @@
 {
-    "statement": "You think to last week quickly, You were being interviewed for a job that pays $350 - $700 per day of work.\nYou don't remember the specifics though...",
-    "options": [
-        {
-            "option": "ANSWER!",
-            "target": "day0/layer_3/answer"
-        },
-        {
-            "option": "Do I really need to?",
-            "target": "day0/layer_4/do_i_gotta_gotta"
-        }
-    ],
-    "tags": [
-        {
-            "tag": "set_soundscape",
-            "data": {
-                "soundscape": "day0-phone_alone"
-            }
-        }
-    ]
+	"statement": "You think to last week, You were being interviewed for a job that pays $350 - $700 per day of work.\nYou don't remember the specifics though...",
+	"options": [
+		{
+			"option": "ANSWER!",
+			"target": "day0/layer_3/answer"
+		},
+		{
+			"option": "Do I REALLY need to?",
+			"target": "day0/layer_4/do_i_gotta_gotta"
+		}
+	],
+	"tags": [
+		{
+			"tag": "set_soundscape",
+			"data": {
+				"soundscape": "day0/phone_alone"
+			}
+		}
+	]
 }

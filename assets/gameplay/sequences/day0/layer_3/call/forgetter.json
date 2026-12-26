@@ -1,0 +1,20 @@
+{
+	"statement": "\"That's a terrible excuse Charles.\"",
+	"options": [
+		{
+			"option": "\"...\"",
+			"event": {
+				"data": "10",
+				"event": "ending"
+			}
+		},
+		{
+			"option": "\"I know...\"",
+			"event": {
+				"data": "11",
+				"event": "ending"
+			}
+		}
+	],
+	"tags": []
+}

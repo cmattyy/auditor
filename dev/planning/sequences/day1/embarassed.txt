@@ -1,4 +1,6 @@
 You sit waiting for your boss
 Quite embarassed after your last last conversation
 
-> a (day1/embarassed/a)
+> Wait (day1/embarassed/wait)
+
+# set_soundscape {"soundscape":"day1/ambience/embarassed"}

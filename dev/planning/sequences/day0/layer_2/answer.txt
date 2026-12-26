@@ -1,6 +1,8 @@
 "Hello there Charles!"
 "Great to be speaking with you!"
 
-> a (day0/layer_2/call/a)
-> b (day0/layer_2/call/b)
-> c (day0/layer_2/call/c)
+> "Glad to talk to you!" (day0/layer_2/call/glad)
+> "Is this a good call or a bad call?" (day0/layer_2/call/good_or_bad)
+> Hang up (day0/layer_2/call/hangup)
+
+# stop_soundscape

@@ -1,0 +1,20 @@
+{
+	"statement": "You hang up.",
+	"options": [
+		{
+			"option": "",
+			"event": {
+				"data": "7",
+				"event": "ending"
+			}
+		}
+	],
+	"tags": [
+		{
+			"tag": "set_soundscape",
+			"data": {
+				"soundscape": "common/hangup"
+			}
+		}
+	]
+}

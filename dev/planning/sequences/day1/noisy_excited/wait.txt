@@ -1,0 +1,6 @@
+You blink and your boss appears
+
+> "HELLO SIR!" (day1/noisy_excited/wait/formal)
+> "HEYA!" (day1/noisy_excited/wait/informal)
+
+# set_soundscape {"soundscape":"day1/ambience_boss/noisy_excited"}
