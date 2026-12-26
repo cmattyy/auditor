@@ -23,6 +23,8 @@ class TouchState extends QueryAssetsState
 		return super.queryAssets(type);
 	}
 
+	var timeWindows:Map<NKey, NFloat> = [A => null, U => null, D => null,];
+
 	var spr:Sprite;
 
 	override function create()
@@ -45,8 +47,37 @@ class TouchState extends QueryAssetsState
 		#if web
 		if (FlxG.mouse.overlaps(spr) && FlxG.mouse.justPressed) end();
 		#else
-		if (FlxG.keys.pressed.A && FlxG.keys.pressed.U && FlxG.keys.pressed.D) end();
+		for (key => value in timeWindows)
+		{
+			if (value == null) continue;
+			timeWindows.set(key, value + elapsed);
+		}
+
+		if (FlxG.keys.justPressed.A) timeWindows.set(A, 0);
+		if (FlxG.keys.justPressed.U) timeWindows.set(U, 0);
+		if (FlxG.keys.justPressed.D) timeWindows.set(D, 0);
+
+		if (FlxG.keys.pressed.A && FlxG.keys.pressed.U && FlxG.keys.pressed.D || validTimeWindow()) end();
 		#end
+	}
+
+	function validTimeWindow()
+	{
+		var a = timeWindows.get(A) ?? 0;
+		var u = timeWindows.get(U) ?? 0;
+		var d = timeWindows.get(D) ?? 0;
+
+		if (a == 0 && u == 0 && d == 0) return false;
+
+		if (a > 0 && u == 0 && d == 0) return false;
+		if (a > 0 && u > 0 && d == 0) return false;
+
+		if (a == 0 && u > 0 && d > 0) return false;
+		if (a == 0 && u == 0 && d > 0) return false;
+
+		var avg = (a + u + d) / 3;
+
+		return avg < 0.2;
 	}
 
 	function end()
