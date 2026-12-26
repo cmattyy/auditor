@@ -13,15 +13,17 @@ class Auditor extends FlxGame
 {
 	public static final VERSION = VersionMacro.getVersion();
 
+	public static var MAIN_THREAD(default, null):FunctionQueuer;
+
 	public static var TIME(default, null):NFloat = 0.0;
 
-	public static var mainThread:FunctionQueuer;
+	public static var ENV(default, null):Map<String, Dynamic> = EnvMacro.parseEnvironmentFile('.env');
 
 	public function new()
 	{
-		mainThread = new FunctionQueuer();
+		MAIN_THREAD = new FunctionQueuer();
 
-		super(0, 0, null, 60, 60, true, false);
+		super(0, 0, TouchState, 60, 60, false, false);
 
 		init();
 	}
@@ -31,8 +33,6 @@ class Auditor extends FlxGame
 		super.create(_);
 
 		postCreateInit();
-
-		createTouchState();
 
 		FlxG.sound.applySoundCurve = (volume) ->
 		{
@@ -67,34 +67,12 @@ class Auditor extends FlxGame
 		FlxG.console.registerClass(Game);
 	}
 
-	var inTouch:NBool = true;
-	var touch:Sprite;
-
-	function createTouchState()
-	{
-		if (!inTouch)
-		{
-			endTouch();
-			return;
-		}
-
-		touch = new Sprite().applyParams({graphic: 'touch'.uiPath().pngExt(), center: [true, true]});
-		FlxG.state.add(touch);
-	}
-
 	override function update()
 	{
 		super.update();
 
-		mainThread.update(FlxG.elapsed);
+		MAIN_THREAD.update(FlxG.elapsed);
 
 		TIME += FlxG.elapsed;
-
-		if (inTouch && FlxG.mouse.justReleased) endTouch();
 	}
-
-	function endTouch() TransitionState.switchState(
-		{
-			nextState: new MainMenuState(),
-		});
 }

@@ -97,8 +97,14 @@ class PlaySoundscapeHandler implements IPlayHandler
 		}
 
 		refreshComplete = false;
-
 		refreshSoundscape();
+
+		if (!data.sync) return;
+
+		var highestTime:NFloat = 0;
+
+		for (audioFile in audio) if (audioFile.time > highestTime) highestTime = audioFile.time;
+		for (audioFile in audio) audioFile.time = highestTime;
 	}
 
 	public function refreshSoundscape()

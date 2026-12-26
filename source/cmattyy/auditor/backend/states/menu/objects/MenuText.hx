@@ -44,6 +44,8 @@ class MenuText extends FlxText
 
 		if (menu.params?.optionText?.selectionDependentAlpha) alpha = 1 - Math.abs((menu?.selection - ID) / menu?.options?.length);
 
+		fieldWidth = FlxG.width - size * 2;
+
 		if (!selected()) return;
 
 		if (menu.menuCamFollow != null && menu.params?.menuCam?.enabled)

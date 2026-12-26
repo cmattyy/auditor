@@ -7,20 +7,20 @@ Requazar - Writing Assistance
 ------- ASSETS -------
 
 Pixabay - Sounds
-        | Soft Rain Ambient
+    | Soft Rain Ambient
 
 Myinstants - Sounds
-        | Mobile Phone Vibration (Uploaded by niks_kips)
+    | Mobile Phone Vibration (Uploaded by niks_kips)
 
 bfxr.net - Sounds
-        | UI_confirm
-        | UI_select
+    | UI Confirm sounds
+    | UI Select sounds
 
 Minecraft - Minecraft Assets
-    by Mojang Studios
+    By Mojang Studios
 
 Mineimator - 3D Minecraft BGs
-    by stuffbydavid (Github username)
+    By stuffbydavid (Github username)
 
 --- SPECIAL THANKS ---
 
@@ -33,7 +33,7 @@ Five Nights At Freddy's - Gameplay Inspiration
 Friday Night Funkin' - The reason I use HaxeFlixel
     By The Funkin' Crew Inc
 
-CoreCat - catcher (UI Inspiration)
+CoreCat - catcher (Some UI Inspiration)
 
 Requazar - Reminding me of script files 😭
 
@@ -50,9 +50,8 @@ hscript-iris - Scripting
 
 polymod - LimeAsyncHandler code
     By larsiusprime (github username)
-    Currently maintained by EliteMasterEric
-                                    + The Funkin Crew Inc
-                                    + Github contributors
+    Currently maintained by EliteMasterEric and the Funkin Crew Inc
+    + Github contributors
 
 Haxe - Programming Language
     By the Haxe Foundation

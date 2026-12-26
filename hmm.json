@@ -63,6 +63,11 @@
       "name": "hxjsonast",
       "type": "haxelib",
       "version": "1.1.0"
+    },
+    {
+      "name": "hxcpp-debug-server",
+      "type": "haxelib",
+      "version": "1.2.4"
     }
   ]
 }

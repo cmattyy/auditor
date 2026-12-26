@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<project xmlns="http://lime.openfl.org/project/1.0.4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+<project xmlns="http://lime.openfl.org/project/1.0.4"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="http://lime.openfl.org/project/1.0.4 http://lime.openfl.org/xsd/project-1.0.4.xsd">
 
 	<!-- _________________________________ Custom _______________________________ -->
@@ -16,12 +17,12 @@
 	<!-- <icon path="dev/icon/256.png" size="256" /> -->
 	<!-- <icon path="dev/icon/256.png" size="512" /> -->
 	<!-- <icon path="dev/icon/256.png" size="768" /> -->
-	
+
 	<icon path="dev/icon/128.png" />
 
 	<define name="hscriptPos" />
-	
-	<define name="GIT_INFO" if="debug" />
+
+	<define name="GIT_INFO" unless="DISABLE_GIT_INFO" />
 
 	<define name="lime_disable_assets_version" />
 
@@ -36,7 +37,9 @@
 
 	<!-- _________________________ Application Settings _________________________ -->
 
-	<app title="Auditor" file="Auditor" main="cmattyy.auditor.Auditor" version="0.0.0.0" company="CMattyy" />
+	<app title="Auditor" file="Auditor" main="cmattyy.auditor.Auditor" version="16.0"
+		company="CMattyy" />
+
 	<app preloader="flixel.system.FlxPreloader" />
 	<set name="SWF_VERSION" value="11.8" />
 
@@ -49,8 +52,18 @@
 
 	<!-- _____________________________ Path Settings ____________________________ -->
 
-	<set name="BUILD_DIR" value="export/release" />
-	<set name="BUILD_DIR" value="export/debug" if="debug" />
+	<set name="BUILD_DIR" value="export/release/common" />
+	<set name="BUILD_DIR" value="export/debug/common" if="debug" />
+
+	<section if="itch_io">
+		<set name="BUILD_DIR" value="export/release/itch_io" />
+		<set name="BUILD_DIR" value="export/debug/itch_io" if="debug" />
+	</section>
+
+	<section if="game_jolt">
+		<set name="BUILD_DIR" value="export/release/game_jolt" />
+		<set name="BUILD_DIR" value="export/debug/game_jolt" if="debug" />
+	</section>
 
 	<source path="source" />
 

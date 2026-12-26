@@ -8,13 +8,33 @@ class Game
 
 	static function get_VERSION():String return Auditor.VERSION;
 
+	public static var VERSION_STRING(get, never):String;
+
+	static function get_VERSION_STRING():String
+	{
+		var str = '$VERSION';
+
+		if (ITCH_IO) str += ' (itch.io)';
+		if (GAME_JOLT) str += ' (gamejolt)';
+
+		#if GIT_INFO
+		str += ' (${Game.GIT_STRING})';
+		#end
+
+		return str;
+	}
+
 	public static var TIME(get, never):NFloat;
 
 	static function get_TIME():NFloat return Auditor.TIME;
 
 	public static var MAIN_THREAD(get, never):FunctionQueuer;
 
-	static function get_MAIN_THREAD():FunctionQueuer return Auditor.mainThread;
+	static function get_MAIN_THREAD():FunctionQueuer return Auditor.MAIN_THREAD;
+
+	static var ENV(get, never):Map<String, Dynamic>;
+
+	static function get_ENV():Map<String, Dynamic> return Auditor.ENV;
 
 	public static var WIDTH(get, never):NFloat;
 
@@ -112,5 +132,21 @@ class Game
 			Browser.window.close();
 		}
 		#end
+	}
+
+	public static var ITCH_IO(get, never):NBool;
+
+	static function get_ITCH_IO():NBool return #if itch_io true #else false #end;
+
+	public static var GAME_JOLT(get, never):NBool;
+
+	static function get_GAME_JOLT():NBool return #if game_jolt true #else false #end;
+
+	public static function getEnvKey(key:String):Dynamic
+	{
+		if (key.startsWith('ITCH_IO') && !ITCH_IO) return null;
+		if (key.startsWith('GAME_JOLT') && !GAME_JOLT) return null;
+
+		return ENV?.get(key) ?? null;
 	}
 }
