@@ -2,8 +2,6 @@
 
 - Day 2
 
-- Audio (Almost done)
-
 # Less important
 
 - Day 3

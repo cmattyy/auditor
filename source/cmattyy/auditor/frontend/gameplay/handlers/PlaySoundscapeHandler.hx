@@ -160,7 +160,7 @@ class PlaySoundscapeHandler implements IPlayHandler
 
 			if (filteredSoundScape.length >= 1)
 			{
-				audioFile.looped = filteredSoundScape[0].looping;
+				audioFile.looped = filteredSoundScape[0]?.looping ?? false;
 				audioFile.play();
 
 				if (!refreshComplete) parseAudioEffects(audioFile, filteredSoundScape[0].effects);

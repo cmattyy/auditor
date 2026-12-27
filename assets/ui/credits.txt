@@ -8,9 +8,12 @@ Requazar - Writing Assistance
 
 Pixabay - Sounds
     | Soft Rain Ambient
+    | Raw phone no answer sfx
+    | Raw phone hangup tone sfx
 
 Myinstants - Sounds
     | Mobile Phone Vibration (Uploaded by niks_kips)
+    | Raw female squeal sfx
 
 bfxr.net - Sounds
     | UI Confirm sounds
