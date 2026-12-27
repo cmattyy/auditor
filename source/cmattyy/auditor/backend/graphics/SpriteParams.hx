@@ -16,4 +16,6 @@ typedef SpriteParams =
 	var ?flipY:NBool;
 
 	var ?alpha:NFloat;
+
+	var ?interactive:NBool;
 }

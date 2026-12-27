@@ -1,11 +1,15 @@
 package cmattyy.auditor.backend.graphics;
 
+import flixel.util.FlxSignal;
 import flixel.graphics.FlxGraphic;
 import flixel.system.FlxAssets.FlxGraphicAsset;
 import flixel.util.FlxColor;
 
 class Sprite extends FlxSprite
 {
+	public var interactive:NBool = null;
+	public var onClick:FlxSignal;
+
 	public function new(x:NFloat = 0.0, y:NFloat = 0.0)
 	{
 		super(x, y);
@@ -29,9 +33,23 @@ class Sprite extends FlxSprite
 
 		loadGraphic(params.graphic);
 
-		if (params?.rescale ?? false)
+		interactive = params.interactive;
+
+		if (onClick != null)
 		{
-			setGraphicSize(params?.newWidth ?? 0, params?.newHeight ?? 0);
+			onClick.removeAll();
+
+			if (!interactive)
+			{
+				onClick.destroy();
+				onClick = null;
+			}
+		}
+		else if (interactive) onClick = new FlxSignal();
+
+		if (params.rescale ?? false)
+		{
+			setGraphicSize(params.newWidth ?? 0, params.newHeight ?? 0);
 			updateHitbox();
 		}
 
@@ -39,26 +57,26 @@ class Sprite extends FlxSprite
 
 		if (params.center.valid())
 		{
-			if (params?.center[0] ?? false) screenCenter(X);
-			if (params?.center[1] ?? false) screenCenter(Y);
+			if (params.center[0] ?? false) screenCenter(X);
+			if (params.center[1] ?? false) screenCenter(Y);
 		}
 
 		if (params.position.valid())
 		{
-			x += params?.position[0] ?? 0;
-			y += params?.position[1] ?? 0;
+			x += params.position[0] ?? 0;
+			y += params.position[1] ?? 0;
 		}
 
 		if (params.scrollFactor.valid())
 		{
-			scrollFactor.x = params?.scrollFactor[0] ?? 1;
-			scrollFactor.y = params?.scrollFactor[1] ?? 1;
+			scrollFactor.x = params.scrollFactor[0] ?? 1;
+			scrollFactor.y = params.scrollFactor[1] ?? 1;
 		}
 
-		flipX = params?.flipX ?? false;
-		flipY = params?.flipY ?? false;
+		flipX = params.flipX ?? false;
+		flipY = params.flipY ?? false;
 
-		alpha = params?.alpha ?? 1;
+		alpha = params.alpha ?? 1;
 
 		return this;
 	}
@@ -68,4 +86,18 @@ class Sprite extends FlxSprite
 
 	override function makeGraphic(width:Int, height:Int, color:FlxColor = FlxColor.WHITE, unique:Bool = false,
 			?key:String):Sprite return cast super.makeGraphic(width, height, color, unique, key);
+
+	override function update(elapsed:Float)
+	{
+		super.update(elapsed);
+
+		if (interactive && onClick != null) interactiveUpdate();
+	}
+
+	function interactiveUpdate()
+	{
+		if (!Game.MOUSE.justReleased || !Game.MOUSE.overlaps(this)) return;
+
+		onClick.dispatch();
+	}
 }

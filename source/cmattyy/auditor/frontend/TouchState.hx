@@ -33,9 +33,12 @@ class TouchState extends QueryAssetsState
 
 		add(spr = new Sprite().applyParams(
 			{
-				graphic: (#if web 'touch' #else 'press' #end).uiPath().pngExt(),
+				graphic: '${#if web 'touch' #else 'press' #end}'.uiTouchPath().pngExt(),
 				center: [true, true],
+				interactive: true,
 			}));
+
+		spr.onClick.add(end);
 
 		mouseEnabled = true;
 	}
@@ -44,9 +47,6 @@ class TouchState extends QueryAssetsState
 	{
 		super.update(elapsed);
 
-		#if web
-		if (FlxG.mouse.overlaps(spr) && FlxG.mouse.justPressed) end();
-		#else
 		for (key => value in timeWindows)
 		{
 			if (value == null) continue;
@@ -58,7 +58,6 @@ class TouchState extends QueryAssetsState
 		if (FlxG.keys.justPressed.D && timeWindows.get(U) != null) timeWindows.set(D, 0);
 
 		if (FlxG.keys.pressed.A && FlxG.keys.pressed.U && FlxG.keys.pressed.D || validTimeWindow()) end();
-		#end
 	}
 
 	function validTimeWindow()

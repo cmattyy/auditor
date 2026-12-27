@@ -78,6 +78,65 @@ class MainMenuState extends MenuState
 		creditText.alpha = 0.25;
 		creditText.x = creditText.size;
 		creditText.y = Game.HEIGHT - creditText.height - creditText.size;
+
+		var gamejoly = new Sprite().applyParams(
+			{
+				interactive: true,
+				graphic: 'gamejoly'.uiMainmenuPath().pngExt(),
+				position: [FlxG.width, FlxG.height],
+				rescale: true,
+				newWidth: 32,
+				newHeight: 32,
+			});
+
+		var itchio = new Sprite().applyParams(
+			{
+				interactive: true,
+				graphic: 'itchio'.uiMainmenuPath().pngExt(),
+				position: [FlxG.width, FlxG.height],
+				rescale: true,
+				newWidth: 32,
+				newHeight: 32,
+			});
+
+		var github = new Sprite().applyParams(
+			{
+				interactive: true,
+				graphic: 'github'.uiMainmenuPath().pngExt(),
+				position: [FlxG.width, FlxG.height],
+				rescale: true,
+				newWidth: 32,
+				newHeight: 32,
+			});
+		
+			github.x -= github.width * 4.5;
+			gamejoly.x -= gamejoly.width * 3;
+			itchio.x -= itchio.width * 1.5;
+			
+			github.y -= gamejoly.height * 1.5;
+			gamejoly.y -= gamejoly.height * 1.5;
+			itchio.y -= itchio.height * 1.5;
+
+		github.onClick.add(() ->
+		{
+			FlxG.openURL('https://github.com/cmattyy/auditor');
+
+		});
+		gamejoly.onClick.add(() ->
+		{
+			FlxG.openURL('https://gamejolt.com/games/auditor/1137237');
+
+		});
+		itchio.onClick.add(() ->
+		{
+			FlxG.openURL('https://cmattyy.itch.io/auditor');
+		});
+
+		add(github);
+		add(gamejoly);
+		add(itchio);
+
+		mouseEnabled = true;
 	}
 
 	override function acceptSelection()

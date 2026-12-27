@@ -32,6 +32,8 @@ class PathTools
 
 	public static function uiGameplaySoundPath(str:String):String return 'gameplay/$str'.uiSoundPath();
 
+	public static function uiTouchPath(str:String):String return 'touch/$str'.uiPath();
+
 	public static function uiMainmenuPath(str:String):String return 'mainmenu/$str'.uiPath();
 
 	public static function txtExt(str:String):String return '$str'.ext('txt');
