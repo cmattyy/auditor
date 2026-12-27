@@ -1,0 +1,18 @@
+{
+	"statement": "\"Of course...\"\n\"It's always them...\"",
+	"options": [
+		{
+			"option": "\"Can I go now?\"",
+			"target": "day2/studder/accepter/common/shoot_twice/run/putrm/ask"
+		},
+		{
+			"option": "Try to wiggle out",
+			"target": "day2/studder/accepter/common/shoot_twice/run/putrm/escape"
+		},
+		{
+			"option": "Shoot",
+			"target": "day2/studder/accepter/common/shoot_twice/run/putrm/shoot"
+		}
+	],
+	"tags": []
+}

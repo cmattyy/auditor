@@ -1,0 +1,7 @@
+"Didn't think so."
+"Now..."
+"Any last words?"
+
+> "What if I helped you?" (day2/studder/common/non_understander/no/help)
+> "No..." (day2/studder/common/non_understander/no/no)
+> Shoot [ending-29]

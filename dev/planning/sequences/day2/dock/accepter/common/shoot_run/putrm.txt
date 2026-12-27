@@ -1,0 +1,7 @@
+"Of course..."
+
+"It's always them..."
+
+> "Can I go now?" (day2/dock/accepter/common/shoot_run/putrm/ask)
+> Try to wiggle out (day2/dock/accepter/common/shoot_run/putrm/escape)
+> Attempt to shoot (day2/dock/accepter/common/shoot_run/putrm/shoot)

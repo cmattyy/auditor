@@ -1,0 +1,10 @@
+{
+	"statement": "The blue mutant starts leaving the bar",
+	"options": [
+		{
+			"option": "Shoot",
+			"target": "day2/studder/hesitant/wait/peep/wait/shoot"
+		}
+	],
+	"tags": []
+}

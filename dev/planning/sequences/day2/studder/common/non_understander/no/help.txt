@@ -1,0 +1,6 @@
+"Oh?"
+"And how could you help me?"
+
+> "I'm an insider" (day2/studder/common/help/insider)
+> "Sabotage." (day2/studder/common/help/sabotage)
+> "Good question" [ending-28]

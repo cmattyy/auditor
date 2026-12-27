@@ -3,4 +3,4 @@ It feels right for some reason, but at the same time severely wrong.
 
 > [ending-2]
 
-# set_soundscape {"soundscape":"common/hangup"}
+# set_soundscape {"soundscape":"default/common/hangup"}

@@ -3,10 +3,7 @@
 	"options": [
 		{
 			"option": "Wait",
-			"event": {
-				"data": "unfinished_split_update",
-				"event": "ending"
-			}
+			"target": "day2/studder/hesitant/wait"
 		}
 	],
 	"tags": [

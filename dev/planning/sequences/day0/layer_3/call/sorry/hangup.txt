@@ -2,4 +2,4 @@ You hang up.
 
 > [ending-7]
 
-# set_soundscape {"soundscape":"common/hangup"}
+# set_soundscape {"soundscape":"default/common/hangup"}

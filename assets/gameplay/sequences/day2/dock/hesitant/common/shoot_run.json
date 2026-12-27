@@ -1,0 +1,10 @@
+{
+	"statement": "You attempt to sprint away,\nYour wrist gets grabbed and slowly squeezed.\nYou're yanked towards the mutant.\n\"Who are you and who hired you?\"",
+	"options": [
+		{
+			"option": "\"PUTRM!!\"",
+			"target": "day2/dock/hesitant/common/shoot_run/putrm"
+		}
+	],
+	"tags": []
+}

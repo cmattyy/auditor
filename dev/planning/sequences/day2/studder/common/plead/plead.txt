@@ -1,0 +1,8 @@
+You try to plead for your life but you cannot breathe.
+The mutant lets go.
+
+"I'll humour you."
+
+> "I don't want this!" (day2/studder/common/plead/plead/unwanted)
+> "I'm just here for the pay..." (day2/studder/common/plead/plead/pay/1)
+> Shoot the mutant (day2/studder/common/plead/plead/shoot)

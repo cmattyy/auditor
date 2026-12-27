@@ -1,0 +1,21 @@
+{
+	"statement": "\"Well that isn't much my problem\"\n\"Any last words?\"",
+	"options": [
+		{
+			"option": "\"What if I helped you?\"",
+			"target": "day2/dock/common/non_understander/no/help"
+		},
+		{
+			"option": "\"No...\"",
+			"target": "day2/dock/common/non_understander/no/no"
+		},
+		{
+			"option": "Shoot",
+			"event": {
+				"data": "29",
+				"event": "ending"
+			}
+		}
+	],
+	"tags": []
+}

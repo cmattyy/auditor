@@ -1,0 +1,8 @@
+"Is such a good pay?"
+"Such a good pay that people have to be killed?"
+"Killed for wanting to be different?"
+"For being unlucky and forced to be different?" 
+
+> "Not really" (day2/dock/common/plead/plead/pay/1/not_really)
+> Continue (day2/dock/common/plead/plead/pay/2)
+> Shoot [ending-24]

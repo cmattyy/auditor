@@ -1,0 +1,13 @@
+{
+	"statement": "\"So be it\"\nThe mutant grabs your neck with both hands.\nYour neck gets squeezed to explosion within a second.",
+	"options": [
+		{
+			"option": "",
+			"event": {
+				"data": "16",
+				"event": "ending"
+			}
+		}
+	],
+	"tags": []
+}

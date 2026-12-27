@@ -1,0 +1,13 @@
+{
+	"statement": "You run away.\nAs fast as you can.\nInto a forest.\nYour camouflage will help you blend in.",
+	"options": [
+		{
+			"option": "RUN",
+			"event": {
+				"data": "unfinished",
+				"event": "ending"
+			}
+		}
+	],
+	"tags": []
+}

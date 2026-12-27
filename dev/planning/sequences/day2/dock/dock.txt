@@ -1,7 +1,7 @@
 It's 10:56am
 You've been waiting for almost 4 hours
 
-> Wait [ending-unfinished_split_update]
+> Wait (day2/dock/accepter/wait)
 
 # set_soundscape {"soundscape":"day2/ambience/patience_pathetic"}
 # set_scene {"scene":null}

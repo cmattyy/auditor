@@ -10,7 +10,7 @@
 		{
 			"tag": "set_soundscape",
 			"data": {
-				"soundscape": "common/bonk"
+				"soundscape": "default/common/bonk"
 			}
 		}
 	]

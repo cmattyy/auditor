@@ -4,7 +4,7 @@
 		{
 			"option": "Accept your fate",
 			"event": {
-				"data": "30",
+				"data": "27",
 				"event": "ending"
 			}
 		},

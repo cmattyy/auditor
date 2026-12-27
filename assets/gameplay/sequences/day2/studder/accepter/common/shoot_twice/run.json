@@ -1,0 +1,14 @@
+{
+	"statement": "You attempt to sprint away,\nYour wrist gets grabbed and squeezed to the point it nearly gets broken.\nYou're yanked towards the mutant.\n\"Who are you and who hired you?\"",
+	"options": [
+		{
+			"option": "\"Putrm!!\"",
+			"target": "day2/studder/accepter/common/shoot_twice/run/putrm"
+		},
+		{
+			"option": "\"I'll never talk\"",
+			"target": "day2/studder/accepter/common/shoot_twice/run/bumblebee_reference"
+		}
+	],
+	"tags": []
+}

@@ -1,0 +1,13 @@
+{
+	"statement": "You take your gun and snap it in half\n\"That's better\"",
+	"options": [
+		{
+			"option": "Continue",
+			"event": {
+				"data": "unfinished",
+				"event": "ending"
+			}
+		}
+	],
+	"tags": []
+}

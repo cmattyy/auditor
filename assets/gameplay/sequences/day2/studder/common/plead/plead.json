@@ -1,0 +1,18 @@
+{
+	"statement": "You try to plead for your life but you cannot breathe.\nThe mutant lets go.\n\"I'll humour you.\"",
+	"options": [
+		{
+			"option": "\"I don't want this!\"",
+			"target": "day2/studder/common/plead/plead/unwanted"
+		},
+		{
+			"option": "\"I'm just here for the pay...\"",
+			"target": "day2/studder/common/plead/plead/pay/1"
+		},
+		{
+			"option": "Shoot the mutant",
+			"target": "day2/studder/common/plead/plead/shoot"
+		}
+	],
+	"tags": []
+}

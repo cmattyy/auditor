@@ -1,0 +1,17 @@
+{
+	"statement": "\"Fine by me\"\nThe mutant grabs your head and slowly starts to squeeze",
+	"options": [
+		{
+			"option": "Accept your fate",
+			"event": {
+				"data": "27",
+				"event": "ending"
+			}
+		},
+		{
+			"option": "\"What if I helped you?\"",
+			"target": "day2/studder/common/non_understander/no/no/help"
+		}
+	],
+	"tags": []
+}

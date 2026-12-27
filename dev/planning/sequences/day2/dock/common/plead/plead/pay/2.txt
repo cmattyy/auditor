@@ -1,0 +1,6 @@
+"I was one of the first mutants you know" 
+"They've been after my ass for 70 years"
+"Unlucky me, my mutation made my aging slower" 
+
+> Continue (day2/dock/common/plead/plead/pay/3)
+> Shoot [ending-25]

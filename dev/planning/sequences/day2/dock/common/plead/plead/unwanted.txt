@@ -1,0 +1,8 @@
+"Yet you still participate."
+"Is it pleasent to hunt us?"
+"To try and kill us?"
+"To kill us for wanting to be different?"
+"For being unlucky and forced into difference?" 
+
+> "No..." (day2/dock/common/non_understander/no)
+> Shoot [ending-26]

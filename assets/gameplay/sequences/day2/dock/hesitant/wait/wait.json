@@ -1,0 +1,24 @@
+{
+	"statement": "This feels like torture",
+	"options": [
+		{
+			"option": "Make it stop",
+			"event": {
+				"data": "22",
+				"event": "ending"
+			}
+		},
+		{
+			"option": "Peep",
+			"target": "day2/dock/hesitant/wait/wait/peep"
+		},
+		{
+			"option": "Leave",
+			"event": {
+				"data": "21",
+				"event": "ending"
+			}
+		}
+	],
+	"tags": []
+}

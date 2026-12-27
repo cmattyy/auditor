@@ -1,0 +1,21 @@
+{
+	"statement": "\"Is such a good pay?\"\n\"Such a good pay that people have to be killed?\"\n\"Killed for wanting to be different?\"\n\"For being unlucky and forced to be different?\" ",
+	"options": [
+		{
+			"option": "\"Not really\"",
+			"target": "day2/dock/common/plead/plead/pay/1/not_really"
+		},
+		{
+			"option": "Continue",
+			"target": "day2/dock/common/plead/plead/pay/2"
+		},
+		{
+			"option": "Shoot",
+			"event": {
+				"data": "24",
+				"event": "ending"
+			}
+		}
+	],
+	"tags": []
+}

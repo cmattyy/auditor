@@ -1,0 +1,17 @@
+{
+	"statement": "You wait longer and longer\nThis is getting very boring...",
+	"options": [
+		{
+			"option": "Peep",
+			"target": "day2/dock/accepter/wait/wait/peep"
+		},
+		{
+			"option": "Leave",
+			"event": {
+				"data": "15",
+				"event": "ending"
+			}
+		}
+	],
+	"tags": []
+}

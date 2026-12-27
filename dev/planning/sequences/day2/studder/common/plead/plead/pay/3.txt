@@ -1,0 +1,7 @@
+"Do you know how annoying it is to be
+chased around for multiple decades
+because you chose to accept
+your new situation?" 
+
+> "No..." (day2/studder/common/non_understander/no)
+> Shoot [ending-26]

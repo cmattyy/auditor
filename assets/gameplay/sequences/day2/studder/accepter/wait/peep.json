@@ -1,0 +1,14 @@
+{
+	"statement": "You look up and through the bar window.\nYou see a blue humanoid with abonormal proportions that is lacking the standard mutation supressor that most people wear.",
+	"options": [
+		{
+			"option": "Wait",
+			"target": "day2/studder/accepter/wait/peep/wait"
+		},
+		{
+			"option": "Shoot",
+			"target": "day2/studder/accepter/wait/peep/shoot"
+		}
+	],
+	"tags": []
+}

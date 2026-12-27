@@ -1,0 +1,14 @@
+{
+	"statement": "You lift your gun up quickly and fire.\nThe mutant lets go to dodge but fails.",
+	"options": [
+		{
+			"option": "RUN",
+			"target": "day2/dock/accepter/common/shoot_run/putrm/shoot/run"
+		},
+		{
+			"option": "SHOOT AGAIN",
+			"target": "day2/dock/accepter/common/shoot_run/putrm/shoot/greed"
+		}
+	],
+	"tags": []
+}

@@ -1,0 +1,5 @@
+You lift your gun up quickly and fire.
+The mutant is hit.
+
+> RUN (day2/dock/accepter/common/shoot_run/putrm/shoot/run)
+> SHOOT AGAIN (day2/dock/accepter/common/shoot_run/putrm/shoot/greed)

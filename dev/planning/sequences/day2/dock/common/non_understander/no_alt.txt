@@ -1,0 +1,6 @@
+"Well that isn't much my problem"
+"Any last words?"
+
+> "What if I helped you?" (day2/dock/common/non_understander/no/help)
+> "No..." (day2/dock/common/non_understander/no/no)
+> Shoot [ending-29]

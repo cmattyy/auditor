@@ -1,0 +1,17 @@
+{
+	"statement": "\"I was one of the first mutants you know\" \n\"They've been after my ass for 70 years\"\n\"Unlucky me, my mutation made my aging slower\" ",
+	"options": [
+		{
+			"option": "Continue",
+			"target": "day2/studder/common/plead/plead/pay/3"
+		},
+		{
+			"option": "Shoot",
+			"event": {
+				"data": "25",
+				"event": "ending"
+			}
+		}
+	],
+	"tags": []
+}

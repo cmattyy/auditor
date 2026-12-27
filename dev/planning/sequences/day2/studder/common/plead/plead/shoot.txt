@@ -1,0 +1,5 @@
+You lift your gun up quickly and fire.
+The mutant nearly dodges but gets hit in its left shoulder
+
+> RUN (day2/studder/common/plead/plead/shoot/run)
+> SHOOT AGAIN [ending-23]

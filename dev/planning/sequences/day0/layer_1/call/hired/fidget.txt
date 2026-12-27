@@ -4,4 +4,4 @@ Ow...
 
 > Continue (day0/layer_1/call/hired/fidget/oops)
 
-# set_soundscape {"soundscape":"common/bonk"}
+# set_soundscape {"soundscape":"default/common/bonk"}

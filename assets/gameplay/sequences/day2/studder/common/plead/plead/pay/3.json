@@ -1,0 +1,17 @@
+{
+	"statement": "\"Do you know how annoying it is to be\nchased around for multiple decades\nbecause you chose to accept\nyour new situation?\" ",
+	"options": [
+		{
+			"option": "\"No...\"",
+			"target": "day2/studder/common/non_understander/no"
+		},
+		{
+			"option": "Shoot",
+			"event": {
+				"data": "26",
+				"event": "ending"
+			}
+		}
+	],
+	"tags": []
+}

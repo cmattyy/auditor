@@ -1,0 +1,13 @@
+{
+	"statement": "You attempt to wiggle your wrist out the mutants hands.\n\"Nice try\"\nThe mutant grabs your neck with both hands.\nYour neck gets squeezed to explosion in an instant.",
+	"options": [
+		{
+			"option": "",
+			"event": {
+				"data": "17",
+				"event": "ending"
+			}
+		}
+	],
+	"tags": []
+}
