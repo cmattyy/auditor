@@ -1,0 +1,6 @@
+"Fine by me"
+
+The mutant grabs your head and slowly starts to squeeze
+
+> Accept your fate [ending-27]
+> "What if I helped you?" (day2/default/common/non_understander/no/no/help)

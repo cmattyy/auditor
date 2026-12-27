@@ -3,7 +3,7 @@
 	"options": [
 		{
 			"option": "\"Nothing.\"",
-			"target": "day2/hesitater"
+			"target": "day2/default/hesitator"
 		},
 		{
 			"option": "\"You want me to kill them?\"",

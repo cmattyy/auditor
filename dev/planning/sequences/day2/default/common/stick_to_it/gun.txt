@@ -1,0 +1,5 @@
+You take your gun and snap it in half
+
+"That's a good start"
+
+> Continue [ending-unfinished]

@@ -3,7 +3,7 @@
 	"options": [
 		{
 			"option": "\"Yes sir\"",
-			"target": "day2/dock"
+			"target": "day2/dock/dock"
 		},
 		{
 			"option": "\"No\"",

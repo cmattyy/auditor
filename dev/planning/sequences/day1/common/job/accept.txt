@@ -2,7 +2,7 @@
 "It normally is there from 6am - 12pm"
 "8 is the sweet spot"
 
-> "It shall be done" (day2/accepter)
+> "It shall be done" (day2/default/accepter)
 > "..." (day1/common/job/accept/hesitate)
 
 # set_soundscape {"soundscape":"day1/mission/ambience_acceptance"}

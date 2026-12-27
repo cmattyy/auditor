@@ -1,0 +1,21 @@
+{
+	"statement": "\"Why would I let you go?\"\n\"So you could continue to hunt me?\"\n\"No.\"\nThe mutant grabs your neck with both hands and begins to squeeze it slowly",
+	"options": [
+		{
+			"option": "Accept your fate",
+			"event": {
+				"data": "18",
+				"event": "ending"
+			}
+		},
+		{
+			"option": "Attempt to plead",
+			"target": "day2/default/common/plead/plead"
+		},
+		{
+			"option": "Shoot",
+			"target": "day2/default/hesitant/common/shoot_run/putrm/ask/shoot"
+		}
+	],
+	"tags": []
+}

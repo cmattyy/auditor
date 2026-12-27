@@ -3,7 +3,7 @@
 	"options": [
 		{
 			"option": "\"It shall be done\"",
-			"target": "day2/accepter"
+			"target": "day2/default/accepter"
 		},
 		{
 			"option": "\"...\"",

@@ -2,5 +2,5 @@
 "8am. Falug Stalk"
 "MadsunZ"
 
-> "Yes sir" (day2/studder_hesitant)
+> "Yes sir" (day2/studder/studder_hesitant)
 > "Who am I after?" (day1/studder/answer/understood/no/lie/questions)

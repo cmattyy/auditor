@@ -1,0 +1,6 @@
+You lift your gun up quickly and attempt to fire. The mutant flinches.
+You're out of ammo.
+
+The mutant grabs your neck with one hand.
+
+> Accept your fate [ending-19]

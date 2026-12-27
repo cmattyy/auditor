@@ -14,7 +14,11 @@ class PathTools
 
 	public static function gameplayPath(str:String):String return 'gameplay/$str'.path();
 
-	public static function gameplayEndingsPath(str:String):String return 'endings/$str'.gameplayPath();
+	public static function gameplayEndingPath(str:String):String return 'endings/$str'.gameplayPath();
+	
+	public static function gameplayEndingDataPath(str:String):String return 'data/$str'.gameplayEndingPath();
+	
+	public static function gameplayEndingSoundPath(str:String):String return 'sound/$str'.gameplayEndingPath();
 
 	public static function gameplayScenesPath(str:String):String return 'scenes/$str'.gameplayPath();
 
@@ -31,6 +35,8 @@ class PathTools
 	public static function uiSoundPath(str:String):String return 'sound/$str'.uiPath();
 
 	public static function uiGameplaySoundPath(str:String):String return 'gameplay/$str'.uiSoundPath();
+
+	public static function uiSoundEndingPath(str:String):String return 'ending/$str'.uiSoundPath();
 
 	public static function uiTouchPath(str:String):String return 'touch/$str'.uiPath();
 

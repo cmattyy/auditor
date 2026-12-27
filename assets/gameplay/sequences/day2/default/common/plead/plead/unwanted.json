@@ -1,0 +1,17 @@
+{
+	"statement": "\"Yet you still participate.\"\n\"Is it pleasent to hunt us?\"\n\"To try and kill us?\"\n\"To kill us for wanting to be different?\"\n\"For being unlucky and forced into difference?\" ",
+	"options": [
+		{
+			"option": "\"No...\"",
+			"target": "day2/default/common/non_understander/no"
+		},
+		{
+			"option": "Shoot",
+			"event": {
+				"data": "26",
+				"event": "ending"
+			}
+		}
+	],
+	"tags": []
+}

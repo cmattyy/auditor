@@ -1,0 +1,10 @@
+{
+    "text": "You barely even tried to lift your gun before the mutant ended you",
+    "event": {
+        "event": "sound",
+        "data": {
+            "volume": 0.2,
+            "filename": "gameplay/ending/sound/myinstants/gore-detonation-sound-effect"
+        }
+    }
+}

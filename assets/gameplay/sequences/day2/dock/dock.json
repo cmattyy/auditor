@@ -1,0 +1,26 @@
+{
+	"statement": "It's 10:56am\nYou've been waiting for almost 4 hours",
+	"options": [
+		{
+			"option": "Wait",
+			"event": {
+				"data": "unfinished_split_update",
+				"event": "ending"
+			}
+		}
+	],
+	"tags": [
+		{
+			"tag": "set_soundscape",
+			"data": {
+				"soundscape": "day2/ambience/patience_pathetic"
+			}
+		},
+		{
+			"tag": "set_scene",
+			"data": {
+				"scene": null
+			}
+		}
+	]
+}

@@ -1,0 +1,9 @@
+"Why would I let you go?"
+"So you could continue to hunt me?"
+"No."
+
+The mutant grabs your neck with both hands and begins to squeeze it slowly
+
+> Accept your fate [ending-18]
+> Attempt to plead (day2/default/common/plead/plead)
+> Shoot (day2/default/accepter/common/shoot_run/putrm/ask/shoot)

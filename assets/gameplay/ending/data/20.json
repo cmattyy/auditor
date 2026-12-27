@@ -1,0 +1,10 @@
+{
+    "text": "You got too greedy.",
+    "event": {
+        "event": "sound",
+        "data": {
+            "volume": 0.2,
+            "filename": "gameplay/ending/sound/myinstants/gore-detonation-sound-effect"
+        }
+    }
+}

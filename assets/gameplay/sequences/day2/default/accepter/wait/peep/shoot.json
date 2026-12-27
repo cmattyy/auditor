@@ -1,0 +1,18 @@
+{
+	"statement": "You take your supplied gun and fire at the mutant,\nThe bullet goes in, though the mutant appears only tickled by it.\nThe mutant turns around and looks at you",
+	"options": [
+		{
+			"option": "Shoot again!",
+			"target": "day2/default/accepter/common/shoot_twice"
+		},
+		{
+			"option": "Run",
+			"target": "day2/default/accepter/common/shoot_run"
+		}
+	],
+	"tags": [
+		{
+			"tag": "stop_soundscape"
+		}
+	]
+}

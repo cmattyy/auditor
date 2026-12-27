@@ -1,0 +1,9 @@
+You attempt to sprint away,
+Your wrist gets grabbed and squeezed to the point it nearly gets broken.
+
+You're yanked towards the mutant.
+
+"Who are you and who hired you?"
+
+> "Putrm!!" (day2/default/hesitant/common/shoot_twice/run/putrm)
+> "I'll never talk" (day2/default/hesitant/common/shoot_twice/run/bumblebee_reference)

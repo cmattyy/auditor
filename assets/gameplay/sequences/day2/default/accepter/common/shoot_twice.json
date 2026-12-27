@@ -1,0 +1,10 @@
+{
+	"statement": "You fire again at the mutant but they swat the bullet away as they walk towards you",
+	"options": [
+		{
+			"option": "Run",
+			"target": "day2/default/accepter/common/shoot_twice/run"
+		}
+	],
+	"tags": []
+}

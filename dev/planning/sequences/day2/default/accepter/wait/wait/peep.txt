@@ -1,0 +1,5 @@
+You look up at the bar.
+You see a blue humanoid with abonormal proportions that is lacking the standard mutation supressor that most people wear.
+Said mutant is leaving the bar.
+
+> Shoot (day2/default/accepter/wait/wait/peep/shoot)

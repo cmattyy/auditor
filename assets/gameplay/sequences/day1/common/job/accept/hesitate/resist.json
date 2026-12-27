@@ -7,7 +7,7 @@
 		},
 		{
 			"option": "\"Okay\"",
-			"target": "day2/hesitater"
+			"target": "day2/default/hesitator"
 		}
 	],
 	"tags": [

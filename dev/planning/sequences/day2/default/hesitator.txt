@@ -1,0 +1,7 @@
+It's 10:56am
+You've been impatiently waiting for almost 4 hours
+
+> Wait (day2/default/hesitant/wait)
+
+# set_soundscape {"soundscape":"day2/ambience/impatience"}
+# set_scene {"scene":null}

@@ -3,7 +3,7 @@
 	"options": [
 		{
 			"option": "\"Yes sir\"",
-			"target": "day2/studder_hesitant"
+			"target": "day2/studder/studder_hesitant"
 		},
 		{
 			"option": "\"Who am I after?\"",

@@ -1,0 +1,3 @@
+The blue mutant starts leaving the bar
+
+> Shoot (day2/default/hesitant/wait/peep/wait/shoot)

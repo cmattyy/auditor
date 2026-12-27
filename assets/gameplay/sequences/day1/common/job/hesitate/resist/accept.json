@@ -3,7 +3,7 @@
 	"options": [
 		{
 			"option": "\"Understood...\"",
-			"target": "day2/hesitater"
+			"target": "day2/default/hesitator"
 		}
 	],
 	"tags": [

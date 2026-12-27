@@ -76,7 +76,7 @@ class SequencePlanToSequenceFile
 			try
 			{
 				FileSystem.deleteFile(file);
-				trace('Deleted $file');
+				// trace('Deleted $file');
 			}
 			catch (e) {}
 		}

@@ -1,0 +1,5 @@
+You lift your gun up quickly and fire.
+The mutant lets go to dodge but fails.
+
+> RUN (day2/default/accepter/common/shoot_run/putrm/shoot/run)
+> SHOOT AGAIN (day2/default/accepter/common/shoot_run/putrm/shoot/greed)

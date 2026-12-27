@@ -1,0 +1,17 @@
+{
+	"statement": "\"...\"\n\"That's not good enough\"",
+	"options": [
+		{
+			"option": "Accept your fate",
+			"event": {
+				"data": "30",
+				"event": "ending"
+			}
+		},
+		{
+			"option": "Break gun",
+			"target": "day2/default/common/stick_to_it/idk/gun"
+		}
+	],
+	"tags": []
+}

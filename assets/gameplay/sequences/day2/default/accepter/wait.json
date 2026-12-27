@@ -1,0 +1,21 @@
+{
+	"statement": "You sit for a while longer\nIt feels like hours pass\nBy the time you check the time it's only 11:01",
+	"options": [
+		{
+			"option": "Wait",
+			"target": "day2/default/accepter/wait/wait"
+		},
+		{
+			"option": "Peep",
+			"target": "day2/default/accepter/wait/peep"
+		},
+		{
+			"option": "Leave",
+			"event": {
+				"data": "14",
+				"event": "ending"
+			}
+		}
+	],
+	"tags": []
+}

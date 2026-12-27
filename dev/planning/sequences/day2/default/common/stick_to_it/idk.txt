@@ -1,0 +1,5 @@
+"..."
+"That's not good enough"
+
+> Accept your fate [ending-30]
+> Break gun (day2/default/common/stick_to_it/idk/gun)

@@ -1,0 +1,6 @@
+You run away.
+As fast as you can.
+Into a forest.
+Your camouflage will help you blend in.
+
+> RUN [ending-unfinished]

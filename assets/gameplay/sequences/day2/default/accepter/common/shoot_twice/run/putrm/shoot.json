@@ -1,0 +1,13 @@
+{
+	"statement": "You lift your gun up quickly and attempt to fire. The mutant flinches.\nYou're out of ammo.\nThe mutant grabs your neck with one hand.",
+	"options": [
+		{
+			"option": "Accept your fate",
+			"event": {
+				"data": "19",
+				"event": "ending"
+			}
+		}
+	],
+	"tags": []
+}

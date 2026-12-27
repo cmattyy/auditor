@@ -18,6 +18,10 @@ class Game
 		if (ITCH_IO) str += ' (itch.io)';
 		if (GAME_JOLT) str += ' (gamejolt)';
 
+		#if playtest
+		str += ' (playtest)';
+		#end
+
 		#if GIT_INFO
 		str += ' (${Game.GIT_STRING})';
 		#end

@@ -1,6 +1,6 @@
 "What?"
 
-> "Nothing." (day2/hesitater)
+> "Nothing." (day2/default/hesitator)
 > "You want me to kill them?" (day1/common/job/accept/hesitate/resist)
 
 # set_soundscape {"soundscape":"day1/mission/ambience_acceptance_hesitant"}

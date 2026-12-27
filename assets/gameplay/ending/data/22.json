@@ -1,0 +1,10 @@
+{
+    "text": "What the fuck",
+    "event": {
+        "event": "sound",
+        "data": {
+            "volume": 0.2,
+            "filename": "gameplay/ending/sound/myinstants/execute-sound-effect"
+        }
+    }
+}

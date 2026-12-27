@@ -2,7 +2,7 @@
 
 CMattyy - Director, Programmer, Sound Designer, Writing, Composing
 
-Requazar - Writing Assistance
+Requazar (Github username) - Feedback on writing, Playtesting
 
 ------- ASSETS -------
 
@@ -14,6 +14,9 @@ Pixabay - Sounds
 Myinstants - Sounds
     | Mobile Phone Vibration (Uploaded by niks_kips)
     | Raw female squeal sfx
+    | fk this shit im out
+    | Execute sound effect
+    | Gore detonation
 
 bfxr.net - Sounds
     | UI Confirm sounds
@@ -24,6 +27,9 @@ Minecraft - Minecraft Assets
 
 Mineimator - 3D Minecraft BGs
     By stuffbydavid (Github username)
+
+DELTARUNE - A sound
+    By toby fox
 
 --- SPECIAL THANKS ---
 
@@ -36,26 +42,26 @@ Five Nights At Freddy's - Gameplay Inspiration
 Friday Night Funkin' - The reason I use HaxeFlixel
     By The Funkin' Crew Inc
 
-CoreCat - catcher (Some UI Inspiration)
+CoreCat (Github username) - catcher (Some UI Inspiration)
 
-Requazar - Reminding me of script files 😭
+Requazar (Github username) - Reminding me of script files 😭
 
-DigiEggz - OpenFL Blurry Text fix
+DigiEggz (Github username) - OpenFL Blurry Text fix
 
 -------- MISC --------
 
 flixel-controls - Controls Manager
-    By Geokureli (github username)
+    By Geokureli (Github username)
 
 Logarithmic Sound Curves for volume control
-    Code for the curves is from ninjamuffin99
+    Code for the curves is from ninjamuffin99 (Github username)
 
 hscript-iris - Scripting
-    By crowplexus
+    By Crowplexus (Github username)
 
 polymod - LimeAsyncHandler code
-    By larsiusprime (github username)
-    Currently maintained by EliteMasterEric
+    By larsiusprime (Github username)
+    Currently maintained by EliteMasterEric (Github username)
     and the Funkin Crew Inc (+ Github contributors)
 
 Haxe - Programming Language
@@ -63,10 +69,13 @@ Haxe - Programming Language
 
 HaxeFlixel - 2D Game Engine
     By the HaxeFlixel organization
-    Founded by Beeblerox (github username)
+    Founded by Beeblerox (Github username)
 
 Lime + OpenFL - HaxeFlixel Backend
     By the OpenFL organization
 
 Audacity 4 - Audio Editing
     By Muse Group + The Audacity Team
+
+KiraStudio - Music creation
+    By BleuBleu (Github username)

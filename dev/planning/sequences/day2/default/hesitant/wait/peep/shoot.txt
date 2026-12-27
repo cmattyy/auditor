@@ -1,0 +1,8 @@
+You take your supplied gun and fire at the mutant,
+The bullet goes in, though the mutant appears only tickled by it.
+The mutant turns around and looks at you
+
+> Shoot again! (day2/default/hesitant/common/shoot_twice)
+> Run (day2/default/hesitant/common/shoot_run)
+
+# stop_soundscape

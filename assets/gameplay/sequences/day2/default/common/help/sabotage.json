@@ -1,0 +1,14 @@
+{
+	"statement": "\"Perhaps...\"\n\"But how can I know you'll stick this alliance?\"",
+	"options": [
+		{
+			"option": "Break gun",
+			"target": "day2/default/common/stick_to_it/gun"
+		},
+		{
+			"option": "\"I don't know\"",
+			"target": "day2/default/common/stick_to_it/idk"
+		}
+	],
+	"tags": []
+}

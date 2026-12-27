@@ -1,0 +1,21 @@
+{
+	"statement": "\"Didn't think so.\"\n\"Now...\"\n\"Any last words?\"",
+	"options": [
+		{
+			"option": "\"What if I helped you?\"",
+			"target": "day2/default/common/non_understander/no/help"
+		},
+		{
+			"option": "\"No...\"",
+			"target": "day2/default/common/non_understander/no/no"
+		},
+		{
+			"option": "Shoot",
+			"event": {
+				"data": "29",
+				"event": "ending"
+			}
+		}
+	],
+	"tags": []
+}

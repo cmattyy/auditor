@@ -1,0 +1,5 @@
+You look up and through the bar window.
+You see a blue humanoid with abonormal proportions that is lacking the standard mutation supressor that most people wear.
+
+> Wait (day2/default/accepter/wait/peep/wait)
+> Shoot (day2/default/accepter/wait/peep/shoot)

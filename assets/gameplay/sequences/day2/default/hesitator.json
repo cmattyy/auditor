@@ -1,0 +1,23 @@
+{
+	"statement": "It's 10:56am\nYou've been impatiently waiting for almost 4 hours",
+	"options": [
+		{
+			"option": "Wait",
+			"target": "day2/default/hesitant/wait"
+		}
+	],
+	"tags": [
+		{
+			"tag": "set_soundscape",
+			"data": {
+				"soundscape": "day2/ambience/impatience"
+			}
+		},
+		{
+			"tag": "set_scene",
+			"data": {
+				"scene": null
+			}
+		}
+	]
+}

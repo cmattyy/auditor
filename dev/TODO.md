@@ -1,6 +1,8 @@
 # Important
 
-- Day 2
+- Day 2 (Dock)
+
+- Day 2 (Studder)
 
 # Less important
 

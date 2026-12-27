@@ -1,0 +1,10 @@
+{
+    "text": "Fuck this shit I'm out.",
+    "event": {
+        "event": "sound",
+        "data": {
+            "volume": 0.2,
+            "filename": "gameplay/ending/sound/myinstants/fk-this-shit-im-out"
+        }
+    }
+}

@@ -1,0 +1,21 @@
+{
+	"statement": "\"Oh?\"\n\"And how could you help me?\"",
+	"options": [
+		{
+			"option": "\"I'm an insider\"",
+			"target": "day2/default/common/help/insider"
+		},
+		{
+			"option": "\"Sabotage.\"",
+			"target": "day2/default/common/help/sabotage"
+		},
+		{
+			"option": "\"Good question\"",
+			"event": {
+				"data": "28",
+				"event": "ending"
+			}
+		}
+	],
+	"tags": []
+}

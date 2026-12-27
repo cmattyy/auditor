@@ -3,7 +3,7 @@
 	"options": [
 		{
 			"option": "\"Yes sir\"",
-			"target": "day2/dock_hesitant"
+			"target": "day2/dock/dock_hesitant"
 		},
 		{
 			"option": "\"Who am I after?\"",
