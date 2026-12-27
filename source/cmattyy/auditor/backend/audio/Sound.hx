@@ -41,4 +41,10 @@ class Sound extends FlxSound
 
 		return this;
 	}
+
+	override function play(forceRestart:Bool = false, startTime:Float = 0.0, ?endTime:Float):FlxSound
+	{
+		updateTransform();
+		return super.play(forceRestart, startTime, endTime);
+	}
 }

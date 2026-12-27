@@ -44,9 +44,6 @@ class PlaySoundscapeHandler implements IPlayHandler
 
 				case 'stop_soundscape', 'clear_soundscape':
 					clearSounds();
-
-				default:
-					'Unimplemented entry tag: ${entry.tag.toLowerCase()}'.log();
 			}
 		}
 	}
@@ -126,9 +123,6 @@ class PlaySoundscapeHandler implements IPlayHandler
 			var audioFile = new Sound().load(path);
 			audio.push(audioFile);
 			FlxG.sound.list.add(audioFile);
-
-			audioFile.looped = entry.looping;
-			audioFile.volume = entry.volume;
 
 			@:privateAccess
 			audioFile.onComplete = () -> if (!audioFile.looped && !audioFile._paused)

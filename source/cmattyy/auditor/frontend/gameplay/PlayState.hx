@@ -167,7 +167,7 @@ class PlayState extends MenuState
 	{
 		if (this.scene == newscene) return;
 
-		this.scene = newscene;
+		if (fullyInit) this.scene = newscene;
 
 		if (newscene == null)
 		{
@@ -178,6 +178,7 @@ class PlayState extends MenuState
 			}
 
 			sceneSprite = null;
+			ScriptBox.instance.call('onSetScene', [new PlaySetSceneScriptEvent(sequenceHandler.sequenceID, null)]);
 
 			return;
 		}
@@ -197,6 +198,8 @@ class PlayState extends MenuState
 				graphic: graphic,
 				center: [true, true],
 			});
+
+		ScriptBox.instance.call('onSetScene', [new PlaySetSceneScriptEvent(sequenceHandler.sequenceID, newscene)]);
 
 		if (!members.contains(sceneSprite)) insert(0, sceneSprite);
 	}

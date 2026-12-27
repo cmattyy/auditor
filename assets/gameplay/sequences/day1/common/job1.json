@@ -10,7 +10,8 @@
 		{
 			"tag": "set_soundscape",
 			"data": {
-				"soundscape": "day1/mission/ambience"
+				"soundscape": "day1/mission/ambience",
+				"syncWithPrevious": false
 			}
 		}
 	]

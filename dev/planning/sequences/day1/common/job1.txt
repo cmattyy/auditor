@@ -2,6 +2,6 @@
 "In Falug Stalk at the bar MadsunZ."
 "We've gotten reports of a rebel mutant in the area"
 
-> (day1/common/job2)
+> Continue (day1/common/job2)
 
 # set_soundscape {"soundscape":"day1/mission/ambience","syncWithPrevious":false}

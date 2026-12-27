@@ -9,5 +9,12 @@
 			}
 		}
 	],
-	"tags": []
+	"tags": [
+		{
+			"tag": "set_scene",
+			"data": {
+				"scene": null
+			}
+		}
+	]
 }

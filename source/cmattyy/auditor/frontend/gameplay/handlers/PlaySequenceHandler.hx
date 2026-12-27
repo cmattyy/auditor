@@ -69,7 +69,7 @@ class PlaySequenceHandler implements IPlayHandler
 			switch (tag.tag?.toLowerCase())
 			{
 				case 'set_scene':
-					if (tag.data?.scene != null) play.setScene(tag.data?.scene, fullyInit);
+					if (play != null) play.setScene(tag.data?.scene, fullyInit);
 			}
 		}
 	}

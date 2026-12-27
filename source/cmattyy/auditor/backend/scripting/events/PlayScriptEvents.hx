@@ -65,3 +65,19 @@ class PlayParseSequenceTagsScriptEvent extends ScriptEvent
 
 	override function toString():String return 'PlayParseSequenceTagsScriptEvent(sequenceID: $sequenceID, tags: $tags, fullyInit: $fullyInit)';
 }
+
+class PlaySetSceneScriptEvent extends ScriptEvent
+{
+	public var sequenceID(default, null):String = null;
+	public var scene(default, null):String = null;
+
+	override public function new(sequenceID:String, scene:String)
+	{
+		super();
+
+		this.sequenceID = sequenceID;
+		this.scene = scene;
+	}
+
+	override function toString():String return 'PlaySetSceneScriptEvent(sequenceID: $sequenceID, scene: $scene)';
+}

@@ -12,6 +12,12 @@
 			"data": {
 				"soundscape": "day1/ambience/embarassed"
 			}
+		},
+		{
+			"tag": "set_scene",
+			"data": {
+				"scene": "meeting"
+			}
 		}
 	]
 }

@@ -2,7 +2,7 @@
 	"statement": "Your hands shoot into the air and your phone falls on your face.\nOw...",
 	"options": [
 		{
-			"option": "",
+			"option": "Continue",
 			"target": "day0/layer_1/call/hired/fidget/oops"
 		}
 	],

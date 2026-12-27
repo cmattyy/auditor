@@ -1,3 +1,4 @@
+import cmattyy.auditor.backend.scripting.events.PlayScriptEvents.PlaySetSceneScriptEvent;
 import cmattyy.auditor.backend.scripting.ScriptTools;
 import cmattyy.auditor.frontend.options.OptionsState;
 import cmattyy.auditor.backend.scripting.events.FlxGScriptEvents.GamePreStateCreateScriptEvent;
@@ -46,6 +47,7 @@ function onParseEntryEvent(event:PlayParseEntryEventScriptEvent) {}
 
 function onSequenceSet(event:PlaySetSequenceScriptEvent) {}
 function onParseSequenceTags(event:PlayParseSequenceTagsScriptEvent) {}
+function onSetScene(event:PlaySetSceneScriptEvent) {}
 
 // general
 

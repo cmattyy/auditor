@@ -16,6 +16,12 @@
 			"data": {
 				"soundscape": "day1/ambience_boss/vulgar_excited"
 			}
+		},
+		{
+			"tag": "set_scene",
+			"data": {
+				"scene": "meeting_boss"
+			}
 		}
 	]
 }

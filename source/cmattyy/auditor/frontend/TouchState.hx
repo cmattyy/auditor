@@ -54,8 +54,8 @@ class TouchState extends QueryAssetsState
 		}
 
 		if (FlxG.keys.justPressed.A) timeWindows.set(A, 0);
-		if (FlxG.keys.justPressed.U) timeWindows.set(U, 0);
-		if (FlxG.keys.justPressed.D) timeWindows.set(D, 0);
+		if (FlxG.keys.justPressed.U && timeWindows.get(A) != null) timeWindows.set(U, 0);
+		if (FlxG.keys.justPressed.D && timeWindows.get(U) != null) timeWindows.set(D, 0);
 
 		if (FlxG.keys.pressed.A && FlxG.keys.pressed.U && FlxG.keys.pressed.D || validTimeWindow()) end();
 		#end

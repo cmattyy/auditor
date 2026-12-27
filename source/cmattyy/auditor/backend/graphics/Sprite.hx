@@ -35,6 +35,8 @@ class Sprite extends FlxSprite
 			updateHitbox();
 		}
 
+		setPosition(0, 0);
+
 		if (params.center.valid())
 		{
 			if (params?.center[0] ?? false) screenCenter(X);
@@ -53,10 +55,10 @@ class Sprite extends FlxSprite
 			scrollFactor.y = params?.scrollFactor[1] ?? 1;
 		}
 
-		flipX = params?.flipX ?? this.flipX;
-		flipY = params?.flipY ?? this.flipY;
+		flipX = params?.flipX ?? false;
+		flipY = params?.flipY ?? false;
 
-		alpha = params?.alpha ?? this.alpha;
+		alpha = params?.alpha ?? 1;
 
 		return this;
 	}

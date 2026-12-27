@@ -8,3 +8,6 @@ dump/
 .DS_Store
 
 .env
+
+dev/ost/**/*.mp3
+dev/ost/**/*.ogg

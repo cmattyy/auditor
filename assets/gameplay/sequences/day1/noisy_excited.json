@@ -12,6 +12,12 @@
 			"data": {
 				"soundscape": "day1/ambience/noisy_excited"
 			}
+		},
+		{
+			"tag": "set_scene",
+			"data": {
+				"scene": "meeting"
+			}
 		}
 	]
 }
