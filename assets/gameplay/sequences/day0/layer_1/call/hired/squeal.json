@@ -14,7 +14,7 @@
 		{
 			"tag": "set_soundscape",
 			"data": {
-				"soundscape": "default/common/squeal"
+				"soundscape": "common/squeal"
 			}
 		}
 	]

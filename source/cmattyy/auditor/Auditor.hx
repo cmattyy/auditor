@@ -28,6 +28,11 @@ class Auditor extends FlxGame
 
 		Save.instance = new Save();
 
+		ScriptBox.instance = new ScriptBox();
+		ScriptBox.instance.addSignals();
+
+		PlaySequenceManager.preloadSequences();
+
 		FlxG.sound.applySoundCurve = (volume) ->
 		{
 			final clampedVolume = Math.max(0, Math.min(1, volume));

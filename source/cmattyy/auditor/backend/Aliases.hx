@@ -17,3 +17,7 @@ typedef NKeyArray = NArray<NKey>;
 typedef NFunc = Null<Void->Void>;
 typedef NAAFunc<A> = Null<A->A>;
 typedef NABFunc<A, B> = Null<A->B>;
+typedef NAFunc<A> = Null<A->Void>;
+typedef NBFunc<B> = Null<B->Void>;
+typedef N_AFunc<A> = Null<Void->A>;
+typedef N_BFunc<B> = Null<Void->B>;

@@ -8,7 +8,7 @@ class MapTools
 	{
 		var count = 0;
 
-		if (map != null) for (b in map) for (asset in b) count++;
+		if (map != null) for (b in map) if (b != null) count += b.length;
 
 		return count;
 	}

@@ -7,7 +7,11 @@ class TouchState extends QueryAssetsState
 		switch (type)
 		{
 			case IMAGE:
-				return ['touch'.uiPath().pngExt(),];
+				return [
+					'touch'.uiTouchPath().pngExt(),
+					'type'.uiTouchPath().pngExt(),
+					'or'.uiTouchPath().pngExt(),
+				];
 
 			case AUDIO:
 
@@ -20,7 +24,7 @@ class TouchState extends QueryAssetsState
 	var timeWindows:Map<NKey, NFloat> = [A => null, U => null, D => null,];
 
 	var touch:Sprite;
-	var press:Sprite;
+	var type:Sprite;
 
 	override function create()
 	{
@@ -35,14 +39,14 @@ class TouchState extends QueryAssetsState
 
 		touch.onClick.add(end);
 
-		add(press = new Sprite().applyParams(
+		add(type = new Sprite().applyParams(
 			{
-				graphic: 'press'.uiTouchPath().pngExt(),
+				graphic: 'type'.uiTouchPath().pngExt(),
 				center: [true, true],
 			}));
 
 		touch.y -= touch.height * 0.5;
-		press.y += press.height * 0.5;
+		type.y += type.height * 0.5;
 
 		add(new Sprite().applyParams(
 			{

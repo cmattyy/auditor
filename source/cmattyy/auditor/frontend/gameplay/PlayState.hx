@@ -165,7 +165,11 @@ class PlayState extends MenuState
 
 	public function setScene(newscene:String, ?fullyInit:NBool = false)
 	{
-		if (this.scene == newscene) return;
+		var scenesEnabled:NBool = Save.instance.data.options.scenes ?? true;
+
+		if (!scenesEnabled) newscene = null;
+
+		if (this.scene == newscene && scenesEnabled) return;
 
 		if (fullyInit) this.scene = newscene;
 
@@ -178,7 +182,7 @@ class PlayState extends MenuState
 			}
 
 			sceneSprite = null;
-			ScriptBox.instance.call('onSetScene', [new PlaySetSceneScriptEvent(sequenceHandler.sequenceID, null)]);
+			ScriptBox.instance.call('onSetScene', [new PlaySetSceneScriptEvent(sequenceHandler.sequenceID, null, scenesEnabled)]);
 
 			return;
 		}
@@ -199,7 +203,7 @@ class PlayState extends MenuState
 				center: [true, true],
 			});
 
-		ScriptBox.instance.call('onSetScene', [new PlaySetSceneScriptEvent(sequenceHandler.sequenceID, newscene)]);
+		ScriptBox.instance.call('onSetScene', [new PlaySetSceneScriptEvent(sequenceHandler.sequenceID, newscene, scenesEnabled)]);
 
 		if (!members.contains(sceneSprite)) insert(0, sceneSprite);
 	}

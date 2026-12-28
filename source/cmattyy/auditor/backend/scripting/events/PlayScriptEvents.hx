@@ -70,14 +70,16 @@ class PlaySetSceneScriptEvent extends ScriptEvent
 {
 	public var sequenceID(default, null):String = null;
 	public var scene(default, null):String = null;
+	public var scenesEnabled(default, null):NBool = null;
 
-	override public function new(sequenceID:String, scene:String)
+	override public function new(sequenceID:String, scene:String, scenesEnabled:NBool)
 	{
 		super();
 
 		this.sequenceID = sequenceID;
 		this.scene = scene;
+		this.scenesEnabled = scenesEnabled;
 	}
 
-	override function toString():String return 'PlaySetSceneScriptEvent(sequenceID: $sequenceID, scene: $scene)';
+	override function toString():String return 'PlaySetSceneScriptEvent(sequenceID: $sequenceID, scene: $scene, scenesEnabled: $scenesEnabled)';
 }

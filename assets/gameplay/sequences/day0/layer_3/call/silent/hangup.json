@@ -13,7 +13,7 @@
 		{
 			"tag": "set_soundscape",
 			"data": {
-				"soundscape": "default/common/hangup"
+				"soundscape": "common/hangup"
 			}
 		}
 	]

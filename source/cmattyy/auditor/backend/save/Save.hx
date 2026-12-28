@@ -33,6 +33,10 @@ class Save
 
 		data.sequencePath ??= null;
 		data.startingSequencePath ??= null;
+		
+		data.options ??= {};
+		data.options.caching ??= true;
+		data.options.scenes ??= true;
 
 		Application.current.onExit.add(l ->
 		{

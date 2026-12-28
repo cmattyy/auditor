@@ -4,4 +4,6 @@ typedef SaveData =
 {
 	var ?sequencePath:String;
 	var ?startingSequencePath:String;
+
+	var ?options:OptionsSaveData;
 }

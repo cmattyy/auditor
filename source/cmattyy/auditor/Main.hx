@@ -21,13 +21,8 @@ class Main extends Sprite
 
 		Log.trace = LogTools.log;
 
-		ScriptBox.instance = new ScriptBox();
-		ScriptBox.instance.addSignals();
-
-		PlaySequenceManager.preloadSequences();
-
 		Auditor.MAIN_THREAD = new FunctionQueuer();
 
-        addChild(new Auditor());
+		addChild(new Auditor());
 	}
 }

@@ -73,6 +73,7 @@ class TransitionState extends State
 	{
 		super.create();
 
+		// should I still clear it if caching is turned off...
 		if (params?.clearCache ?? true)
 		{
 			'Clearing Cache...'.log();
@@ -83,9 +84,9 @@ class TransitionState extends State
 			OpenFLAssets.cache.clear(null, ''.audioExt());
 		}
 
-		if (assetCount == 0)
+		if (assetCount == 0 || !(Save.instance.data.options.caching ?? true))
 		{
-			'Cache unrequired'.log();
+			if (assetCount == 0) 'Cache unrequired'.log();
 
 			endTransition();
 			return;
@@ -209,7 +210,7 @@ class TransitionState extends State
 
 	function endTransition()
 	{
-		if (assetCount > 0)
+		if (assetCount > 0 && startTime != null && (Save.instance.data.options.caching ?? true))
 		{
 			var timeTaken = (Date.now().getTime() - startTime.getTime());
 			var timeConverted = new FloatConvert(timeTaken, FloatConversions.MS_TO_SECONDS).convert();

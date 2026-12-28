@@ -14,7 +14,7 @@
 		{
 			"tag": "set_soundscape",
 			"data": {
-				"soundscape": "default/common/vulgar_noise"
+				"soundscape": "common/vulgar_noise"
 			}
 		}
 	]

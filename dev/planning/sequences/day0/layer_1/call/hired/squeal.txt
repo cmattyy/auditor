@@ -4,4 +4,4 @@
 > "Sorry! Just really excited!" (day0/layer_1/call/hired/squeal/excited)
 > "Uhm..." (day0/layer_1/call/hired/squeal/embarassed)
 
-# set_soundscape {"soundscape":"default/common/squeal"}
+# set_soundscape {"soundscape":"common/squeal"}
