@@ -48,6 +48,12 @@ Requazar (Github username) - Reminding me of script files 😭
 
 DigiEggz (Github username) - OpenFL Blurry Text fix
 
+Comatoasterstrudel (Github username, kinda) - They liked the game
+
+----- GITHUB PRS -----
+
+#1 - Correct "exited" to "excited" - Comatoasterstrudel
+
 -------- MISC --------
 
 flixel-controls - Controls Manager

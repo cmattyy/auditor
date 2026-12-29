@@ -69,7 +69,7 @@ class MainMenuState extends MenuState
 		add(labelText);
 		labelText.setPosition(titleText.x + titleText.width - labelText.width, titleText.y + titleText.height * 1.05);
 
-		var versionText = new FlxText(titleText.x, titleText.y + titleText.height * 0.9, 0, 'v${Game.VERSION_STRING}', 8);
+		var versionText = new FlxText(titleText.x, titleText.y + titleText.height * 0.9, 0, Game.VERSION_STRING, 8);
 		add(versionText);
 		versionText.alpha = 0.25;
 

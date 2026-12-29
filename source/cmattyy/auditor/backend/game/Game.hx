@@ -5,6 +5,10 @@ import flixel.input.mouse.FlxMouse;
 
 class Game
 {
+	public static var RELEASE(get, never):String;
+
+	static function get_RELEASE():String return DefineMacro.getDefineValue('RELEASE', '0.0');
+
 	public static var VERSION(get, never):String;
 
 	static function get_VERSION():String return Application.current.meta.get('version');
@@ -13,14 +17,18 @@ class Game
 
 	static function get_VERSION_STRING():String
 	{
-		var str = '$VERSION';
+		var str = 'r$RELEASE (v$VERSION';
 
-		if (ITCH_IO) str += ' (itch.io)';
-		if (GAME_JOLT) str += ' (gamejolt)';
+		#if debug
+		if (ITCH_IO) str += '_ii';
+		if (GAME_JOLT) str += '_gj';
+		#end
 
 		#if playtest
-		str += ' (playtest)';
+		str += '_pt';
 		#end
+
+		str += ')';
 
 		#if GIT_INFO
 		str += ' (${Game.GIT_STRING})';
