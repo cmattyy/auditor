@@ -19,6 +19,11 @@ class Game
 	{
 		var str = 'r$RELEASE (v$VERSION';
 
+		var VERSION_PLUS = DefineMacro.getDefineValue('VERSION_PLUS');
+
+		if (VERSION_PLUS != null)
+			str += '+$VERSION_PLUS';
+
 		#if debug
 		if (ITCH_IO) str += '_ii';
 		if (GAME_JOLT) str += '_gj';

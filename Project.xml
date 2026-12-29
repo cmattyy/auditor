@@ -34,10 +34,15 @@
 	<haxedef name="HXCPP_STACK_LINE" />
 	<haxedef name="HXCPP_STACK_TRACE" />
 
-	<set name="VERSION" value="21.2" />
+	<set name="VERSION" value="21.3" />
+
+	<!-- for branches -->
+	<set name="VERSION_PLUS" value="0" />
+	
 	<set name="RELEASE" value="1.0" />
 
 	<haxedef name="RELEASE" value="${RELEASE}" />
+	<haxedef name="VERSION_PLUS" value="${VERSION_PLUS}" />
 
 	<!-- _______________________________ Libraries ______________________________ -->
 
