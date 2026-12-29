@@ -2,7 +2,7 @@
 	"statement": "\"Uhm...\"\n\"Are you okay Charles?\"",
 	"options": [
 		{
-			"option": "\"Yeah yeah! Sorry... Just exited!\"",
+			"option": "\"Yeah yeah! Sorry... Just excited!\"",
 			"target": "day0/layer_1/call/hired/fidget/oops/excited"
 		},
 		{
