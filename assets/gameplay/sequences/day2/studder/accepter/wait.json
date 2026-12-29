@@ -12,7 +12,7 @@
 		{
 			"option": "Leave",
 			"event": {
-				"data": "30",
+				"data": "14",
 				"event": "ending"
 			}
 		}

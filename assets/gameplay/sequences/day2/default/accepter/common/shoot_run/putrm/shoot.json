@@ -10,5 +10,12 @@
 			"target": "day2/default/accepter/common/shoot_run/putrm/shoot/greed"
 		}
 	],
-	"tags": []
+	"tags": [
+		{
+			"tag": "set_scene",
+			"data": {
+				"scene": null
+			}
+		}
+	]
 }

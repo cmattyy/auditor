@@ -5,3 +5,4 @@
 > Continue (day1/common/job2)
 
 # set_soundscape {"soundscape":"day1/mission/ambience","syncWithPrevious":false}
+# set_scene {"scene":"meeting_boss_job"}

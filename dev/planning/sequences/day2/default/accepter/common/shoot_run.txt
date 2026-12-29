@@ -7,3 +7,5 @@ You're yanked towards the mutant.
 
 > "Putrm" (day2/default/accepter/common/shoot_run/putrm)
 > "I'll never talk." (day2/default/accepter/common/shoot_run/bumblebee_reference)
+
+# set_scene {"scene":"seth_wrist"}

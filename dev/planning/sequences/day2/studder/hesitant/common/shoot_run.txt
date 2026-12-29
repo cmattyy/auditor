@@ -6,3 +6,5 @@ You're yanked towards the mutant.
 "Who are you and who hired you?"
 
 > "PUTRM!!" (day2/studder/hesitant/common/shoot_run/putrm)
+
+# set_scene {"scene":"seth_wrist"}

@@ -7,3 +7,5 @@ The mutant grabs your neck with both hands and begins to squeeze it slowly
 > Accept your fate [ending-18]
 > Attempt to plead (day2/default/common/plead/plead)
 > Shoot (day2/default/hesitant/common/shoot_run/putrm/ask/shoot)
+
+# set_scene {"scene":"seth_strangle_both"}

@@ -10,5 +10,12 @@
 			"target": "day2/default/accepter/common/shoot_twice/run/bumblebee_reference"
 		}
 	],
-	"tags": []
+	"tags": [
+		{
+			"tag": "set_scene",
+			"data": {
+				"scene": "seth_wrist"
+			}
+		}
+	]
 }

@@ -6,3 +6,5 @@ The mutant grabs your neck with both hands.
 Your neck gets squeezed to explosion in an instant.
 
 > [ending-17]
+
+# set_scene {"scene":"seth_strangle_both"}

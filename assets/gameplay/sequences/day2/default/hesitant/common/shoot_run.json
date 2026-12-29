@@ -6,5 +6,12 @@
 			"target": "day2/default/hesitant/common/shoot_run/putrm"
 		}
 	],
-	"tags": []
+	"tags": [
+		{
+			"tag": "set_scene",
+			"data": {
+				"scene": "seth_wrist"
+			}
+		}
+	]
 }

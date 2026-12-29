@@ -4,3 +4,5 @@ You're out of ammo.
 The mutant recovers and quickly grabs your neck with one hand.
 
 > Accept your fate [ending-20]
+
+# set_scene {"scene":"seth_strangle"}

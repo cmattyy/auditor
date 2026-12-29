@@ -13,6 +13,12 @@
 				"soundscape": "day1/mission/ambience",
 				"syncWithPrevious": false
 			}
+		},
+		{
+			"tag": "set_scene",
+			"data": {
+				"scene": "meeting_boss_job"
+			}
 		}
 	]
 }

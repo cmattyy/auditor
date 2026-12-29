@@ -6,3 +6,5 @@ The mutant lets go.
 > "I don't want this!" (day2/studder/common/plead/plead/unwanted)
 > "I'm just here for the pay..." (day2/studder/common/plead/plead/pay/1)
 > Shoot the mutant (day2/studder/common/plead/plead/shoot)
+
+# set_scene {"scene":null}

@@ -21,7 +21,7 @@ class Game
 
 		var VERSION_PLUS = DefineMacro.getDefineValue('VERSION_PLUS');
 
-		if (VERSION_PLUS != null)
+		if (VERSION_PLUS != null && VERSION_PLUS != '0')
 			str += '+$VERSION_PLUS';
 
 		#if debug

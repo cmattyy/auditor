@@ -3,3 +3,5 @@ The mutant lets go to dodge but fails.
 
 > RUN (day2/dock/accepter/common/shoot_run/putrm/shoot/run)
 > SHOOT AGAIN (day2/dock/accepter/common/shoot_run/putrm/shoot/greed)
+
+# set_scene {"scene":null}

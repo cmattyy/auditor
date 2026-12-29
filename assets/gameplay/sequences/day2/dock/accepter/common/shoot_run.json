@@ -10,5 +10,12 @@
 			"target": "day2/dock/accepter/common/shoot_run/bumblebee_reference"
 		}
 	],
-	"tags": []
+	"tags": [
+		{
+			"tag": "set_scene",
+			"data": {
+				"scene": "seth_wrist"
+			}
+		}
+	]
 }

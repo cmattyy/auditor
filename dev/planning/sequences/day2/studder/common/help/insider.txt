@@ -1,5 +1,6 @@
 "Perhaps..."
 "But how can I know you'll stick this alliance?"
+"How do I know you'll give me truthful inside knowledge"
 
 > Break gun (day2/studder/common/stick_to_it/gun)
 > "I don't know" (day2/studder/common/stick_to_it/idk)

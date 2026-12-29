@@ -8,8 +8,11 @@ function onSetScene(event:PlaySetSceneScriptEvent)
 
 	switch (event.scene)
 	{
-		case 'meeting', 'meeting_boss':
-			PlayState.instance.sceneSprite.scale.set(0.5, 0.5);
+		case 'meeting', 'meeting_boss', 'meeting_boss_job':
+			PlayState.instance.sceneSprite.scale.set(0.25, 0.25);
+
+		case 'seth_wrist','seth_strangle','seth_strangle_both':
+			PlayState.instance.sceneSprite.scale.set(0.25, 0.25);
 
 		default:
 			ScriptTools.log('scene: ' + event.scene, this);

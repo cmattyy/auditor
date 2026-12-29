@@ -14,5 +14,12 @@
 			"target": "day2/dock/common/plead/plead/shoot"
 		}
 	],
-	"tags": []
+	"tags": [
+		{
+			"tag": "set_scene",
+			"data": {
+				"scene": null
+			}
+		}
+	]
 }
