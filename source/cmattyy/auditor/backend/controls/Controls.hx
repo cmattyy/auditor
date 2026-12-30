@@ -30,10 +30,4 @@ class Controls extends FlxControls<Input>
 
 		return keyList;
 	}
-
-	public function getKeyStringList(input:Input):NStringArray
-		return getKeyList(input)?.toStringList();
-
-	public function getKeyReadableStringList(input:Input):String
-		return getKeyList(input)?.toReadableString();
 }

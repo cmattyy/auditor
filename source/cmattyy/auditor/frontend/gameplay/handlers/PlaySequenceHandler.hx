@@ -1,15 +1,17 @@
 package cmattyy.auditor.frontend.gameplay.handlers;
 
+import flixel.util.FlxTimer;
+import flixel.math.FlxMath;
 import flixel.util.FlxColor;
 
 class PlaySequenceHandler implements IPlayHandler
 {
-	public var play:PlayState;
+	public var play:IPlayState;
 
 	public var sequence(default, null):PlaySequenceData;
 	public var sequenceID(default, null):String = '${FlxG.random.float(0, Math.PI * 100000)}';
 
-	public function new(play:PlayState)
+	public function new(play:IPlayState)
 	{
 		this.play = play;
 	}
@@ -24,14 +26,22 @@ class PlaySequenceHandler implements IPlayHandler
 		if (!fullyInit)
 		{
 			parseSequenceTags(sequence?.tags, fullyInit);
-			play.soundscapeHandler.parseSequenceTags(sequence?.tags, fullyInit);
+
+			if (play.soundscapeHandler != null) play.soundscapeHandler.parseSequenceTags(sequence?.tags, fullyInit);
+
 			return;
 		}
 
-		play.novelText.text = sequence?.statement ?? 'ERR : Null Statement';
+		if (play.novelText != null)
+		{
+			play.novelText.text = sequence?.statement ?? 'ERR : Null Statement';
 
-		play.novelBackdrop.makeGraphicOptimized(play.novelText.width, play.novelText.height, FlxColor.BLACK);
-		play.novelBackdrop.setPosition(play.novelText.x, play.novelText.y);
+			if (play.novelBackdrop != null)
+			{
+				play.novelBackdrop.makeGraphicOptimized(play.novelText.width, play.novelText.height, FlxColor.BLACK);
+				play.novelBackdrop.setPosition(play.novelText.x, play.novelText.y);
+			}
+		}
 
 		play.selection = 0;
 		play.options = [];
@@ -41,9 +51,10 @@ class PlaySequenceHandler implements IPlayHandler
 		play.handler.setup();
 
 		parseSequenceTags(sequence?.tags, fullyInit);
-		play.soundscapeHandler.parseSequenceTags(sequence?.tags, fullyInit);
 
-		ScriptBox.instance.call('onSequenceSet', [new PlaySetSequenceScriptEvent(sequenceID, sequence)]);
+		if (play.soundscapeHandler != null) play.soundscapeHandler.parseSequenceTags(sequence?.tags, fullyInit);
+
+		ScriptBox.instance.call('onSequenceSet', [new PlaySetSequenceScriptEvent(play, sequenceID, sequence)]);
 	}
 
 	public function refreshSequence() setSequence(sequenceID);
@@ -60,9 +71,9 @@ class PlaySequenceHandler implements IPlayHandler
 
 	public function parseSequenceTags(tags:NArray<PlaySequenceTagData>, ?fullyInit:NBool = true)
 	{
-		ScriptBox.instance.call('onParseSequenceTags', [new PlayParseSequenceTagsScriptEvent(sequenceID, tags, fullyInit)]);
+		ScriptBox.instance.call('onParseSequenceTags', [new PlayParseSequenceTagsScriptEvent(play, sequenceID, tags, fullyInit)]);
 
-		for (tag in tags)
+		for (tag in tags ?? [])
 		{
 			if (tag == null) continue;
 

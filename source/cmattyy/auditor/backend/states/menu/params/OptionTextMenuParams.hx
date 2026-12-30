@@ -8,4 +8,6 @@ typedef OptionTextMenuParams =
 	var ?yOffset:NFloat;
 
 	var ?selectionDependentAlpha:NBool;
+
+	var ?selectable:NBool;
 }

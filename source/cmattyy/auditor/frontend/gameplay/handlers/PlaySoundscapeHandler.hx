@@ -4,7 +4,7 @@ import flixel.group.FlxContainer.FlxTypedContainer;
 
 class PlaySoundscapeHandler implements IPlayHandler
 {
-	public var play:PlayState;
+	public var play:IPlayState;
 
 	public var audio:NArray<Sound>;
 
@@ -21,7 +21,7 @@ class PlaySoundscapeHandler implements IPlayHandler
 	public var unknownAudio:NStringArray = [];
 	public var unknownSoundscape:NStringArray = [];
 
-	public function new(play:PlayState)
+	public function new(play:IPlayState)
 	{
 		this.play = play;
 	}

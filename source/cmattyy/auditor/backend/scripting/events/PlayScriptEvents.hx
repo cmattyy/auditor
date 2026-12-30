@@ -1,64 +1,84 @@
 package cmattyy.auditor.backend.scripting.events;
 
-class PlayParseEntryEventScriptEvent extends ScriptEvent
+class PlayEvent extends ScriptEvent
 {
-	public var sequenceID(default, null):String = null;
-	public var event(default, null):PlaySequenceOptionEventData = null;
+	public var caller(default, null):IPlayState = null;
 
-	override public function new(sequenceID:String, event:PlaySequenceOptionEventData)
+	override public function new(caller:IPlayState)
 	{
 		super();
 
+		this.caller = caller;
+	}
+
+	override function toString():String return 'PlayEvent()';
+}
+
+class PlayEventC_SI extends PlayEvent
+{
+	public var sequenceID(default, null):String = null;
+
+	override public function new(caller:IPlayState, sequenceID:String)
+	{
+		super(caller);
+
 		this.sequenceID = sequenceID;
+	}
+
+	override function toString():String return 'PlayEventC_SI(sequenceID: $sequenceID)';
+}
+
+class PlayParseEntryEventScriptEvent extends PlayEventC_SI
+{
+	public var event(default, null):PlaySequenceOptionEventData = null;
+
+	override public function new(caller:IPlayState, sequenceID:String, event:PlaySequenceOptionEventData)
+	{
+		super(caller, sequenceID);
+
 		this.event = event;
 	}
 
 	override function toString():String return 'PlayParseEntryEventScriptEvent(sequenceID: $sequenceID, event: $event)';
 }
 
-class PlayPickOptionScriptEvent extends ScriptEvent
+class PlayPickOptionScriptEvent extends PlayEventC_SI
 {
-	public var sequenceID(default, null):String = null;
 	public var option(default, null):String = null;
 
-	override public function new(sequenceID:String, option:String)
+	override public function new(caller:IPlayState, sequenceID:String, option:String)
 	{
-		super();
+		super(caller, sequenceID);
 
-		this.sequenceID = sequenceID;
 		this.option = option;
 	}
 
 	override function toString():String return 'PlayPickOptionScriptEvent(sequenceID: $sequenceID, option: $option)';
 }
 
-class PlaySetSequenceScriptEvent extends ScriptEvent
+class PlaySetSequenceScriptEvent extends PlayEventC_SI
 {
-	public var sequenceID(default, null):String = null;
 	public var sequence(default, null):PlaySequenceData = null;
 
-	override public function new(sequenceID:String, sequence:PlaySequenceData)
+	override public function new(caller:IPlayState, sequenceID:String, sequence:PlaySequenceData)
 	{
-		super();
+		super(caller,sequenceID);
 
-		this.sequenceID = sequenceID;
 		this.sequence = sequence;
 	}
 
 	override function toString():String return 'PlaySetSequenceScriptEvent(sequenceID: $sequenceID, sequence: $sequence)';
 }
 
-class PlayParseSequenceTagsScriptEvent extends ScriptEvent
+class PlayParseSequenceTagsScriptEvent extends PlayEventC_SI
 {
-	public var sequenceID(default, null):String = null;
 	public var tags(default, null):NArray<PlaySequenceTagData> = null;
 	public var fullyInit(default, null):NBool = null;
 
-	override public function new(sequenceID:String, tags:NArray<PlaySequenceTagData>, ?fullyInit:NBool = true)
+	override public function new(caller:IPlayState, sequenceID:String, tags:NArray<PlaySequenceTagData>, ?fullyInit:NBool = true)
 	{
-		super();
+		super(caller, sequenceID);
 
-		this.sequenceID = sequenceID;
 		this.tags = tags;
 		this.fullyInit = fullyInit;
 	}
@@ -66,17 +86,15 @@ class PlayParseSequenceTagsScriptEvent extends ScriptEvent
 	override function toString():String return 'PlayParseSequenceTagsScriptEvent(sequenceID: $sequenceID, tags: $tags, fullyInit: $fullyInit)';
 }
 
-class PlaySetSceneScriptEvent extends ScriptEvent
+class PlaySetSceneScriptEvent extends PlayEventC_SI
 {
-	public var sequenceID(default, null):String = null;
 	public var scene(default, null):String = null;
 	public var scenesEnabled(default, null):NBool = null;
 
-	override public function new(sequenceID:String, scene:String, scenesEnabled:NBool)
+	override public function new(caller:IPlayState, sequenceID:String, scene:String, scenesEnabled:NBool)
 	{
-		super();
+		super(caller, sequenceID);
 
-		this.sequenceID = sequenceID;
 		this.scene = scene;
 		this.scenesEnabled = scenesEnabled;
 	}

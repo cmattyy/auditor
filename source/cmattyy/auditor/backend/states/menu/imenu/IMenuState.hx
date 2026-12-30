@@ -15,6 +15,8 @@ interface IMenuState extends IQueryAssetsState extends IState
 	public var menuCam:FlxCamera;
 	public var menuCamFollow:FlxObject;
 
+	public var handler:IMenuStateHandler;
+
 	public function refreshOptions():Void;
 	public function changeSelection(amount:NInt):Void;
 	public function acceptSelection():Void;

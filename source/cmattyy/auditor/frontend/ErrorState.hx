@@ -17,8 +17,7 @@ class ErrorState extends State
 	{
 		super.create();
 
-		var endingText = new FlxText(16, 16, Game.WIDTH - 32,
-			'Error:\n$error\n\nPress any of the following (${controls.getKeyReadableStringList(LEAVE)}) to leave', 32);
+		var endingText = new FlxText(16, 16, Game.WIDTH - 32, 'Error:\n$error', 32);
 		add(endingText);
 		endingText.alignment = CENTER;
 		endingText.screenCenter();

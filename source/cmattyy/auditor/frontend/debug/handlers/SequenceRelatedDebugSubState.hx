@@ -1,12 +1,12 @@
-package cmattyy.auditor.frontend.debug.seqviewer;
+package cmattyy.auditor.frontend.debug.handlers;
 
 import flixel.math.FlxMath;
 
-class SeqViewerSelectorSubState extends MenuSubState
+class SequenceRelatedDebugSubState extends MenuSubState
 {
-	var seqViewer:SequenceViewerState;
+	var seqRelatedState:ISequenceRelatedDebugState;
 
-	override public function new(seqViewer:SequenceViewerState)
+	override public function new(seqRelatedState:ISequenceRelatedDebugState)
 	{
 		super(
 			{
@@ -45,15 +45,18 @@ class SeqViewerSelectorSubState extends MenuSubState
 					},
 			});
 
-		this.seqViewer = seqViewer;
+		this.seqRelatedState = seqRelatedState;
 
 		options = PlaySequenceManager.getAllSequences();
 	}
 
 	override function create()
 	{
-		selection = seqViewer?.sequenceList?.indexOf(seqViewer?.sequenceID ?? null);
+		selection = seqRelatedState?.sequenceList?.indexOf(seqRelatedState?.sequenceID ?? null);
 		if (selection < 0) selection = 0;
+
+		FlxG.cameras.add(this.camera = new FlxCamera(), false);
+		this.camera.bgColor.alpha = 0;
 
 		super.create();
 	}
@@ -62,7 +65,7 @@ class SeqViewerSelectorSubState extends MenuSubState
 	{
 		super.acceptSelection();
 
-		if (seqViewer != null) seqViewer.acceptSelection(options[selection]);
+		if (seqRelatedState != null) seqRelatedState.acceptSequenceSelection(options[selection]);
 		close();
 	}
 
@@ -71,5 +74,13 @@ class SeqViewerSelectorSubState extends MenuSubState
 		super.update(elapsed);
 
 		bgColor.alphaFloat = FlxMath.lerp(bgColor.alphaFloat, 0.3, 0.08);
+	}
+
+	override function destroy()
+	{
+		FlxG.cameras.remove(this.camera);
+		this.camera.destroy();
+
+		super.destroy();
 	}
 }

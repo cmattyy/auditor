@@ -34,4 +34,7 @@ enum Input
 
 	@:inputs([flixel.input.keyboard.FlxKey.F3])
 	SCREENSHOT;
+
+	@:inputs([flixel.input.keyboard.FlxKey.F5])
+	DEBUG;
 }

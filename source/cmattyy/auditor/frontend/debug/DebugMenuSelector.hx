@@ -16,7 +16,7 @@ class DebugMenuSelector extends MenuState
 					}
 			});
 
-		options = [DebugMenuMenuOptions.SEQVIEWER,];
+		options = [DebugMenuMenuOptions.SEQ_VIEWER];
 	}
 
 	override function acceptSelection()
@@ -25,10 +25,17 @@ class DebugMenuSelector extends MenuState
 
 		switch (options[selection])
 		{
-			case DebugMenuMenuOptions.SEQVIEWER:
+			case DebugMenuMenuOptions.SEQ_VIEWER:
 				TransitionState.switchState(
 					{
 						nextState: new SequenceViewerState(),
+						clearCache: false,
+					});
+
+			case DebugMenuMenuOptions.SEQ_SCREENSHOTTER:
+				TransitionState.switchState(
+					{
+						nextState: new SequenceScreenshotterState(),
 						clearCache: false,
 					});
 		}

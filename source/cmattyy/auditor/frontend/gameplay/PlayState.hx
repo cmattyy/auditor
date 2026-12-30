@@ -1,9 +1,10 @@
 package cmattyy.auditor.frontend.gameplay;
 
+import flixel.util.FlxTimer;
 import flixel.util.FlxColor;
 import flixel.text.FlxText;
 
-class PlayState extends MenuState
+class PlayState extends MenuState implements IPlayState
 {
 	public static var instance:PlayState;
 
@@ -23,6 +24,8 @@ class PlayState extends MenuState
 	function get_startSequence():String return Save.instance.data.sequencePath ?? Game.STARTING_SEQUENCE;
 
 	public var imagesToCache:Array<String> = [];
+
+	public var playHandler:IPlayStateHandler;
 
 	override public function new()
 	{
@@ -59,6 +62,8 @@ class PlayState extends MenuState
 		if (instance != null) instance = null;
 
 		instance = this;
+
+		playHandler = new IPlayStateHandler(this);
 	}
 
 	override function queryAssets(type:TransitionAssetType):NStringArray
@@ -125,35 +130,9 @@ class PlayState extends MenuState
 		super.acceptSelection();
 
 		sequenceHandler.accept(options[selection]);
-		ScriptBox.instance.call('onAcceptSelection', [new PlayPickOptionScriptEvent(sequenceHandler.sequenceID, options[selection])]);
-	}
-
-	public function parseEntryEvent(event:PlaySequenceOptionEventData)
-	{
-		ScriptBox.instance.call('onParseEntryEvent', [new PlayParseEntryEventScriptEvent(sequenceHandler.sequenceID, event)]);
-
-		if (event == null || event.event == null || event.data == null) return;
-
-		switch (event.event.toLowerCase())
-		{
-			case 'err', 'error':
-				'Error: ${event.data}'.log();
-				TransitionState.switchState(
-					{
-						nextState: new ErrorState(event.data),
-					});
-
-			case 'ending', 'end':
-				'Ending: ${event.data}'.log();
-				TransitionState.switchState(
-					{
-						nextState: new EndingState(event.data),
-					});
-
-			default:
-				'Unimplemented entry event: ${event.event}'.log();
-				'                     data: ${event.data}'.log();
-		}
+		ScriptBox.instance.call('onAcceptSelection', [
+			new PlayPickOptionScriptEvent(this, sequenceHandler.sequenceID, options[selection])
+		]);
 	}
 
 	override function destroy()
@@ -163,48 +142,9 @@ class PlayState extends MenuState
 		super.destroy();
 	}
 
+	public function parseEntryEvent(event:PlaySequenceOptionEventData)
+		playHandler.parseEntryEvent(event);
+
 	public function setScene(newscene:String, ?fullyInit:NBool = false)
-	{
-		var scenesEnabled:NBool = Save.instance.data.options.scenes ?? true;
-
-		if (!scenesEnabled) newscene = null;
-
-		if (this.scene == newscene && scenesEnabled) return;
-
-		if (fullyInit) this.scene = newscene;
-
-		if (newscene == null)
-		{
-			if (sceneSprite != null)
-			{
-				remove(sceneSprite);
-				sceneSprite?.destroy();
-			}
-
-			sceneSprite = null;
-			ScriptBox.instance.call('onSetScene', [new PlaySetSceneScriptEvent(sequenceHandler.sequenceID, null, scenesEnabled)]);
-
-			return;
-		}
-
-		final graphic = newscene.gameplayScenesPath().pngExt();
-
-		if (!fullyInit)
-		{
-			imagesToCache.push(graphic);
-			return;
-		}
-
-		if (sceneSprite == null) sceneSprite = new Sprite();
-
-		sceneSprite.applyParams(
-			{
-				graphic: graphic,
-				center: [true, true],
-			});
-
-		ScriptBox.instance.call('onSetScene', [new PlaySetSceneScriptEvent(sequenceHandler.sequenceID, newscene, scenesEnabled)]);
-
-		if (!members.contains(sceneSprite)) insert(0, sceneSprite);
-	}
+		playHandler.setScene(newscene, fullyInit);
 }

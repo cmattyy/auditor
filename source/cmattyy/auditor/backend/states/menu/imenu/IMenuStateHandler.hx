@@ -31,6 +31,7 @@ class IMenuStateHandler
 		menu.params.optionText.xOffset ??= 32;
 		menu.params.optionText.yOffset ??= Game.dimensionMultiplication(Height, 0.5);
 		menu.params.optionText.selectionDependentAlpha ??= false;
+		menu.params.optionText.selectable ??= true;
 
 		menu.params.selection ??= {};
 		menu.params.selection.shift ??= {};
@@ -68,7 +69,7 @@ class IMenuStateHandler
 			if (menu.menuCam == null) FlxG.cameras.add(menu.menuCam = new FlxCamera(), false);
 			if (menu.menuCamFollow == null) menu.menuCamFollow = new FlxObject();
 
-			menu.menuCam.follow(menu.menuCamFollow, LOCKON, 0.1);
+			menu.menuCam.follow(menu.menuCamFollow, LOCKON, menu?.params?.menuCam?.lerp ?? 0.1);
 			menu.menuCam.bgColor.alpha = 0;
 
 			final dimensions = Game.dimensionMultiplications(0.5);
@@ -148,6 +149,9 @@ class IMenuStateHandler
 				if (menu.params?.orientation == VERTICAL) menu.selectionPiece.yOffset = -menu.selectionPiece.height * 2;
 			}
 		}
+
+		if (menu.selectionPiece != null) menu.selectionPiece.visible = menu.options.length != 0
+			&& (menu?.params?.optionText?.selectable ?? true);
 	}
 
 	public function changeSelection(amount:NInt)
@@ -200,18 +204,21 @@ class IMenuStateHandler
 	{
 		if (menu.drawCount < 1) return;
 
-		if (menu.params?.orientation == VERTICAL)
+		if (menu.params?.optionText?.selectable ?? true)
 		{
-			if (controls.justReleased.UP) menu.changeSelection(-selectionAmount);
+			if (menu.params?.orientation == VERTICAL)
+			{
+				if (controls.justReleased.UP) menu.changeSelection(-selectionAmount);
 
-			if (controls.justReleased.DOWN) menu.changeSelection(selectionAmount);
-		}
+				if (controls.justReleased.DOWN) menu.changeSelection(selectionAmount);
+			}
 
-		if (menu.params?.orientation == HORIZONTAL)
-		{
-			if (controls.justReleased.LEFT) menu.changeSelection(-selectionAmount);
+			if (menu.params?.orientation == HORIZONTAL)
+			{
+				if (controls.justReleased.LEFT) menu.changeSelection(-selectionAmount);
 
-			if (controls.justReleased.RIGHT) menu.changeSelection(selectionAmount);
+				if (controls.justReleased.RIGHT) menu.changeSelection(selectionAmount);
+			}
 		}
 
 		if (controls.justReleased.ACCEPT)

@@ -34,7 +34,7 @@
 	<haxedef name="HXCPP_STACK_LINE" />
 	<haxedef name="HXCPP_STACK_TRACE" />
 
-	<set name="VERSION" value="22.0" />
+	<set name="VERSION" value="23.0" />
 
 	<!-- for branches -->
 	<set name="VERSION_PLUS" value="0" />

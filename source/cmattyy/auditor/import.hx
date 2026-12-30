@@ -34,6 +34,8 @@ import cmattyy.auditor.backend.tools.float.*;
 import cmattyy.auditor.frontend.*;
 import cmattyy.auditor.frontend.medals.*;
 import cmattyy.auditor.frontend.debug.*;
+import cmattyy.auditor.frontend.debug.handlers.*;
+import cmattyy.auditor.frontend.debug.seqdownloader.*;
 import cmattyy.auditor.frontend.debug.seqviewer.*;
 import cmattyy.auditor.frontend.gameplay.*;
 import cmattyy.auditor.frontend.gameplay.ending.*;
@@ -43,6 +45,7 @@ import cmattyy.auditor.frontend.gameplay.sequence.*;
 import cmattyy.auditor.frontend.gameplay.soundscape.*;
 import cmattyy.auditor.frontend.mainmenu.*;
 import cmattyy.auditor.frontend.options.*;
+import cmattyy.auditor.frontend.screenshot.*;
 import cmattyy.auditor.frontend.transition.*;
 #if web
 import js.Browser;

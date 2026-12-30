@@ -1,8 +1,8 @@
-package cmattyy.auditor.frontend.debug.seqviewer;
+package cmattyy.auditor.frontend.debug;
 
 import flixel.text.FlxText;
 
-class SequenceViewerState extends QueryAssetsState
+class SequenceViewerState extends QueryAssetsState implements ISequenceRelatedDebugState
 {
 	public var sequence:PlaySequenceData;
 	public var sequenceID:String;
@@ -54,7 +54,7 @@ class SequenceViewerState extends QueryAssetsState
 		if (controls.justReleased.LEAVE) leave();
 	}
 
-	public function acceptSelection(newSequence:String)
+	public function acceptSequenceSelection(newSequence:String)
 	{
 		sequence = PlaySequenceManager.getSequence(newSequence);
 		sequenceID = newSequence;
@@ -69,7 +69,7 @@ class SequenceViewerState extends QueryAssetsState
 
 	public function moveToSelector()
 	{
-		openSubState(new SeqViewerSelectorSubState(this));
+		openSubState(new SequenceRelatedDebugSubState(this));
 	}
 
 	public function leave()
